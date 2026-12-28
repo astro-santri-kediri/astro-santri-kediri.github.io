@@ -48,8 +48,8 @@ Madzhab Syafi'i, rad kepada ahli furud selain suami/istri, karena baitul mal tid
 <b>Belum ter-cover:</b> munasakhah, dihitung bertahap memakai form ini berkali-kali.
 </div>
 <div class="box">
-<label>Harta <input id="harta" type="number" min="0" value="330000000"></label>
-<label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" value="0"></label>
+<label>Harta <input id="harta" type="number" min="0" onfocus="this.select()" value="330000000"></label>
+<label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" onfocus="this.select()" value="0"></label>
 </div>
 <div class="box" id="isian"></div>
 <div class="tombol">
@@ -87,7 +87,7 @@ const DZ=Object.keys(TANZIL);
 const nama={}; AHLI.forEach(a=>nama[a[0]]=a[1]);
 const BATAS={ayah:1,ibu:1,suami:1,istri:4,kakek:1,nenekAyah:1,nenekIbu:1,dzKakekIbu:1};
 document.getElementById("isian").innerHTML=AHLI.map(a=>
-`<label>${a[1]} <input id="${a[0]}" type="number" min="0" ${BATAS[a[0]]?`max="${BATAS[a[0]]}"`:""} oninput="segarkan()" value="${a[0]=='anakLk'||a[0]=='anakPr'?1:0}"></label>`).join("");
+`<label>${a[1]} <input id="${a[0]}" type="number" min="0" ${BATAS[a[0]]?`max="${BATAS[a[0]]}"`:""} onfocus="this.select()" oninput="segarkan()" value="${a[0]=='anakLk'||a[0]=='anakPr'?1:0}"></label>`).join("");
 const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
 function segarkan(){
  AHLI.forEach(a=>{let k=document.getElementById(a[0]),v=+k.value;
@@ -96,6 +96,8 @@ function segarkan(){
  const descLk=n.anakLk>0||n.cucuLk>0,descPr=n.anakPr>0||n.cucuPr>0,desc=descLk||descPr;
  const atas=descLk||n.ayah>0;
  if(n.suami>0&&n.istri>0){document.getElementById("istri").value=0;n.istri=0;}
+ const adaSelainPasangan=AHLI.some(a=>a[0]!="suami"&&a[0]!="istri"&&!DZ.includes(a[0])&&n[a[0]]>0);
+ if(adaSelainPasangan)DZ.forEach(k=>{document.getElementById(k).value=0;n[k]=0;});
  const mahjub={suami:n.istri>0,istri:n.suami>0,
   cucuLk:n.anakLk>0,cucuPr:n.anakLk>0||(n.anakPr>=2&&n.cucuLk==0),
   kakek:n.ayah>0,nenekAyah:n.ibu>0||n.ayah>0,nenekIbu:n.ibu>0,
@@ -110,6 +112,7 @@ function segarkan(){
   anakPamanKdg:atas||n.kakek>0||n.sdrLkKdg>0||n.sdrLkSebapak>0||n.anakSdrKdg>0||n.anakSdrSebapak>0||n.pamanKdg>0||n.pamanSebapak>0,
   anakPamanSebapak:atas||n.kakek>0||n.sdrLkKdg>0||n.sdrLkSebapak>0||n.anakSdrKdg>0||n.anakSdrSebapak>0||n.pamanKdg>0||n.pamanSebapak>0||n.anakPamanKdg>0};
  if(n.kakek>0&&n.ayah==0&&!descLk){mahjub.sdrLkSebapak=false;mahjub.sdrPrSebapak=false;}
+ DZ.forEach(k=>mahjub[k]=adaSelainPasangan);
  AHLI.forEach(a=>{let k=document.getElementById(a[0]),mati=!!mahjub[a[0]];
   k.disabled=mati;k.parentElement.style.opacity=mati?0.35:1;});
 }
