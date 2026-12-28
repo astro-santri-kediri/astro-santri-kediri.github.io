@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Mawaris</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mawaris</title>
 <style>
 body{font-family:sans-serif;margin:12px;background:#f7f5ef;color:#222}
 h2{text-align:center} .box{background:#fff;border-radius:10px;padding:12px;margin:10px 0}
@@ -17,48 +17,48 @@ td:first-child,th:first-child{text-align:left}
 .geser{overflow-x:auto}.geser table{min-width:430px}
 .ketgeser{font-size:12px;color:#666;text-align:right}
 </style></head><body>
-    <h2>PEMBAGIAN HARTA WARIS<br>Astro Santri Kediri</h2>
-    <div style="text-align:center;font-size:13px;margin-top:-8px">
-      Madzhab Syafi'i, referensi kitab ada di runing text<br>
-      Rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom
-    </div>
-    <marquee style="font-size:16px;color:#0057ff;font-weight:bold;margin:6px 0">
-      المراجع: الرحبية &nbsp;•&nbsp; شرح السنشوري &nbsp;•&nbsp; عدة الفارض &nbsp;•&nbsp; سلاح الناهض على عدة الفارض &nbsp;•&nbsp; إعانة الطالب &nbsp;•&nbsp; بيان الغامض &nbsp;•&nbsp; تقريرات معهد الفلاح فلاصا &nbsp;•&nbsp; تقريرات معهد ليربايا &nbsp;•&nbsp; والكتب المعتبرة
-    </marquee>
-    <div style="text-align:center">
-      <button onclick="let a=document.getElementById('about');a.style.display=a.style.display=='block'?'none':'block'" style="padding:8px 22px;font-size:14px;background:#0057ff;color:#fff;border:0;border-radius:20px">Tentang Aplikasi</button>
-    </div>
-    <div class="box" id="about" style="display:none;font-size:14px;line-height:1.6">
-      <button onclick="document.getElementById('about').style.display='none'" style="float:right;padding:6px 16px;font-size:13px;background:#555;color:#fff;border:0;border-radius:20px">TUTUP</button>
-      <b>PEMBAGIAN HARTA WARIS</b><br>Astro Santri Kediri<br>
-      Madzhab Syafi'i, rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom.<br><br>
-      <b>المراجع</b><br>
-      1. الرحبية<br>2. شرح السنشوري<br>3. عدة الفارض<br>
-      4. سلاح الناهض على عدة الفارض<br>5. إعانة الطالب<br>
-      6. بيان الغامض للفقير القادري<br>7. كيف تجاب للفقير<br>
-      تقريرات معهد الفلاح فلاصا<br>تقريرات معهد ليربايا<br>والكتب المعتبرة<br><br>
-      <b>Masalah yang sudah ter-cover:</b><br>
-      - Ahli furud dan asabah<br>
-      - Mahjub, isian yang terhalang otomatis mati<br>
-      - Aul dan rad<br>- Gharawain<br>- Musytarikah<br>- Akdariyah<br>
-      - Kakek bersama saudara: muqasamah, 1/3 sisa, 1/6, dan mu'addah<br>
-      - Dzawil arham dengan tanzil<br>
-      - Asal masalah, siham, dan harga 1 siham<br>
-      - Salin hasil dan cetak PDF<br><br>
-      <b>Belum ter-cover:</b> munasakhah, dihitung bertahap memakai form ini berkali-kali.
-    </div>
-    <div class="box">
-      <label>Harta <input id="harta" type="number" min="0" value="330000000"></label>
-      <label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" value="0"></label>
-    </div>
-    <div class="box" id="isian"></div>
-    <div class="tombol">
-      <button onclick="hitung()">HITUNG</button>
-      <button class="kecil" onclick="hapus()">HAPUS</button>
-      <button class="kecil" onclick="salin()">SALIN</button>
-      <button class="kecil" onclick="window.print()">PDF</button>
-    </div>
-    <div class="box" id="hasil">Isi jumlah ahli waris, lalu tekan HITUNG.</div>
+<h2>PEMBAGIAN HARTA WARIS<br>Astro Santri Kediri</h2>
+<div style="text-align:center;font-size:13px;margin-top:-8px">
+Madzhab Syafi'i, referensi kitab ada di runing text<br>
+Rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom
+</div>
+<marquee style="font-size:16px;color:#0057ff;font-weight:bold;margin:6px 0">
+المراجع: الرحبية &nbsp;•&nbsp; شرح السنشوري &nbsp;•&nbsp; عدة الفارض &nbsp;•&nbsp; سلاح الناهض على عدة الفارض &nbsp;•&nbsp; إعانة الطالب &nbsp;•&nbsp; بيان الغامض &nbsp;•&nbsp; تقريرات معهد الفلاح فلاصا &nbsp;•&nbsp; تقريرات معهد ليربايا &nbsp;•&nbsp; والكتب المعتبرة
+</marquee>
+<div style="text-align:center">
+<button onclick="let a=document.getElementById('about');a.style.display=a.style.display=='block'?'none':'block'" style="padding:8px 22px;font-size:14px;background:#0057ff;color:#fff;border:0;border-radius:20px">Tentang Aplikasi</button>
+</div>
+<div class="box" id="about" style="display:none;font-size:14px;line-height:1.6">
+<button onclick="document.getElementById('about').style.display='none'" style="float:right;padding:6px 16px;font-size:13px;background:#555;color:#fff;border:0;border-radius:20px">TUTUP</button>
+<b>PEMBAGIAN HARTA WARIS</b><br>Astro Santri Kediri<br>
+Madzhab Syafi'i, rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom.<br><br>
+<b>المراجع</b><br>
+1. الرحبية<br>2. شرح السنشوري<br>3. عدة الفارض<br>
+4. سلاح الناهض على عدة الفارض<br>5. إعانة الطالب<br>
+6. بيان الغامض للفقير القادري<br>7. كيف تجاب للفقير<br>
+تقريرات معهد الفلاح فلاصا<br>تقريرات معهد ليربايا<br>والكتب المعتبرة<br><br>
+<b>Masalah yang sudah ter-cover:</b><br>
+- Ahli furud dan asabah<br>
+- Mahjub, isian yang terhalang otomatis mati<br>
+- Aul dan rad<br>- Gharawain<br>- Musytarikah<br>- Akdariyah<br>
+- Kakek bersama saudara: muqasamah, 1/3 sisa, 1/6, dan mu'addah<br>
+- Dzawil arham dengan tanzil<br>
+- Asal masalah, siham, dan harga 1 siham<br>
+- Salin hasil dan cetak PDF<br><br>
+<b>Belum ter-cover:</b> munasakhah, dihitung bertahap memakai form ini berkali-kali.
+</div>
+<div class="box">
+<label>Harta <input id="harta" type="number" min="0" value="330000000"></label>
+<label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" value="0"></label>
+</div>
+<div class="box" id="isian"></div>
+<div class="tombol">
+<button onclick="hitung()">HITUNG</button>
+<button class="kecil" onclick="hapus()">HAPUS</button>
+<button class="kecil" onclick="salin()">SALIN</button>
+<button class="kecil" onclick="window.print()">PDF</button>
+</div>
+<div class="box" id="hasil">Isi jumlah ahli waris, lalu tekan HITUNG.</div>
 <script>
 const AHLI=[
 ["anakLk","Anak laki-laki"],["anakPr","Anak perempuan"],
@@ -95,7 +95,8 @@ function segarkan(){
  const n={}; AHLI.forEach(a=>n[a[0]]=+document.getElementById(a[0]).value||0);
  const descLk=n.anakLk>0||n.cucuLk>0,descPr=n.anakPr>0||n.cucuPr>0,desc=descLk||descPr;
  const atas=descLk||n.ayah>0;
- const mahjub={
+ if(n.suami>0&&n.istri>0){document.getElementById("istri").value=0;n.istri=0;}
+ const mahjub={suami:n.istri>0,istri:n.suami>0,
   cucuLk:n.anakLk>0,cucuPr:n.anakLk>0||(n.anakPr>=2&&n.cucuLk==0),
   kakek:n.ayah>0,nenekAyah:n.ibu>0||n.ayah>0,nenekIbu:n.ibu>0,
   sdrLkKdg:atas,sdrPrKdg:atas,
@@ -132,7 +133,7 @@ function bagianTanzil(p){
  else if(tot>0&&tot<1)Object.keys(hasil).forEach(k=>hasil[k]/=tot);
  return hasil;
 }
-  function hitung(){
+function hitung(){
  segarkan();
  const n={}; AHLI.forEach(a=>n[a[0]]=+document.getElementById(a[0]).value||0);
  let ket=[],furud={},bobot={},catatan={};
@@ -192,7 +193,7 @@ function bagianTanzil(p){
   ket.push("Kasus akdariyah: asal 6 aul ke 9, bagian kakek dan saudara perempuan digabung lalu dibagi 2:1.");
   furud={suami:3/9,ibu:2/9,kakek:8/27};furud[sdrPrAkd]=4/27;
   catatan={suami:"3/9",ibu:"2/9",kakek:"8/27",[sdrPrAkd]:"4/27"};}
-     let kakekSdr=false;
+ let kakekSdr=false;
  if(n.kakek>0&&n.ayah==0&&adaSdrKakek&&!descLk&&!akdariyah){
   kakekSdr=true;
   let sisaK=1-Object.values(furud).reduce((a,b)=>a+b,0);
@@ -275,6 +276,5 @@ function salin(){let teks=hasil.innerText;
  document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
  alert("Hasil sudah disalin, tinggal tempel di WA.");}
 </script>
-  </body>
+</body>
 </html>
-
