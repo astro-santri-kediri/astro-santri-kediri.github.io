@@ -1,0 +1,957 @@
+﻿<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=0.3,maximum-scale=5,user-scalable=yes">
+<title>Risalah Qomaroin</title>
+<script>window.onerror=(m,s,l)=>alert(m+' baris '+l);</script>
+<style>
+body{margin:0;font-family:Georgia,serif;color:#fff8e1;overflow-x:clip;background:radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 84% 32%,#cfe0ff 0 1px,transparent 2px),radial-gradient(circle at 35% 72%,#fff 0 1px,transparent 2px),radial-gradient(circle at 65% 88%,#fff 0 1px,transparent 2px),linear-gradient(#070b24,#03040f);background-attachment:fixed}
+.wrap{max-width:640px;margin:auto;padding:10px 10px 70px}
+.atas{position:sticky;top:0;z-index:99;padding:6px 8px 0;background:radial-gradient(circle at 87% 14%,#0a1233 0 13px,transparent 14px),radial-gradient(circle at 90% 18%,#ffd54f 0 14px,transparent 15px),radial-gradient(circle at 8% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 18% 65%,#fff 0 1px,transparent 2px),radial-gradient(circle at 32% 15%,#cfe0ff 0 1px,transparent 2px),radial-gradient(circle at 68% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 95% 60%,#cfe0ff 0 1px,transparent 2px),radial-gradient(circle at 50% 0%,#1b2a5e,#070b24 60%,#03040f)}
+h1{text-align:center;font-size:17px;color:#ffd54f;margin:2px 0;line-height:1.35}
+.sub{text-align:center;font-size:11px;opacity:.85;margin-bottom:6px;line-height:1.4}
+.jalan{overflow:hidden;white-space:nowrap;color:#ffd54f;font-size:12px;border-top:1px solid #c9a227;border-bottom:1px solid #c9a227;padding:3px 0;margin-bottom:10px}
+.jalan span{display:inline-block;padding-left:100%;animation:jalan 15s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+.card{background:rgba(13,20,56,.88);border:1px solid #c9a227;border-radius:14px;padding:10px;margin:8px 0;overflow-x:auto}
+label{font-size:13px;color:#ffe082;margin:5px 0 2px}
+input,select{width:100%;box-sizing:border-box;height:38px;padding:2px 10px;margin:4px 0 10px;border-radius:8px;border:1px solid #c9a227;background:#fffde7;font-size:16px}
+.row{display:flex;gap:8px}.row>div{flex:1}
+button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;font-size:16px}
+#hitung{background:#1565c0;color:#fff}
+#hapus{background:#c62828;color:#fff}
+#kopi{background:#f9a825;color:#000}
+#ekspor{background:#2e7d32;color:#fff}
+#hasilA{font-family:monospace;white-space:pre-wrap;line-height:1.55}
+#hasilB{font-family:'Consolas',monospace;white-space:pre-wrap;line-height:1.55}
+#hasilA,#hasilA div,#hasilB,#hasilB div{font-size:var(--z,14px)}
+</style>
+</head><body><div class="wrap">
+<div class="atas">
+<h1>HISAB AWAL BULAN<br>METODE RISALAH QOMAROIN</h1>
+<div class="sub">Padepokan Markaz Falak Aatro Sun3 Kediri<br>Jumalt Legi 25122026 Qubaila Adzanil Maghrib<br>Oleh Ibnul Yaum Al Qodiri</div>
+<div class="jalan"><span>☾ Hisab Awal Bulan Metode Risalah Qomaroin ☾ Ijtima' ☾ Hilal ☾</span></div>
+</div>
+<div class="card">
+<div id="panelTema" style="display:none;border:1px solid #d4af37;border-radius:14px;padding:10px;margin:10px 0"><div style="text-align:center;color:#d4af37;font-weight:bold">Set Tema</div><div style="text-align:center;margin:10px 0">
+  <button onclick="gantiTema('awal')" style="background:#0a1030;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:8px 12px;margin:3px">Tema Awal</button><button onclick="gantiTema('hijau')" style="background:#0b6b3a;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Hijau Zamrud</button>
+ <button onclick="gantiTema('biru')" style="background:#0b4f7c;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Biru Laut</button><button onclick="gantiTema('ungu')" style="background:#5b2a86;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Ungu Kerajaan</button>
+ <button onclick="gantiTema('marun')" style="background:#7c1d2e;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Merah Marun</button><button onclick="gantiTema('coklat')" style="background:#6b4423;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Cokelat Klasik</button>
+ <button onclick="gantiTema('hitam')" style="background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:8px 12px;margin:3px">Hitam Elegan</button></div></div>
+  <label>Pilih Kota</label><select id="pilihKota" onchange="pilihKota()"></select>
+<div class="row"><div>
+<label>Bulan Hijri</label>
+<select id="bln"><option value="1">1 Muharram</option><option value="2">2 Shafar</option><option value="3">3 Robi'ul Awal</option><option value="4">4 Robi'uts Tsani</option><option value="5">5 Jumadal Ula</option><option value="6">6 Jumadal Akhiroh</option><option value="7" selected>7 Rojab</option><option value="8">8 Sya'ban</option><option value="9">9 Ramadlan</option><option value="10">10 Syawwal</option><option value="11">11 Dzul Qo'dah</option><option value="12">12 Dzul Hijjah</option></select>
+</div><div>
+  <label>Tahun Hijri</label><input id="thn" type="number" value="1448">
+</div></div>
+  <label>Markaz Hisab</label><input id="lok" value="Kediri Jawa Timur">
+<div class="row"><div><label>Latitude °</label><input id="ltd" type="number" value="-7"></div><div><label>'</label><input id="ltm" type="number" value="49"></div><div><label>"</label><input id="lts" type="number" value="0"></div></div>
+<div class="row"><div><label>Longitude °</label><input id="btd" type="number" value="112"></div><div><label>'</label><input id="btm" type="number" value="2"></div><div><label>"</label><input id="bts" type="number" value="0"></div></div>
+<div class="row"><div><label>Elevasi</label><input id="tt" type="number" value="65"></div><div><label>Time Zone</label><input id="tz" type="number" value="7"></div></div>
+<div class="row"><button id="hitung">HITUNG</button><button id="hapus">HAPUS</button></div>
+<div class="row" style="margin-top:8px"><button id="kopi">KOPI</button><button id="ekspor">EKSPOR</button></div>
+<div id="menuEkspor" style="display:none;gap:8px;margin-top:8px"><button id="eksPdf" style="background-color:#c62828!important;background-image:none!important;color:#fff!important">PDF</button><button id="eksWord" style="background-color:#1565c0!important;background-image:none!important;color:#fff!important">WORD</button></div>
+  <div style="text-align:center;margin:10px 0"><button onclick="var e=document.getElementById('panelTema');this.parentNode.after(e);e.style.display=e.style.display=='none'?'block':'none'" style="background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:10px 18px;font-weight:bold;flex:none">⚙ Pengaturan Tema</button></div>
+</div>
+<div class="card"><div id="hasilA"></div></div>
+<div class="card"><div id="hasilB"></div></div>
+</div>
+<script>
+  
+function fmt00(x){return String(Math.trunc(x)).padStart(2,'0');}
+function fmt0000(x){return x.toFixed(2).padStart(5,'0');}
+function HilalSulam(BlnH,ThnH,Lt,Bt,kota){
+let bln,thn,ThnM,ThnMj,ThnMb,BlnM;
+bln=BlnH;
+thn=ThnH;
+let Kota=kota;
+if(bln<2){ThnM=thn-2;}
+else{ThnM=thn-1;}
+if(bln<2){BlnM=12;}
+else{BlnM=bln-1;}
+let ThnMj1=(Math.floor(ThnM/30)*30)-10;
+let ThnMb1=ThnM-ThnMj1;
+if(ThnMb1>29){ThnMj=ThnMj1+30;}
+else{ThnMj=ThnMj1;}
+ThnMb=ThnM-ThnMj;
+let TandaA,TandaB,ThnB;
+if(ThnMb<10){TandaA="0";}
+else{TandaA="";}
+if(BlnM<10){TandaB="0";}
+else{TandaB="";}
+let AlamahMj,AlhissohMj,AlwasatMj,AlkhosohMj,AlmarkazMj,AlaujMj;
+AlamahMj=AlamahMajmuahSulam(ThnMj);
+AlhissohMj=AlhissohMajmuahSulam(ThnMj);
+AlwasatMj=AlwasatMajmuahSulam(ThnMj);
+AlkhosohMj=AlkhosohMajmuahSulam(ThnMj);
+AlmarkazMj=AlmarkazMajmuahSulam(ThnMj);
+AlaujMj=AlaujMajmuahSulam(ThnMj);
+let AlamahMb,AlhissohMb,AlwasatMb,AlkhosohMb,AlmarkazMb,AlaujMb;
+AlamahMb=AlamahMabsuthohSulam(ThnMb);
+AlhissohMb=AlHissohMabsuthohSulam(ThnMb);
+AlwasatMb=AlwasatMabsuthohSulam(ThnMb);
+AlkhosohMb=AlkhosohMabsuthohSulam(ThnMb);
+AlmarkazMb=AlmarkazMabsuthohSulam(ThnMb);
+AlaujMb=AlaujMabsuthohSulam(ThnMb);
+let AlamahBln,AlhissohBln,AlwasatBln,AlkhosohBln,AlmarkazBln;
+AlamahBln=AlamahBulanSulam(BlnM);
+AlhissohBln=AlhissohBulanSulam(BlnM);
+AlwasatBln=AlwasatBulanSulam(BlnM);
+AlkhosohBln=AlkhosohBulanSulam(BlnM);
+AlmarkazBln=AlmarkazBulanSulam(BlnM);
+let Alamah,Alhissoh,Alkhosoh,Alwasat1,Almarkaz,Alauj;
+Alamah=ModFDiv(AlamahMj+AlamahMb+AlamahBln,168);
+Alhissoh=ModFDiv(AlhissohMj+AlhissohMb+AlhissohBln,360);
+Alwasat1=ModFDiv(AlwasatMj+AlwasatMb+AlwasatBln,360);
+Alkhosoh=ModFDiv(AlkhosohMj+AlkhosohMb+AlkhosohBln,360);
+Almarkaz=ModFDiv(AlmarkazMj+AlmarkazMb+AlmarkazBln,360);
+Alauj=ModFDiv(AlaujMj+AlaujMb,360);
+let A1,B1,C,Tk,Tm,Bgm,Ts,Ws,Ms;
+let Mdl1,C1;
+let BrjMdl1,DrjMdl1;
+let TandaMdl1,TandaMdl1a;
+Mdl1=Math.trunc(Alkhosoh);
+C1=Alkhosoh-Mdl1;
+BrjMdl1=Math.trunc(Mdl1/30);
+DrjMdl1=((Mdl1/30)-BrjMdl1)*30;
+if(BrjMdl1<10){TandaMdl1="0";}
+else{TandaMdl1="";}
+TandaMdl1a=TandaMdl1+Math.trunc(BrjMdl1);
+//LANJUT1
+  A1=TkKhosoh(Math.trunc(Alkhosoh));
+B1=TkKhosoh(Math.trunc(Alkhosoh)+1);
+Tk=A1-(A1-B1)*ModFDiv(Alkhosoh,1);
+let T1;
+if(A1<B1){T1="(+)";}
+else{T1="(-)";}
+
+let A2,B2;
+let Mdl2,C2;
+let BrjMdl2,DrjMdl2;
+let TandaMdl2,TandaMdl2a;
+Mdl2=Math.trunc(Almarkaz);
+C2=Almarkaz-Mdl2;
+BrjMdl2=Math.trunc(Mdl2/30);
+DrjMdl2=((Mdl2/30)-BrjMdl2)*30;
+if(BrjMdl2<10){TandaMdl2="0";}
+else{TandaMdl2="";}
+TandaMdl2a=TandaMdl2+Math.trunc(BrjMdl2);
+A2=TkMarkaz(Math.trunc(Almarkaz));
+B2=TkMarkaz(Math.trunc(Almarkaz)+1);
+Tm=A2-(A2-B2)*ModFDiv(Almarkaz,1);
+let T2;
+if(A2<B2){T2="(+)";}
+else{T2="(-)";}
+
+Bgm=Tk+Tm;
+Ts=((5/60)*Bgm)+Tm;
+Ws=Alwasat1;
+
+let BrjWs,DrjWs;
+BrjWs=Math.trunc(Ws/30);
+DrjWs=((Ws/30)-BrjWs)*30;
+let TandaW,TandaWa;
+if(BrjWs<10){TandaW="0";}
+else{TandaW="";}
+TandaWa=TandaW+Math.trunc(BrjWs);
+
+Ms=ModFDiv(Ws-Ts,360);
+let BrjMs,DrjMs;
+BrjMs=Math.trunc(Ms/30);
+DrjMs=((Ms/30)-BrjMs)*30;
+let TandaM,TandaMa;
+if(BrjMs<10){TandaM="0";}
+else{TandaM="";}
+TandaMa=TandaM+Math.trunc(BrjMs);
+
+let Mdl3,A3,B3,C3,TkAyV,Bm;
+  Mdl3=Math.trunc(Ms/5)*5;
+C3=Ms-Mdl3;
+A3=TkAy(Mdl3);
+B3=TkAy(Mdl3+5);
+TkAyV=A3-(A3-B3)*C3/5;
+Bm=Bgm-TkAyV;
+
+let BrjMdl3,DrjMdl3;
+BrjMdl3=Math.trunc(Mdl3/30);
+DrjMdl3=((Mdl3/30)-BrjMdl3)*30;
+let TandaMdl3,TandaMdl3a;
+if(BrjMdl3<10){TandaMdl3="0";}
+else{TandaMdl3="";}
+TandaMdl3a=TandaMdl3+Math.trunc(BrjMdl3);
+
+let Mdl4,A4,B4,C4,HissohSaah,Ta;
+Mdl4=Math.trunc(Alkhosoh/5)*5;
+C4=Alkhosoh-Mdl4;
+A4=TkHs(Mdl4);
+B4=TkHs(Mdl4+5);
+HissohSaah=A4-(A4-B4)*C4/5;
+Ta=HissohSaah*Bm;
+
+let BrjMdl4,DrjMdl4;
+BrjMdl4=Math.trunc(Mdl4/30);
+DrjMdl4=((Mdl4/30)-BrjMdl4)*30;
+let TandaMdl4,TandaMdl4a;
+if(BrjMdl4<10){TandaMdl4="0";}
+else{TandaMdl4="";}
+TandaMdl4a=TandaMdl4+Math.trunc(BrjMdl4);
+
+let AlamahB,YaumB,JamB;
+AlamahB=ModFDiv(Alamah-Ta,168);
+YaumB=Math.trunc(AlamahB/24);
+JamB=((AlamahB/24)-YaumB)*24;
+let TandaJ,TandaJa;
+if(YaumB<10){TandaJ="0";}
+else{TandaJ="";}
+TandaJa=TandaJ+Math.trunc(YaumB);
+
+let Tinggi,Lama;
+Tinggi=(24-JamB)/2;
+Lama=Tinggi/15;
+
+let A5,B5,Aq,Nh;
+A5=TkQomar(Math.trunc(Alhissoh));
+B5=TkQomar(Math.trunc(Alhissoh)+1);
+Aq=A5-(A5-B5)*ModFDiv(Alhissoh,1);
+Nh=Aq/15+Lama;
+
+//Hisab Lokal
+let BtB,FtA,FtB,FT,AbsFT;
+BtB=110+24/60;
+FtA=Bt-BtB;
+FT=(Bt-BtB)/15;
+AbsFT=Math.abs(FT);
+FtA=Math.abs(FtA);
+let Ket1,Ket2,Ket3;
+if(FT>0){Ket1="Untuk Menambah Alamah Semarang";}
+else{Ket1="Untuk Mengurangi Alamah Semarang";}
+if(FT>0){Ket2="Karena Di Timur Semarang";}
+else{Ket2="Karena Di Barat Semarang";}
+if(FT>0){Ket3="(+)";}
+else{Ket3="(-)";}
+
+let AlamahC,YaumC,JamC;
+AlamahC=ModFDiv(AlamahB+FT,168);
+YaumC=Math.trunc(AlamahC/24);
+JamC=((AlamahC/24)-YaumC)*24;
+let TandaC1,TandaC1a;
+if(YaumC<10){TandaC1="0";}
+else{TandaC1="";}
+TandaC1a=TandaC1+Math.trunc(YaumC);
+
+let Tinggi2,Lama2;
+Tinggi2=(24-JamC)/2;
+Lama2=Tinggi2/15;
+let Nh2=Aq/15+Lama2;
+//LANJUT2
+  let BlnH1=NmBlnH(bln)+""+Math.trunc(thn);
+let HrG=TandaC1a+"("+NmHr2(Math.trunc(YaumC))+")";
+
+let AlamahZ,YaumZ,JamZ;
+AlamahZ=ModFDiv(AlamahB+FT-6,168);
+YaumZ=Math.trunc(AlamahZ/24);
+JamZ=((AlamahZ/24)-YaumZ)*24;
+let TandaC2,TandaC2a;
+if(YaumZ<10){TandaC2="0";}
+else{TandaC2="";}
+TandaC2a=TandaC2+Math.trunc(YaumZ);
+let HrZ=TandaC2a+"("+NmHr2(Math.trunc(YaumZ))+")";
+
+let Keadaan;
+Keadaan=Haiah(Ms);
+
+let Mail,AbsMail;
+Mail=Deg(Asn(SinA(Ms)*SinA(23.45)));
+AbsMail=Math.abs(Mail);
+let Arah,ArahM;
+if(Mail<0){Arah="Selatan Titik Barat";}
+else{Arah="Utara Titik Barat";}
+ArahM=DM(AbsMail)+""+Arah;
+
+let ArahB;
+if(Mail<Lt){ArahB="Selatan Markaz";}
+else{ArahB="Utara Markaz";}
+
+let LamaH=Math.trunc(AskRound0(Lama2*60))+"Menit";
+let Besar=AskRound2(Nh2)+"Jari";
+
+//IJTIMAK Hakiki
+let JdItimak,JamIjt,TglIjt,BlnIjt,ThnIjt,HrIjt,PsIjt;
+JdItimak=IjtimakTsimar(bln,thn,7)[1];
+JamIjt=IjtimakTsimar(bln,thn,7)[2];
+TglIjt=JdToTgl(JdItimak)[1];
+BlnIjt=JdToTgl(JdItimak)[2];
+ThnIjt=JdToTgl(JdItimak)[3];
+HrIjt=JdToTgl(JdItimak)[4];
+PsIjt=JdToTgl(JdItimak)[5];
+let Tgl=Math.trunc(TglIjt)+""+NmBlnM(Math.trunc(BlnIjt))+""+Math.trunc(ThnIjt);
+let Harpas=NmHr2(Math.trunc(HrIjt))+""+NmPs(Math.trunc(PsIjt));
+
+let HasilB;
+HasilB=
+""+'\n'+
+"      HASIL HISAB RISALAH QOMARPIN"+'\n'+
+""+'\n'+
+"                     Al-Alamah  | Al-Hissoh "+'\n'+
+"                      Y  H  M   |  B  D  M "+'\n'+
+"Tahun Majmuah "+Math.trunc(ThnMj)+"= "+AlamahX(AlamahMj)[1]+""+AlamahX(AlamahMj)[2]+"| "+BurujX(AlhissohMj)[1]+""+BurujX(AlhissohMj)[2]+'\n'+
+"Tahun Mabsuthoh "+TandaA+Math.trunc(ThnMb)+"= "+AlamahX(AlamahMb)[1]+""+AlamahX(AlamahMb)[2]+"| "+BurujX(AlhissohMb)[1]+""+BurujX(AlhissohMb)[2]+'\n'+
+"Bulan           "+TandaB+Math.trunc(BlnM)+"= "+AlamahX(AlamahBln)[1]+""+AlamahX(AlamahBln)[2]+"| "+BurujX(AlhissohBln)[1]+""+BurujX(AlhissohBln)[2]+'\n'+
+"Harokat Ghoiru M   = "+AlamahX(Alamah)[1]+""+AlamahX(Alamah)[2]+"| "+BurujX(Alhissoh)[1]+""+BurujX(Alhissoh)[2]+'\n'+
+""+'\n'+
+"                     Al-Wasat   | Al-Khosoh "+'\n'+
+"                      B  D  M   |  B  D  M "+'\n'+
+"Tahun Majmuah "+Math.trunc(ThnMj)+"= "+BurujX(AlwasatMj)[1]+""+BurujX(AlwasatMj)[2]+"| "+BurujX(AlkhosohMj)[1]+""+BurujX(AlkhosohMj)[2]+'\n'+
+"Tahun Mabsuthoh "+TandaA+Math.trunc(ThnMb)+"= "+BurujX(AlwasatMb)[1]+""+BurujX(AlwasatMb)[2]+"| "+BurujX(AlkhosohMb)[1]+""+BurujX(AlkhosohMb)[2]+'\n'+
+"Bulan           "+TandaB+Math.trunc(BlnM)+"= "+BurujX(AlwasatBln)[1]+""+BurujX(AlwasatBln)[2]+"| "+BurujX(AlkhosohBln)[1]+""+BurujX(AlkhosohBln)[2]+'\n'+
+"Harokat Ghoiru M   = "+BurujX(Alwasat1)[1]+""+BurujX(Alwasat1)[2]+"| "+BurujX(Alkhosoh)[1]+""+BurujX(Alkhosoh)[2]+'\n'+
+""+'\n'+
+"                     Al-Markaz  |  "+'\n'+
+"                      B  D  M   |   "+'\n'+
+"Tahun Majmuah "+Math.trunc(ThnMj)+"= "+BurujX(AlmarkazMj)[1]+""+BurujX(AlmarkazMj)[2]+"| "+'\n'+
+"Tahun Mabsuthoh "+TandaA+Math.trunc(ThnMb)+"= "+BurujX(AlmarkazMb)[1]+""+BurujX(AlmarkazMb)[2]+"| "+'\n'+
+"Bulan           "+TandaB+Math.trunc(BlnM)+"= "+BurujX(AlmarkazBln)[1]+""+BurujX(AlmarkazBln)[2]+"| "+'\n'+
+"Harokat Ghoiru M   = "+BurujX(Almarkaz)[1]+""+BurujX(Almarkaz)[2]+"|"+
+""+'\n'+
+"                       "+'\n'+
+"                      B  D  M  S   "+'\n'+
+"1.TA'DIL KHOSHOH        "+'\n'+
+"  Al-Khoshoh       = "+BurujX(Alkhosoh)[1]+""+BurujX(Alkhosoh)[2]+'\n'+
+"  Al-Madkhul       = "+TandaMdl1a+""+DM(DrjMdl1)+"(-)"+'\n'+
+"  Al-Kasru         =    "+DM(C1)+'\n'+
+"  Satar Awal       =    "+DM(A1)+'\n'+
+"  Satar Tsani      =    "+DM(B1)+"(-)"+'\n'+
+"  Al-Fadlu         =    "+DM(Math.abs(A1-B1))+'\n'+
+"  Al-Kasru         =    "+DM(C1)+"(x)"+'\n'+
+"  Hasil Dlorbi     =    "+DMS(Math.abs(A1-B1)*C1)+'\n'+
+"  Satar Awal       =    "+DM(A1)+'\n'+
+"  Hasil Dlorbi     =    "+DMS(Math.abs(A1-B1)*C1)+T1+'\n'+
+"  Ta'dil Khosoh    =    "+DMS(Tk)+'\n'+
+""+'\n'+
+//LANJUT3
+  "2.TA'DIL MARKAZ        "+'\n'+
+"  Al-Markaz        = "+BurujX(Almarkaz)[1]+""+BurujX(Almarkaz)[2]+'\n'+
+"  Al-Madkhul       = "+TandaMdl2a+""+DM(DrjMdl2)+"(-)"+'\n'+
+"  Al-Kasru         =    "+DM(C2)+'\n'+
+"  Satar Awal       =    "+DM(A2)+'\n'+
+"  Satar Tsani      =    "+DM(B2)+"(-)"+'\n'+
+"  Al-Fadlu         =    "+DM(Math.abs(A1-B1))+'\n'+
+"  Al-Kasru         =    "+DM(C2)+"(x)"+'\n'+
+"  Hasil Dlorbi     =    "+DMS(Math.abs(A2-B2)*C2)+'\n'+
+"  Satar Awal       =    "+DM(A2)+'\n'+
+"  Hasil Dlorbi     =    "+DMS(Math.abs(A2-B2)*C2)+T2+'\n'+
+"  Ta'dil Markaz    =    "+DMS(Tm)+'\n'+
+""+'\n'+
+"3.BU'DUN NAYYIROIN AL-GHOIRU AL-MU'ADDAL"+'\n'+
+"  Ta'dil Khosoh    =    "+DMS(Tk)+'\n'+
+"  Ta'dil Markaz    =    "+DMS(Tm)+"(+)"+'\n'+
+"  Albu'du G.Muadal =    "+DMS(Bgm)+'\n'+
+""+'\n'+
+"4.TA'DILUSY SYAMS"+'\n'+
+"  Albu'du G.Muadal =    "+DMS(Bgm)+'\n'+
+"  Al-Qoidah        =    "+DMS(5/60)+"(x)"+'\n'+
+"  Hasil Dlorbi     =    "+DMS((5/60)*Bgm)+'\n'+
+"  Ta'dil Markaz    =    "+DMS(Tm)+"(+)"+'\n'+
+"  Ta'dilusy Syams  =    "+DMS(Ts)+'\n'+
+""+'\n'+
+"5.WASAT SYAMS"+'\n'+
+"  Al-Markaz        = "+BurujX(Almarkaz)[1]+""+BurujX(Almarkaz)[2]+'\n'+
+"  Al-Auj           = "+BurujX(Alauj)[1]+""+BurujX(Alauj)[2]+"(+)"+'\n'+
+"  Wasat Syams      = "+TandaWa+""+DMS(DrjWs)+'\n'+
+""+'\n'+
+"6.MUQOWWAM SYAMS"+'\n'+
+"  Wasat Syams      = "+TandaWa+""+DMS(DrjWs)+'\n'+
+"  Ta'dilusy Syams  =    "+DMS(Ts)+"(-)"+'\n'+
+"  Muqowwam Syams   = "+TandaMa+""+DMS(DrjMs)+'\n'+
+""+'\n'+
+"7.DAQO'IQ TA'DIL AYYAM"+'\n'+
+"  Muqowwam Syams   = "+TandaMa+""+DMS(DrjMs)+'\n'+
+"  Al-Madkhul       = "+TandaMdl3a+""+DMS(DrjMdl3)+"(-)"+'\n'+
+"  Al-Kasru         =    "+DMS(C3)+'\n'+
+"  Satar Awal       =    "+DMS(A3)+'\n'+
+"  Satar Tsani      =    "+DMS(B3)+'\n'+
+"  Ta'dil Ayyam     =    "+DMS(TkAyV)+'\n'+
+""+'\n'+
+"8.AL-BU'DU BAINA NAYYIROIN AL-MU'ADDAL"+'\n'+
+"  Albu'du G.Muadal =    "+DMS(Bgm)+'\n'+
+"  Ta'dil Ayyam     =    "+DMS(TkAyV)+"(-)"+'\n'+
+"  Albu'du Muadal   =    "+DMS(Bm)+'\n'+
+""+'\n'+
+"9.HISHOTUS SA'AH"+'\n'+
+"  Al-Khoshoh       = "+BurujX(Alkhosoh)[1]+""+BurujX(Alkhosoh)[2]+'\n'+
+"  Al-Madkhul       = "+TandaMdl4a+""+DMS(DrjMdl4)+"(-)"+'\n'+
+"  Al-Kasru         =    "+DMS(C4)+'\n'+
+"  Satar Awal       =    "+DMS(A4)+'\n'+
+"  Satar Tsani      =    "+DMS(B4)+'\n'+
+"  Hishotus Sa'ah   =    "+DMS(HissohSaah)+'\n'+
+""+'\n'+
+"10.TA'DIL AL-ALAMAH"+'\n'+
+"   Hishotus Sa'ah  =    "+DMS(HissohSaah)+'\n'+
+"   Albu'du Muadal  =    "+DMS(Bm)+"(x)"+'\n'+
+"   Ta'dil Alamah   =    "+DMS(Ta)+'\n'+
+""+'\n'+
+"11.AL-ALAMAH AL-MU'ADDALAH SEMARANG"+'\n'+
+"   Al-Alamah       = "+AlamahX(Alamah)[1]+""+AlamahX(Alamah)[2]+'\n'+
+"   Ta'dil Alamah   =    "+DMS(Ta)+"(-)"+'\n'+
+"   Alamah Semarang = "+TandaJa+""+DMS(JamB)+'\n'+
+""+'\n'+
+//LANJUT4
+  "12.IRTIFA' HILAL / TINGGI HILAL"+'\n'+
+"   Al-Qoidah       =    24"+'\n'+
+"   Jam Alamah      =    "+DMS(JamB)+"(-)"+'\n'+
+"   Adadus Sa'ah    =    "+DMS(24-JamB)+'\n'+
+"   Al-Qoidah       =    "+DMS(30/60)+"(x)"+'\n'+
+"   Irtifa' Hilal   =    "+DMS(Tinggi)+'\n'+
+""+'\n'+
+"13.MUKTSUL HILAL / LAMA HILAL"+'\n'+
+"   Irtifa' Hilal   =    "+DMS(Tinggi)+'\n'+
+"   Al-Qoidah       =    "+DMS(4/60)+"(x)"+'\n'+
+"   Lama Hilal      =    "+DMS(Lama)+'\n'+
+""+'\n'+
+"14.'ARDUL QOMAR        "+'\n'+
+"   Al-Hissoh       = "+BurujX(Alhissoh)[1]+""+BurujX(Alhissoh)[2]+'\n'+
+"   Satar Awal      =    "+DMS(A5)+'\n'+
+"   Satar Tsani     =    "+DMS(B5)+'\n'+
+"   'Ardul Qomar    =    "+DMS(Aq)+'\n'+
+""+'\n'+
+"15.QOUS NUR HILAL        "+'\n'+
+"   'Ardul Qomar    =    "+DMS(Aq)+'\n'+
+"   Al-Qoidah       =    "+DMS(4/60)+"(x)"+'\n'+
+"   Hasil Dlorbi    =    "+DMS((4/60)*Aq)+'\n'+
+"   Muktsul Hilal   =    "+DMS(Lama)+"(+)"+'\n'+
+"   Qous Nur Hilal  =    "+DMS(Nh)+'\n'+
+""+'\n'+
+"16.HASIL HISAB SESUAI LOKASI INPUT        "+'\n'+
+"   Markaz Hisab    =   "+Kota+'\n'+
+"   Latitude        =    "+DMS(Lt)+'\n'+
+"   Longitude       =    "+DMS(Bt)+'\n'+
+""+'\n'+
+"17.SELISIH JAM DENGAN SEMARANG        "+'\n'+
+"   Longitude       =   "+DMS(Bt)+'\n'+
+"   Thul Semarang   =   "+DMS(BtB)+"(-)"+'\n'+
+"   Selisih Thul    =    "+DMS(FtA)+'\n'+
+"   Al-Qoidah       =    "+DMS(4/60)+"(x)"+'\n'+
+"   Selisih Jam     =    "+DMS(AbsFT)+'\n'+
+"   Keterangan -->"+Ket1+'\n'+
+"                  "+Ket2+'\n'+
+""+'\n'+
+"18.AL-ALAMAH AL-MUWAFIQOH"+'\n'+
+"   Alamah Semarang = "+TandaJa+""+DMS(JamB)+'\n'+
+"   Selisih Jam     =    "+DMS(AbsFT)+Ket3+'\n'+
+"   Alamah          = "+TandaC1a+""+DMS(JamC)+'\n'+
+""+'\n'+
+"19.IRTIFA' HILAL / TINGGI HILAL"+'\n'+
+"   Al-Qoidah       =    24"+'\n'+
+"   Jam Alamah      =    "+DMS(JamC)+"(-)"+'\n'+
+"   Adadus Sa'ah    =    "+DMS(24-JamC)+'\n'+
+"   Al-Qoidah       =    "+DMS(30/60)+"(x)"+'\n'+
+"   Irtifa' Hilal   =    "+DMS(Tinggi2)+'\n'+
+""+'\n'+
+"20.MUKTSUL HILAL / LAMA HILAL"+'\n'+
+"   Irtifa' Hilal   =    "+DMS(Tinggi2)+'\n'+
+"   Al-Qoidah       =    "+DMS(4/60)+"(x)"+'\n'+
+"   Lama Hilal      =    "+DMS(Lama2)+'\n'+
+""+'\n'+
+"21.QOUS NUR HILAL        "+'\n'+
+"   'Ardul Qomar    =    "+DMS(Aq)+'\n'+
+"   Al-Qoidah       =    "+DMS(4/60)+"(x)"+'\n'+
+"   Hasil Dlorbi    =    "+DMS((4/60)*Aq)+'\n'+
+"   Muktsul Hilal   =    "+DMS(Lama2)+"(+)"+'\n'+
+"   Qous Nur Hilal  =    "+DMS(Nh2)+'\n'+
+"";
+
+let HasilA;
+HasilA=
+"1.BULAN HIJRIYAH   = "+NmBlnH(Math.trunc(BlnH))+""+Math.trunc(thn)+'\n'+
+"2.IJTIMA' "+'\n'+
+"  a.Waktu Ghurubiyah "+'\n'+
+"    1.Hari         = "+HrG+'\n'+
+"    2.Pukul        = "+DMS(JamC)+'\n'+
+"  b.Waktu Zawaliyah "+'\n'+
+"    1.Hari         = "+HrZ+'\n'+
+"    2.Pukul        = "+DMS(JamZ)+'\n'+
+"3.TINGGI HILAL     = "+DMS(Tinggi2)+'\n'+
+"4.LAMA HILAL       = "+DMS(Lama2)+'\n'+
+"5.QOUS NUR HILAL   = "+DMS(Nh2)+'\n'+
+"6.KEADAAN HILAL    = "+Keadaan+'\n'+
+""+'\n'+
+"Irtifa'            = "+DM(Tinggi2)+'\n'+
+"Letak Matahari     = "+ArahM+'\n'+
+"Letak Hilal        = "+ArahB+'\n'+
+"Keadaan Hilal      = "+Keadaan+'\n'+
+"Lama               = "+LamaH+'\n'+
+"Besar Cahaya       = "+Besar+'\n'+
+""+'\n'+
+"IJTIMA' KONTEMPORER    "+'\n'+
+"Hari               = "+Harpas+'\n'+
+"Tanggal            = "+Tgl+'\n'+
+"Pukul              = "+DMS(JamIjt)+'\n'+
+"";
+
+let HasilC;
+HasilC=
+" 1.Bulan Hijriyah = "+NmBlnH(Math.trunc(BlnH))+""+Math.trunc(thn)+'\n'+
+" 2.Ijtima' "+'\n'+
+"  a.Waktu Ghurubiyah "+'\n'+
+"    1.Hari        = "+HrG+'\n'+
+"    2.Pukul       = "+DMS(JamC)+'\n'+
+"  b.Waktu Zawaliyah "+'\n'+
+"    1.Hari        = "+HrZ+'\n'+
+"    2.Pukul       = "+DMS(JamZ)+'\n'+
+" 3.Tinggi Hilal   = "+DMS(Tinggi2)+'\n'+
+" 4.Lama Hilal     = "+DMS(Lama2)+'\n'+
+" 5.Qous Nur Hilal = "+DMS(Nh2)+'\n'+
+" 6.Keadaan Hilal  = "+Keadaan+'\n'+
+"   Irtifa'        = "+DM(Tinggi2)+'\n'+
+"   Letak Matahari = "+ArahM+'\n'+
+"   Letak Hilal    = "+ArahB+'\n'+
+"   Keadaan Hilal  = "+Keadaan+'\n'+
+"   Lama           = "+LamaH+'\n'+
+"   Besar Cahaya   = "+Besar+'\n'+
+""+'\n'+
+" IJTIMA' KONTEMPORER    "+'\n'+
+" Hari              = "+Harpas+'\n'+
+" Tanggal           = "+Tgl+'\n'+
+" Pukul             = "+DMS(JamIjt)+'\n'+
+"";
+
+let HasilD;
+HasilD=
+" 3.Fatkhu Roufil Manan  = "+DMS(Tinggi2);
+
+return ["",HasilA,HasilB,HasilD];
+}
+//LANJUT5
+  function DalilMajmuah(data){
+let Dalil;
+if(data==1400){Dalil=1;}
+else if(data==1430){Dalil=2;}
+else if(data==1460){Dalil=3;}
+else if(data==1490){Dalil=4;}
+else if(data==1520){Dalil=5;}
+else{Dalil=2;}
+return Dalil;
+}
+function AlamahMajmuahSulam(data){
+let Dalil=DalilMajmuah(data);
+let A=[0,7,5,3,1,6];
+let B=[0,22,22,23,23,23];
+let C=[0,43,58,13,28,43];
+return A[Dalil]*24+B[Dalil]+C[Dalil]/60;
+}
+function AlhissohMajmuahSulam(data){
+let Dalil=DalilMajmuah(data);
+let A=[0,3,11,7,3,11];
+let B=[0,4,5,6,8,9];
+let C=[0,6,30,54,18,43];
+return A[Dalil]*30+B[Dalil]+C[Dalil]/60;
+}
+function AlwasatMajmuahSulam(data){
+let Dalil=DalilMajmuah(data);
+let A=[0,7,8,10,11,0];
+let B=[0,19,27,6,14,22];
+let C=[0,21,45,9,32,57];
+return A[Dalil]*30+B[Dalil]+C[Dalil]/60;
+}
+function AlkhosohMajmuahSulam(data){
+let Dalil=DalilMajmuah(data);
+let A=[0,0,10,8,6,4];
+let B=[0,27,21,15,9,3];
+let C=[0,53,49,46,43,40];
+return A[Dalil]*30+B[Dalil]+C[Dalil]/60;
+}
+function AlmarkazMajmuahSulam(data){
+let Dalil=DalilMajmuah(data);
+let A=[0,4,5,6,8,9];
+let B=[0,7,15,23,1,9];
+let C=[0,19,19,19,19,19];
+return A[Dalil]*30+B[Dalil]+C[Dalil]/60;
+}
+function AlaujMajmuahSulam(data){
+let Dalil;
+if(data==1420){Dalil=1;}
+else if(data==1430){Dalil=2;}
+else if(data==1440){Dalil=3;}
+else if(data==1460){Dalil=4;}
+else if(data==1470){Dalil=5;}
+else{Dalil=3;}
+let A=[0,3,3,3,3,3];
+let B=[0,12,12,12,12,12];
+let C=[0,18,26,34,42,58];
+return A[Dalil]*30+B[Dalil]+C[Dalil]/60;
+}
+//LANJUT6
+  //MABSUTHOH
+function Tab(A,B,C,d,k){return A[d]*k+B[d]+C[d]/60;}
+function AlamahMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,4,1,6,3,7,5,2,6,4,1,6,3,7,5,2,6,4,1,5,3,7,5,2,6,4,1,5,3,7,5];
+let B=[0,8,17,2,11,20,4,13,22,7,16,0,9,18,3,12,20,5,14,23,8,16,1,10,19,4,13,21,6,15,0];
+let C=[0,48,37,25,14,2,51,39,28,16,5,53,42,30,19,7,56,44,33,21,10,58,47,35,24,12,1,49,38,26,15];
+return Tab(A,B,C,Dalil,24);
+}
+function AlHissohMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,8];
+let B=[0,8,16,24,2,10,18,26,4,12,20,28,6,14,22,0,8,16,24,2,10,18,27,5,13,21,29,7,15,23,1];
+let C=[0,2,5,8,11,14,16,19,22,25,28,30,33,36,39,42,44,47,50,53,56,58,1,4,7,10,12,15,18,21,24];
+return Tab(A,B,C,Dalil,30);
+}
+function AlwasatMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,11,11,10,10,10,9,9,9,8,8,8,7,7,6,6,6,5,5,5,4,4,4,3,3,3,2,2,1,1,1];
+let B=[0,19,8,27,17,6,25,14,4,23,12,2,21,10,29,19,8,27,17,6,25,14,4,23,12,2,21,10,29,19,8];
+let C=[0,16,33,50,7,24,40,57,14,31,48,4,21,38,55,12,28,45,2,19,36,52,9,26,43,0,16,33,50,7,24];
+return Tab(A,B,C,Dalil,30);
+}
+function AlkhosohMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,10,8,6,5,3,1,0,10,8,7,5,3,2,0,10,9,7,5,4,2,0,11,9,7,6,4,2,1,11,9];
+let B=[0,9,19,29,9,18,28,8,18,28,7,17,27,7,17,26,6,16,26,6,15,25,5,15,25,4,14,24,4,14,23];
+let C=[0,47,35,23,11,59,47,35,23,11,59,46,34,22,10,58,46,34,22,10,58,45,33,21,9,57,45,33,21,9,57];
+return Tab(A,B,C,Dalil,30);
+}
+function AlmarkazMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,11,11,10,10,10,9,9,9,8,8,8,7,7,6,6,6,5,5,5,4,4,4,3,3,3,2,2,1,1,1];
+let B=[0,19,8,27,17,6,25,14,4,23,12,1,21,10,29,19,8,27,16,6,25,14,3,23,12,1,20,10,29,18,8];
+let C=[0,16,32,48,4,20,36,52,8,24,40,56,12,28,44,0,16,32,48,4,20,36,52,8,24,40,56,12,28,44,0];
+return Tab(A,B,C,Dalil,30);
+}
+function AlaujMabsuthohSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,0,0,0,0,0,0,0,0,0,4,1,6,3,7,5,2,6,4,1,0,0,0,0,0,0,0,0,0,0,4,1,6,3,7,5,2];
+let B=[0,0,0,0,0,0,0,0,0,0,0,4,1,6,3,7,5,2,6,4,1,0,0,0,0,0,0,0,0,0,0,4,1,6,3,7,5,2];
+let C=[0,0,2,2,3,4,5,6,6,7,8,4,1,6,3,7,5,2,6,4,1,0,0,0,0,0,0,0,0,0,0,4,1,6,3,7,5,2];
+return Tab(A,B,C,Dalil,30);
+}
+//LANJUT7
+  //SYUHUR
+function AlamahBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,1,3,4,6,7,2,3,5,6,1,2,4];
+let B=[0,12,1,14,2,15,4,17,5,18,7,20,8];
+let C=[0,44,28,12,56,40,24,8,52,36,20,4,48];
+return Tab(A,B,C,Dalil,24);
+}
+function AlhissohBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,1,2,3,4,5,6,7,8,9,10,11,0];
+let B=[0,0,1,2,2,3,4,4,5,6,6,7,8];
+let C=[0,40,20,1,41,21,1,42,22,3,42,23,3];
+return Tab(A,B,C,Dalil,30);
+}
+function AlwasatBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,1,2,3,4,5,6,7,8,9,10,11];
+let B=[0,29,28,27,26,25,24,23,22,21,21,20,19];
+let C=[0,6,13,19,26,32,38,45,51,58,4,10,17];
+return Tab(A,B,C,Dalil,30);
+}
+function AlkhosohBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,1,2,3,4,5,6,6,7,8,9,10];
+let B=[0,25,21,17,13,9,4,0,26,22,18,13,9];
+let C=[0,49,38,27,16,5,54,43,32,21,10,59,48];
+return Tab(A,B,C,Dalil,30);
+}
+function AlmarkazBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,1,2,3,4,5,6,7,8,9,10,11];
+let B=[0,29,28,27,26,25,24,23,22,21,21,20,19];
+let C=[0,6,13,19,25,32,38,44,51,57,3,10,16];
+return Tab(A,B,C,Dalil,30);
+}
+function AlaujBulanSulam(data){
+let Dalil=Math.trunc(data);
+let A=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+let B=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+let C=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+return Tab(A,B,C,Dalil,30);
+}
+//LANJUT8
+  function TkTab(A,B,d){let i=Math.trunc(d);return +A.split(',')[i]+B.split(',')[i]/60;}
+function Dalil5(d){return (d>=0&&d<=360&&d%5==0)?d/5+1:1;}
+function TkKhosoh(d){return TkTab(
+"4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,0",
+"59,54,50,45,40,35,30,25,20,15,11,6,1,56,51,47,43,38,33,28,24,19,15,11,7,3,58,54,49,45,41,36,32,28,24,20,15,11,7,3,59,55,51,47,43,40,37,33,29,26,23,19,16,13,10,7,4,1,58,55,52,49,47,44,41,38,36,34,32,29,27,26,25,23,21,18,17,16,15,13,11,9,8,7,6,5,4,3,3,2,2,2,1,1,0,0,0,0,1,1,2,2,3,4,5,6,7,8,9,10,11,12,15,16,18,19,21,23,25,27,30,32,35,37,40,43,46,49,52,55,58,2,5,9,12,15,19,23,27,31,35,39,43,47,51,56,0,5,9,14,19,23,27,32,37,43,48,57,58,3,8,13,19,24,29,35,40,45,51,56,2,7,12,17,22,27,33,39,46,52,59,5,11,16,22,27,33,39,45,50,56,2,8,13,19,24,30,35,40,45,50,56,1,6,11,16,21,26,31,36,41,46,50,55,59,3,8,12,17,21,25,29,33,37,41,44,48,51,54,58,1,4,7,10,13,16,19,21,23,26,29,31,33,36,38,40,41,42,44,46,48,49,50,51,52,53,54,55,56,57,57,58,58,59,59,0,0,0,59,59,59,59,58,57,57,56,55,53,52,50,48,47,46,44,43,41,39,37,35,33,31,29,27,25,23,20,17,15,13,10,7,4,1,58,55,52,49,46,43,40,36,33,29,25,22,18,15,11,7,3,59,55,51,47,43,39,35,31,27,23,18,14,9,5,0,56,52,48,43,39,35,30,24,21,16,11,6,1,57,52,47,42,37,33,28,23,18,13,9,4,0",d);}
+function TkMarkaz(d){return TkTab(
+"1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0",
+"57,59,1,3,5,6,8,10,12,14,16,18,19,21,23,25,27,29,31,32,35,37,39,40,42,44,46,48,50,51,53,55,57,58,59,1,3,5,7,8,9,10,12,13,15,16,17,19,20,21,23,24,26,27,28,30,31,32,33,34,35,36,37,38,39,40,41,41,42,43,44,45,46,46,47,48,48,48,49,49,50,50,51,51,51,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,51,51,51,50,50,49,48,48,47,47,46,45,45,44,43,43,42,41,40,39,38,37,36,35,34,32,30,29,28,27,25,24,22,21,19,18,17,15,14,12,10,8,7,5,3,1,59,57,56,54,52,51,49,47,45,43,42,40,38,36,34,32,30,28,26,23,21,19,17,15,13,11,9,7,5,3,1,59,56,55,53,51,48,46,44,42,40,38,36,34,32,29,27,25,23,21,19,17,15,13,11,10,8,6,4,2,0,58,56,54,52,50,48,47,45,43,42,40,39,37,36,35,33,32,30,29,28,26,25,24,23,21,20,19,18,17,16,15,14,13,12,11,10,9,9,8,7,7,6,6,5,4,4,3,3,2,2,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,2,3,3,4,4,5,6,6,7,7,8,9,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,28,29,30,31,33,34,36,37,38,40,41,43,44,46,47,49,50,52,53,55,56,58,0,2,4,5,7,9,11,13,14,16,18,20,22,23,24,27,29,31,33,34,37,39,41,43,45,46,48,50,52,54,0",d);}
+function TkQomar(d){return TkTab(
+"0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+"0,5,11,16,21,26,31,37,42,47,52,57,3,8,13,18,23,28,33,38,43,48,53,58,2,4,12,16,21,26,30,35,39,44,48,52,56,1,5,9,13,17,21,25,28,32,36,40,43,47,50,53,57,0,3,6,9,12,15,17,20,23,25,27,30,32,34,36,38,40,42,44,45,46,48,50,51,52,54,55,55,56,57,58,59,59,0,0,0,0,0,0,0,0,0,59,59,58,57,56,55,55,54,52,51,50,48,46,45,44,42,40,38,36,34,32,30,27,25,23,20,17,15,12,9,6,3,0,57,53,50,47,43,40,36,32,28,25,21,17,13,9,5,1,56,52,48,44,39,35,30,26,21,16,12,4,2,58,53,48,43,38,33,28,23,18,13,8,3,57,52,47,42,37,31,26,21,16,11,5,0,5,11,16,21,26,31,37,42,47,52,57,3,8,13,18,23,28,33,38,43,48,53,58,2,4,12,16,21,26,30,35,39,44,48,52,56,1,5,9,13,17,21,25,28,32,36,40,43,47,50,53,57,0,3,6,9,12,15,17,20,23,25,27,30,32,34,36,38,40,42,44,45,46,48,50,51,52,54,55,55,56,57,58,59,59,0,0,0,0,0,0,0,0,0,59,59,58,57,56,55,55,54,52,51,50,48,46,45,44,42,40,38,36,34,32,30,27,25,23,20,17,15,12,9,6,3,0,57,53,50,47,43,40,36,32,28,25,21,17,13,9,5,1,56,52,48,44,39,35,30,26,21,16,12,4,2,58,53,48,43,38,33,28,23,18,13,8,3,57,52,47,42,37,31,26,21,16,11,5,0",d);}
+function TkAy(data){
+let A=[0,4,5,6,7,8,9,9,10,11,11,11,11,11,11,10,10,9,9,8,8,7,7,6,6,6,5,6,6,6,7,7,8,9,10,11,12,13,13,14,15,16,16,17,17,17,17,17,16,16,15,14,13,11,10,9,7,6,5,4,3,2,1,1,0,0,0,0,1,1,2,3,3,4];
+return A[Dalil5(data)]/60;
+}
+function TkHs(d){return TkTab(
+"0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2",
+"0,13,13,13,13,12,12,12,12,11,10,10,10,9,8,7,6,5,4,3,2,1,59,57,56,55,54,53,52,50,50,49,48,47,46,46,45,45,45,45,45,45,45,46,46,47,48,48,50,51,52,53,54,55,56,58,59,59,0,1,2,3,4,6,6,7,8,9,10,11,12,12,12,12",Dalil5(d));}
+//LANJUT9
+  function Haiah(Data){
+let data=Math.trunc(Data);
+if(data>=0&&data<=75){return "Miring ke utara";}
+else if(data>=76&&data<=105){return "Terlentang";}
+else if(data>=106&&data<=255){return "Miring ke selatan";}
+else if(data>=256&&data<=285){return "Terlentang";}
+else if(data>=286&&data<=360){return "Miring ke utara";}
+else{return "Miring ke selatan";}
+}
+function ModFDiv(data,data1){return data-data1*Math.floor(data/data1);}
+function AskRound2(Data){
+let A=Math.trunc(Data);
+let B=(Data-A)*100;
+let C=Math.trunc(B);
+let D=B-C;
+let E;
+if(D>0.5){E=1;}
+else{E=0;}
+return A+(C+E)/100;
+}
+function AskRound0(Data){
+let A=Math.trunc(Data);
+let B=(Data-A)*1;
+let C=Math.trunc(B);
+let D=B-C;
+let E;
+if(D>0.5){E=1;}
+else{E=0;}
+return A+(C+E)/1;
+}
+function DM(data){
+let A=Math.abs(data);
+let Drj=Math.trunc(A);
+let Mnt=AskRound0((A-Drj)*60);
+if(Mnt==60){Mnt=0;Drj=Drj+1;}
+let s="";
+if(data<0){s=s+"-";}
+s=s+fmt00(Drj)+"° "+fmt00(Mnt)+"' ";
+return s;
+}
+function DMS(data){
+let s="";
+if(data<0){data=Math.abs(data);s=s+"-";}
+let mnt=(data-Math.trunc(data))*60;
+let dtk=(mnt-Math.trunc(mnt))*60;
+let menit,detik;
+if(dtk>59.95){detik=0;menit=mnt+1;}
+else{detik=dtk;menit=mnt;}
+if(menit>59.99){menit=0;data=data+1;}
+s=s+fmt00(Math.trunc(data))+"° "+fmt00(Math.trunc(menit))+"' "+fmt0000(detik)+"'' ";
+return s;
+}
+function AlamahX(Data){
+let A=Data;
+let A1=Math.trunc(A/24);
+let a=(A1<10?"0":"")+A1;
+let B=((A/24)-A1)*24;
+return ["",a,DM(B)];
+}
+function BurujX(Data){
+let A=Data;
+let A1=Math.trunc(A/30);
+let a=(A1<10?"0":"")+A1;
+let B=((A/30)-A1)*30;
+return ["",a,DM(B)];
+}
+function NmBlnH(Data){
+let M=Data;
+if(M==1){return "Muharram";}
+else if(M==2){return "Shafar";}
+else if(M==3){return "Robi'ul Awal";}
+else if(M==4){return "Robi'uts Tsani";}
+else if(M==5){return "Jumadal Ula";}
+else if(M==6){return "Jumadal Akhiroh";}
+else if(M==7){return "Rojab";}
+else if(M==8){return "Sya'ban";}
+else if(M==9){return "Ramadlan";}
+else if(M==10){return "Syawwal";}
+else if(M==11){return "Dzul Qo'dah";}
+else if(M==12){return "Dzul Hijjah";}
+else{return "Muharram";}
+}
+function NmHr(Data){
+let M=Data;
+if(M==0){return "(Sabtu)";}
+if(M==1){return "(Ahad)";}
+else if(M==2){return "(Senin)";}
+else if(M==3){return "(Selasa)";}
+else if(M==4){return "(Rabu)";}
+else if(M==5){return "(Kamis)";}
+else if(M==6){return "(Jum'at)";}
+else if(M==7){return "(Sabtu)";}
+else{return "(Ahad)";}
+}
+function Rad(Deg){return Deg*(Math.atan(1)/45);}
+function Sin(Data){return Math.sin(Data);}
+function Deg(Rad){return Rad*(45/Math.atan(1));}
+function SinA(Data){return Math.sin(Rad(Data));}
+function CosA(Data){return Math.cos(Rad(Data));}
+function TanA(Data){return Math.tan(Rad(Data));}
+function Asn(number){
+if(Math.abs(number)==1){return (2*Math.atan(1))*number;}
+else{return Math.atan(number/Math.sqrt(-number*number+1));}
+}
+function IjtimakTsimar(BlnH,ThnH,Tz){
+let Hy,K,T,Jde,E,M,N,F,G,h,a,Y,Tk1,Tk2,Tk3,Tk4,Tk;
+Hy=ThnH+(((BlnH-1)*29.53)/354.3671);
+K=AskRound0(((Hy-1410)*12))-129;
+T=K/1236.85;
+Jde=2451550.09765+29.530588853*K+0.0001337*T*T;
+E=(1-(0.002516*T))-((0.0000074*T)*T);
+M=ModFDiv(2.5534+29.10535669*K-0.0000218*T*T,360);
+N=ModFDiv(201.5643+385.81693528*K+0.0107438*T*T,360);
+F=ModFDiv(160.7108+390.67050274*K-0.0016341*T*T,360);
+G=ModFDiv(124.7746-1.5637558*K+0.0020691*T*T,360);
+h=F-0.02665*Sin(Rad(G));
+a=ModFDiv(299.77+0.107408*K-0.009173*T*T,360);
+Tk1=-0.4072*Sin(Rad(N))+0.17241*E*Sin(Rad(M));
+Tk2=Tk1+0.01608*Sin(Rad(2*N))+0.01039*Sin(Rad(2*F));
+Tk3=Tk2+0.00739*E*Sin(Rad(N-M))-0.00514*E*Sin(Rad(N+M));
+Tk4=Tk3+0.00208*(E*E)*Sin(Rad(2*M))-0.00111*Sin(Rad(N-2*F));
+Tk=Tk4-0.00057*Sin(Rad(N+2*F));
+let JdIjtima=Jde+0.5+Tk+Tz/24;
+let JamIjtima=(JdIjtima-Math.trunc(JdIjtima))*24;
+let A,AA,Z=Math.trunc(Math.floor(JdIjtima));
+F=JdIjtima-Math.trunc(Z);
+if(Z<2299161){A=Z;}
+else{AA=Math.trunc(Math.floor((Z-1867216.25)/36524.25));A=Math.trunc(Z+1+AA-Math.floor(AA/4));}
+let B=A+1524;
+let C=Math.trunc(Math.floor((B-122.1)/365.25));
+let D=Math.trunc(Math.floor(365.25*C));
+let e=Math.trunc(Math.floor((B-D)/30.6001));
+let tgl=Math.trunc(B-D-Math.floor(30.6001*e)+0);
+if(E>13){M=e-13;}else{M=e-1;}
+if(M<3){Y=C-4715;}else{Y=C-4716;}
+return [0,JdIjtima,JamIjtima,tgl,M,Y];
+}
+function JdToTgl(JD){
+let M,Y,A,AA,Z=Math.trunc(Math.floor(JD));
+let F=JD-Z;
+if(Z<2299161){A=Z;}
+else{AA=Math.trunc(Math.floor((Z-1867216.25)/36524.25));A=Math.trunc(Z+1+AA-Math.floor(AA/4));}
+let B=A+1524;
+let C=Math.trunc(Math.floor((B-122.1)/365.25));
+let D=Math.trunc(Math.floor(365.25*C));
+let e=Math.trunc(Math.floor((B-D)/30.6001));
+let tgl=Math.trunc(B-D-Math.floor(30.6001*e)+0);
+if(e>13){M=e-13;}else{M=e-1;}
+if(M<3){Y=C-4715;}else{Y=C-4716;}
+return [0,tgl,M,Y,ModFDiv(JD+16,7),ModFDiv(JD+16,5)];
+}
+function NmBlnM(M){return ['Januari','Pebruari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][M-1]||'Januari';}
+function NmPs(M){return ['Kliwon','Legi','Pahing','Pon','Wage','Kliwon','Legi'][M]||'Kliwon';}
+function NmHr2(M){return ['Sabtu','Ahad','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu','Ahad'][M]||'Sabtu';}
+function angka(id){return parseFloat(document.getElementById(id).value)||0;}
+document.getElementById('hitung').onclick=function(){
+let bln=angka('bln'),thn=angka('thn');
+let Kota=document.getElementById('lok').value;
+let ltDrj=angka('ltd');
+let Lt=ltDrj+(ltDrj<0?-1:1)*(Math.abs(angka('ltm'))/60+Math.abs(angka('lts'))/3600);
+let btDrj=angka('btd');
+let Bt=btDrj+(btDrj<0?-1:1)*(Math.abs(angka('btm'))/60+Math.abs(angka('bts'))/3600);
+let hasil=HilalSulam(bln,thn,Lt,Bt,Kota);
+document.getElementById('hasilA').textContent=hasil[1];
+document.getElementById('hasilB').textContent=hasil[2];
+};
+document.getElementById('hapus').onclick=function(){
+document.getElementById('hasilA').textContent="";
+document.getElementById('hasilB').textContent="";
+};
+document.getElementById('kopi').onclick=function(){
+navigator.clipboard.writeText("```"+document.getElementById('hasilA').textContent+"```");
+alert("Data Terkopi");
+};
+document.getElementById('ekspor').onclick=function(){
+let isi=document.getElementById('hasilA').textContent+"\n"+document.getElementById('hasilB').textContent;
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([isi],{type:'text/plain'}));
+a.download='RisalahQomaroin.txt';
+a.click();
+};
+  document.getElementById('ekspor').onclick=()=>{let m=document.getElementById('menuEkspor');m.style.display=m.style.display=='none'?'flex':'none'};
+  const DAFTAR_KOTA=[
+["Kediri (Ploso)",-7.816666667,112.03333333333,65,7],
+["Astro Santri Kediri",-7.941492,111.947652,100,7],
+["PCNU Kab. Kediri",-7.812766,112.025103,70,7],
+["Ambon (Maluku)",-3.695,128.181,10,9],
+["Banda Aceh (Aceh)",5.548,95.323,6,7],
+["Bandar Lampung (Lampung)",-5.397,105.267,96,7],
+["Bandung (Jawa Barat)",-6.917,107.619,768,7],
+["Banjarbaru (Kalimantan Selatan)",-3.442,114.831,26,8],
+["Bengkulu (Bengkulu)",-3.793,102.261,15,7],
+["Denpasar (Bali)",-8.670,115.212,30,8],
+["Gorontalo (Gorontalo)",0.543,123.060,18,8],
+["Jakarta (DKI Jakarta)",-6.175,106.827,8,7],
+["Jambi (Jambi)",-1.610,103.613,30,7],
+["Jayapura (Papua)",-2.533,140.717,30,9],
+["Kendari (Sulawesi Tenggara)",-3.998,122.512,30,8],
+["Kupang (Nusa Tenggara Timur)",-10.163,123.607,50,8],
+["Makassar (Sulawesi Selatan)",-5.147,119.432,5,8],
+["Mamuju (Sulawesi Barat)",-2.675,118.888,10,8],
+["Manado (Sulawesi Utara)",1.474,124.842,20,8],
+["Manokwari (Papua Barat)",-0.861,134.062,20,9],
+["Mataram (Nusa Tenggara Barat)",-8.583,116.117,25,8],
+["Medan (Sumatera Utara)",3.595,98.672,26,7],
+["Merauke (Papua Selatan)",-8.493,140.402,8,9],
+["Nabire (Papua Tengah)",-3.366,135.499,10,9],
+["Padang (Sumatera Barat)",-0.949,100.354,10,7],
+["Palangka Raya (Kalimantan Tengah)",-2.216,113.913,25,7],
+["Palembang (Sumatera Selatan)",-2.976,104.775,8,7],
+["Palu (Sulawesi Tengah)",-0.898,119.870,80,8],
+["Pangkal Pinang (Bangka Belitung)",-2.129,106.114,15,7],
+["Pekanbaru (Riau)",0.507,101.447,12,7],
+["Pontianak (Kalimantan Barat)",-0.026,109.342,3,7],
+["Samarinda (Kalimantan Timur)",-0.502,117.154,10,8],
+["Semarang (Jawa Tengah)",-6.966,110.417,10,7],
+["Serang (Banten)",-6.110,106.164,30,7],
+["Sofifi (Maluku Utara)",0.733,127.567,20,9],
+["Sorong (Papua Barat Daya)",-0.876,131.255,10,9],
+["Surabaya (Jawa Timur)",-7.257,112.752,5,7],
+["Tanjung Pinang (Kepulauan Riau)",0.918,104.450,20,7],
+["Tanjung Selor (Kalimantan Utara)",2.837,117.365,20,8],
+["Wamena (Papua Pegunungan)",-4.096,138.951,1550,9],
+["Yogyakarta (DI Yogyakarta)",-7.795,110.369,113,7]
+];
+const selKota=document.getElementById('pilihKota');
+DAFTAR_KOTA.forEach((k,i)=>{
+let o=document.createElement('option');
+o.value=i;o.textContent=k[0];selKota.appendChild(o);
+});
+function dmsKota(x){
+let s=x<0?-1:1;x=Math.abs(x);
+let d=Math.trunc(x),m=Math.trunc((x-d)*60);
+let dt=Math.round(((x-d)*60-m)*60);
+if(dt==60){dt=0;m++;}
+if(m==60){m=0;d++;}
+return [s*d,Math.abs(m),Math.abs(dt)];
+}
+function pilihKota(){
+let k=DAFTAR_KOTA[selKota.value];
+let la=dmsKota(k[1]),lo=dmsKota(k[2]);
+document.getElementById('lok').value=k[0];
+document.getElementById('ltd').value=la[0];
+document.getElementById('ltm').value=la[1];
+document.getElementById('lts').value=la[2];
+document.getElementById('btd').value=lo[0];
+document.getElementById('btm').value=lo[1];
+document.getElementById('bts').value=lo[2];
+document.getElementById('tt').value=k[3];
+document.getElementById('tz').value=k[4];
+}
+  pilihKota();
+</script>
+  
+  <script>
+const TEMA={hijau:['#0b6b3a','#084d29','#e8f3ec'],biru:['#0b4f7c','#073a5c','#e6f0f7'],ungu:['#5b2a86','#3f1c5e','#f0e8f7'],marun:['#7c1d2e','#571422','#f7e8eb'],coklat:['#6b4423','#4a2d16','#f5eee6'],hitam:['#111111','#000000','#222222']};
+function gantiTema(n){if(n=='awal'){document.querySelector('.atas').style.background='';document.querySelectorAll('button').forEach(function(b){
+ if(!b.closest('#panelTema,#menuEkspor'))b.style.background=''});document.body.style.background='';localStorage.removeItem('temaRisalah');return}
+  let t=TEMA[n];if(!t)return;document.querySelector('.atas').style.background='linear-gradient(135deg,'+t[0]+','+t[1]+')';document.querySelectorAll('button').forEach(function(b){if(!b.closest('#panelTema'))b.style.background=t[0],b.style.color='#fff'});document.body.style.background=t[2];localStorage.setItem('temaRisalah',n)}
+gantiTema(localStorage.getItem('temaRisalah')||'awal');
+</script>
+  
+<div style="position:fixed;bottom:14px;opacity:.85;right:14px;z-index:999"><button onclick="zoom(-1)" style="width:38px;height:38px;font-size:22px;border-radius:50%;flex:none">−</button> <button onclick="zoom(1)" style="width:38px;height:38px;font-size:22px;border-radius:50%;flex:none">+</button></div>
+<script>let z=14;function zoom(d){z=Math.min(20,Math.max(8,z+d));document.documentElement.style.setProperty('--z',z+'px')}</script>
+</body>
+</html>

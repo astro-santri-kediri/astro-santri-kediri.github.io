@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tsimar</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#0a0803;color:#f5e6b8}
+.wrap{max-width:820px;margin:8px;padding:14px;border:2px solid #b8860b;border-radius:16px}
+h1{text-align:center;color:#ffd977;font-size:23px;margin:2px}.sub{text-align:center;font-style:italic;color:#d8c58a}
+label{display:block;margin-top:11px;color:#e8d49a}
+input,select{width:100%;padding:12px;margin-top:5px;border-radius:12px;border:1px solid #8a6d1f;background:#111;color:#fff;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+button{width:100%;padding:14px;margin-top:14px;border-radius:999px;font-family:Georgia,serif;font-weight:bold;font-size:17px;color:#201600;background:linear-gradient(180deg,#fff0b3,#d4af37,#9a7414);border:1px solid #c9a227}
+.salin{background:#161616;color:#ffd977}
+pre{white-space:pre-wrap;background:#000;border:1px solid #8a6d1f;border-radius:16px;padding:15px;color:#fff3cf;line-height:1.55;font-size:11px}
+</style></head><body><div class="wrap">
+<h1>☾ TSIMAR</h1><div class="sub">Hisab Awal Bulan</div>
+<div class="row">
+<div><label>Bulan Hijriyah</label><select id="blnh">
+<option value="1">1 Muharram</option><option value="2">2 Shafar</option><option value="3">3 Robi'ul Awal</option><option value="4">4 Robi'uts Tsani</option><option value="5">5 J. Ula</option><option value="6">6 J. Akhiroh</option><option value="7" selected>7 Rojab</option><option value="8">8 Sya'ban</option><option value="9">9 Ramadlan</option><option value="10">10 Syawwal</option><option value="11">11 Dzul Qo'dah</option><option value="12">12 Dzul Hijjah</option></select></div>
+<div><label>Tahun Hijriyah</label><input id="thnh" type="number" value="1448"></div>
+<div><label>Kota</label><input id="kota" value="Maesan"></div>
+<div><label>Time Zone</label><input id="tz" type="number" step="any" value="7"></div>
+<div><label>Lintang</label><input id="lt" type="number" step="any" value="-7.93"></div>
+<div><label>Bujur</label><input id="bt" type="number" step="any" value="113.75"></div>
+<div><label>Tinggi (m)</label><input id="Tt" type="number" step="any" value="300"></div>
+<div><label>Garapan (hari)</label><input id="garapan" type="number" step="any" value="0"></div>
+</div>
+<button onclick="hitung()">☾ HITUNG</button>
+<button class="salin" onclick="salin()">SALIN HASIL</button>
+<pre id="hasil"></pre></div>
+<script>
+const Rad=d=>d*(Math.atan(1)/45),Deg=r=>r*(45/Math.atan(1));
+const SinA=d=>Math.sin(Rad(d)),CosA=d=>Math.cos(Rad(d)),TanA=d=>Math.tan(Rad(d));
+const Sin=Math.sin,Cos=Math.cos,Tan=Math.tan,Int=Math.trunc;
+const ModFDiv=(a,b)=>a-b*Math.floor(a/b);
+function AskRound0(x){let A=Int(x),B=x-A,C=Int(B),D=B-C,E=D>0.5?1:0;return A+(C+E)}
+const f2=n=>String(Math.abs(Int(n))).padStart(2,'0');
+function Dms(data){let s='';if(data<0){data=Math.abs(data);s='-'}
+ let mnt=(data-Int(data))*60,dtk=(mnt-Int(mnt))*60,menit,detik;
+ if(dtk>59.1){detik=0;menit=mnt+1}else{detik=dtk;menit=mnt}
+ let menit2,drj;if(menit==60){menit2=0;drj=data+1}else{menit2=menit;drj=data}
+ return s+f2(drj)+"° "+f2(menit2)+"' "+f2(detik)+"'' "}
+function Dms0(data){let s='';if(data<0){data=Math.abs(data);s='-'}else s=' ';
+ let mnt=(data-Int(data))*60,dtk=AskRound0((mnt-Int(mnt))*60),menit,detik;
+ if(dtk>59.1){detik=0;menit=mnt+1}else{detik=dtk;menit=mnt}
+ let menit2,drj;if(menit==60){menit2=0;drj=data+1}else{menit2=menit;drj=data}
+ return s+f2(drj)+"° "+f2(menit2)+"' "+f2(detik)+"'' "}
+function Hms0(data){let s='';if(data<0){data=Math.abs(data);s='-'}else s=' ';
+ let mnt=(data-Int(data))*60,dtk=AskRound0((mnt-Int(mnt))*60),menit,detik;
+ if(dtk>59.1){detik=0;menit=mnt+1}else{detik=dtk;menit=mnt}
+ let menit2,drj;if(menit==60){menit2=0;drj=data+1}else{menit2=menit;drj=data}
+ return s+f2(drj)+" : "+f2(menit2)+" : "+f2(detik)}
+function JdtoM(data){let A,AA,M,Y,JD1=data+0.5,Z=Math.floor(JD1),F=JD1-Z;
+ if(Z<2299161)A=Z;else{AA=Math.floor((Z-1867216.25)/36524.25);A=Z+1+AA-Math.floor(AA/4)}
+ let B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);
+ let tgl=Int(B-D-Math.floor(30.6001*E)+F);
+ M=E>13?E-13:E-1;Y=M<3?C-4715:C-4716;
+ const Bulan=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ return tgl+" "+Bulan[M]+" "+Y}
+function IjtimakTsimar(BlnH,ThnH,Tz){
+ let Hy=ThnH+(((BlnH-1)*29.53)/354.3671);
+ let K=AskRound0(((Hy-1410)*12))-129,T=K/1236.85;
+ let Jde=2451550.09765+29.530588853*K+0.0001337*T*T;
+ let E=(1-(0.002516*T))-((0.0000074*T)*T);
+ let M=ModFDiv(2.5534+29.10535669*K-0.0000218*T*T,360);
+ let N=ModFDiv(201.5643+385.81693528*K+0.0107438*T*T,360);
+ let F=ModFDiv(160.7108+390.67050274*K-0.0016341*T*T,360);
+ let G=ModFDiv(124.7746-1.5637558*K+0.0020691*T*T,360);
+ let h=F-0.02665*Sin(Rad(G));
+ let a=ModFDiv(299.77+0.107408*K-0.009173*T*T,360);
+ let Tk1=-0.4072*Sin(Rad(N))+0.17241*E*Sin(Rad(M));
+ let Tk2=Tk1+0.01608*Sin(Rad(2*N))+0.01039*Sin(Rad(2*F));
+ let Tk3=Tk2+0.00739*E*Sin(Rad(N-M))-0.00514*E*Sin(Rad(N+M));
+ let Tk4=Tk3+0.00208*(E*E)*Sin(Rad(2*M))-0.00111*Sin(Rad(N-2*F));
+ let Tk=Tk4-0.00057*Sin(Rad(N+2*F));
+ let JdIjtima=Jde+0.5+Tk+Tz/24;
+ let JamIjtima=(JdIjtima-Int(JdIjtima))*24;
+ let JD1=JdIjtima,Z=Math.floor(JD1);F=JD1-Z;
+ let A,AA;if(Z<2299161)A=Z;else{AA=Math.floor((Z-1867216.25)/36524.25);A=Int(Z+1+AA-Math.floor(AA/4))}
+ let B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),e=Math.floor((B-D)/30.6001);
+ let tgl=Int(B-D-Math.floor(30.6001*e)+0),Y;
+ if(E>13){M=e-13}else{M=e-1}
+ if(M<3){Y=C-4715}else{Y=C-4716}
+ return [0,JdIjtima,JamIjtima,tgl,M,Y];
+}
+function TsimarD(BlnH,ThnH,Tz,Lt,Bt,Tt,Hr){
+ let ij=IjtimakTsimar(BlnH,ThnH,Tz);
+ let JdIjtima=ij[1],JamIjtima=(JdIjtima-Int(JdIjtima))*24;
+ let TGL=ij[3]+Hr,BLN=ij[4],THN=ij[5];
+ let BlnM=BLN<3?BLN+12:BLN,ThnM=BLN<3?THN-1:THN;
+ let B1=2-Int(ThnM/100)+Int(Int(ThnM/100)/4);
+ let T,M,A,B,C,Y,Q,Z,S,Sdm,Em,Dm,Dip,Hm,ts,GrWIB,Azm,Krm,Arm;
+ function matahari(jam){
+  let Jd1=Int(365.25*(ThnM+4716))+Int(30.6001*(BlnM+1))+TGL+((jam-Tz)/24)-1524.5+B1;
+  T=(Jd1-2457024)/36525;
+  M=ModFDiv(357.633045+35999.053*T,360);
+  A=ModFDiv(194.9063616-1934.136*T,360);
+  B=ModFDiv(280.8283363+36000.76983*T,360);
+  C=0.004795*SinA(A)+0.0000572*SinA(2*A)+0.00035*SinA(2*B);
+  Y=0.00256388*CosA(A)-0.000025*CosA(2*A)+0.000152*CosA(2*B);
+  Q=23.437409+Y-0.01300416*T;
+  Z=1.9161277*SinA(M)+0.02002638*SinA(2*M)+0.00026833*SinA(3*M);
+  S=ModFDiv(B+Z+C-0.0056861,360);
+  Sdm=0.267/(1-0.017*CosA(M));
+  Em=(-1.915*SinA(M)-0.02*SinA(2*M)+2.466*SinA(2*S)-0.053*SinA(4*S))/15;
+  Dm=Deg(Math.asin(Sin(Rad(S))*Sin(Rad(Q))));
+  Dip=1.76*Math.sqrt(Tt)/60;
+  Hm=-(Sdm+34.5/60+Dip);
+  ts=Deg(Math.acos(-Tan(Rad(Lt))*Tan(Rad(Dm))+Sin(Rad(Hm))/Cos(Rad(Lt))/Cos(Rad(Dm))));
+  GrWIB=12-Em+((Tz*15)-Bt+ts)/15;
+ }
+ matahari(18);matahari(GrWIB);
+ Azm=270+Deg(Math.atan(-SinA(Lt)/TanA(ts)+CosA(Lt)*TanA(Dm)/SinA(ts)));
+ Krm=Deg(Math.acos(CosA(S)/CosA(Dm)));Arm=S>180?360-Krm:Krm;
+ let F,U,L,Tk1,Tk2,Tk3,La,Lb,W,Db,Krb,Arb,Tb,hH,BB,Sdb,Hpb,hT,Dr,Ref,hU,hL,Azb,Bz,Br,EloG,EloT,Lama,GrbWIB,Nurul;
+ A=ModFDiv(78.05929248+477198.86753*T,360);
+ F=ModFDiv(216.882972+483202.01873*T,360);
+ U=ModFDiv(130.9646516+445267.11135*T,360);
+ L=ModFDiv(51.79238856+481267.88088*T,360);
+ Tk1=6.28888*SinA(A)-1.27388*SinA(A-2*U)+0.65833*SinA(2*U)+0.21361*SinA(2*A)-0.18555*SinA(M);
+ Tk2=-0.11444*SinA(2*F)-0.05888*SinA(2*A-2*U)-0.05722*SinA(A+M-2*U)+0.05333*SinA(A+2*U);
+ Tk3=-0.04583*SinA(M-2*U)+0.04111*SinA(A-M)-0.03472*SinA(U)-0.03055*SinA(A+M)-0.015277*SinA(2*F-2*U);
+ L=ModFDiv(L+Tk1+Tk2+Tk3,360);
+ La=5.12805*SinA(F)+0.28055*SinA(A+F)+0.27777*SinA(A-F);
+ Lb=-0.17333*SinA(F-2*U)-0.05527*SinA(A-F-2*U)-0.04638*SinA(A+F-2*U);
+ W=La+Lb;
+ Db=Deg(Math.asin(CosA(Q)*SinA(W)+SinA(Q)*CosA(W)*SinA(L)));
+ Krb=Deg(Math.acos(CosA(L)*CosA(W)/CosA(Db)));Arb=L>180?360-Krb:Krb;
+ Tb=Arm-Arb+ts;
+ hH=Deg(Math.asin(SinA(Lt)*SinA(Db)+CosA(Lt)*CosA(Db)*CosA(Tb)));
+ A=(A-1.27388*SinA(A-2*U)+0.65833*SinA(2*U)-0.18555*SinA(M))+180;
+ BB=CosA(A)*3.196+60.3;
+ Sdb=Deg(Math.asin(0.273/BB));Hpb=Deg(Math.asin(1/BB));
+ hT=hH-(CosA(hH)*Hpb);Dr=hT+Sdb;
+ Ref=0.01659/Tan(Rad(Dr+10.3/(Dr+5.125555)));
+ hU=hT+Ref+Dip+Sdb;let hC=hT+Ref+Dip;hL=hT+Ref+Dip-Sdb;
+ Azb=270+Deg(Math.atan(-SinA(Lt)/TanA(Tb)+CosA(Lt)*TanA(Db)/SinA(Tb)));
+ Bz=Azb-Azm;Br=Arb-Arm;
+ EloG=Deg(Math.acos(SinA(Dm)*SinA(Db)+CosA(Dm)*CosA(Db)*CosA(Br)));
+ EloT=Deg(Math.acos(SinA(Hm)*SinA(hT)+CosA(Hm)*CosA(hT)*CosA(Bz)));
+ Lama=Br/15;GrbWIB=GrWIB+Lama;
+ Nurul=(Math.sqrt((Bz*Bz)+(hL*hL))/15);
+ return [0,JdIjtima,JamIjtima,GrWIB,Azm,hH,hT,hU,hL,Azb,EloG,EloT,Lama,GrbWIB,Nurul,hU,hC,Em];
+}
+function hitung(){
+ const v=id=>parseFloat(document.getElementById(id).value);
+ let blnh=v('blnh'),thnh=v('thnh'),tz=v('tz'),lt=v('lt'),bt=v('bt'),Tt=v('Tt'),garapan=v('garapan');
+ const NmBlnH=['Dzul Hijjah','Muharram','Shafar',"Robi'ul Awal","Robi'uts Tsani",'J. Ula','J. Akhiroh','Rojab',"Sya'ban",'Ramadlan','Syawwal',"Dzul Qo'dah",'Dzul Hijjah'];
+ const Hari=['Sabtu','Ahad','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'];
+ const Pasaran=['Wage ','Kliwon ','Legi ','Pahing ','Pon ','Wage '];
+ let a=TsimarD(blnh,thnh,tz,lt,bt,Tt,garapan);
+ let JdTs=a[1],jamijt=a[2],JdTs1=jamijt>12?JdTs-1:JdTs;
+ let hari=Int((JdTs1+1.5)%7+1),pasr=Int((JdTs1+1.5)%5+1);
+ let Harpas=Hari[hari]+' '+Pasaran[pasr],TanggalA=JdtoM(JdTs1);
+ let terbenamm=a[3],azm=a[4],hgeo=a[5],ht=a[6],hl=a[8],azb=a[9];
+ let elo=a[10],eloT=a[11],lamah=a[12],terbenamb=a[13],nh=a[14],hu=a[15],hc=a[16];
+ let Bz=azb-azm,AbsBz=Math.abs(Bz),Keadaan1,Keadaan2,Keadaan3;
+ Keadaan1=AbsBz<1?'Terlentang':(Bz>1?'Miring ke Utara':'Miring ke Selatan');
+ Keadaan2=lamah>0?Keadaan1:'Di bawah Ufuk';
+ Keadaan3=AbsBz<1?'Di Atas Matahari':(Bz>1?'Di Utara Matahari':'Di Selatan Matahari');
+ let a0=TsimarD(blnh,thnh,tz,lt,bt,Tt,0);
+ let JdA=(a0[8]>2.9999&&a0[11]>6.4)?JdTs1+1:JdTs1+2;
+ let hariB=Int((JdA+1.5)%7+1),pasrB=Int((JdA+1.5)%5+1);
+ let HarpasB=Hari[hariB]+' '+Pasaran[pasrB],TanggalB=JdtoM(JdA);
+ let txt='ASTRO SANTRI\nHISAB HILAL TSIMAR\nBulan '+NmBlnH[Int(blnh)]+'-'+Int(thnh)+' H\nMarkaz '+document.getElementById('kota').value+'\n\n'+
+ "  1.Hari Ijtima'         = "+Harpas+'\n'+
+ '  2.Tanggal              = '+TanggalA+'\n'+
+ '  3.Pukul                ='+Hms0(jamijt)+' WIB\n'+
+ '  4.Terbenam Matahari    ='+Hms0(terbenamm)+' WIB\n'+
+ '  6.Terbenam Bulan       ='+Hms0(terbenamb)+' WIB\n'+
+ '  7.Tinggi Hilal Hakiki  = '+Dms0(hgeo)+'\n'+
+ '  8.a Tinggi Hilal Upper = '+Dms0(hu)+'\n'+
+ '  8.b Tinggi Hilal Center= '+Dms0(hc)+'\n'+
+ '  8.c Tinggi Hilal Lower = '+Dms0(hl)+'\n'+
+ '  9.Tinggi Toposenteis   = '+Dms0(ht)+'\n'+
+ '  10.Azimut Matahari     = '+Dms(Math.abs(azm))+'\n'+
+ '  11.Azimut Bulan        = '+Dms(Math.abs(azb))+'\n'+
+ '  12.Keadaan Hilal       = '+Keadaan2+'\n'+
+ '                         = '+Keadaan3+'\n'+
+ '  13.Elongasi Geosentris ='+Dms0(elo)+'\n'+
+ '  14.Elongasi Toposentris='+Dms0(eloT)+'\n'+
+ '  15.Besar Cahaya        = '+nh.toFixed(2)+' Jari \n'+
+ '  16.Lama Hilal          ='+Hms0(lamah)+'\n'+
+ '             \n'+
+ '    Prediksi Awal Bulan Kriteria IRNU 364\n'+
+ '  1.Hari                 = '+HarpasB+'\n'+
+ '  2.Tanggal              = '+TanggalB;
+ document.getElementById('hasil').textContent=txt;
+}
+function salin(){navigator.clipboard.writeText('```'+document.getElementById('hasil').textContent+'```');alert('Data Terkopi')}
+try{let d=JSON.parse(localStorage.getItem('lokasiAstro'));if(d){let m={kota:d.kota,tz:d.tz,lt:d.lt,bt:d.bt,Tt:d.Tt};for(let id in m){let e=document.getElementById(id);if(e)e.value=m[id]}}}catch(e){}
+hitung();
+</script></body></html>

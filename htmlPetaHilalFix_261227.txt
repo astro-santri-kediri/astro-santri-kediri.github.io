@@ -1,0 +1,2110 @@
+﻿<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ephemeris Win</title>
+<style>
+body{font-family:serif;background:#f5f5f5;color:#000;margin:0}
+button{padding:10px;border:1px solid #999;border-radius:4px;
+background:#e8e8e8;font-size:15px;width:100%}
+table{border-collapse:collapse;font-size:12px;white-space:nowrap}
+td,th{border:1px solid #446;padding:5px}
+.atas{position:sticky;top:0;z-index:10;background:#f5f5f5;
+text-align:center;padding:10px;border-bottom:1px solid #ccc}
+.kotak{background:#fff;border:1px solid #bbb;padding:8px;font-size:17px}
+.geser{overflow-x:auto;padding:8px}
+.judul{background:#0b1e3a;color:#ffd76a;font-size:22px;
+font-weight:bold;padding:10px;letter-spacing:2px;margin:-10px -10px 0}
+.jalan{overflow:hidden;background:#ffd76a;color:#0b1e3a;
+margin:0 -10px 10px;padding:5px 0;font-size:15px}
+.jalan span{display:inline-block;white-space:nowrap;
+padding-left:100%;animation:jalan 18s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+</style></head><body>
+    <div class="atas">
+      <div class="judul">EPHEMERIS WIN</div>
+      <div class="jalan"><span id="jalanTeks">الناقل : ابن اليوم القادري &nbsp;•&nbsp; Data Matahari dan Bulan per jam GMT</span></div>
+      <input id="pilih" type="date" value="2026-12-21"
+        onchange="ambilTanggal()" style="width:100%;padding:10px;
+        font-size:16px;box-sizing:border-box;margin-bottom:8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px">
+        <div class="kotak" id="dTgl">21</div>
+        <div class="kotak" id="dBln">12</div>
+        <div class="kotak" id="dThn">2026</div>
+      </div>
+      <input id="tgl" type="hidden" value="21">
+      <input id="bln" type="hidden" value="12">
+      <input id="thn" type="hidden" value="2026">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <label style="text-align:left;font-size:16px">
+          <input id="pilian" type="checkbox" style="width:20px;height:20px"> DeltaT</label>
+        <span></span>
+        <button onclick="hitungWin()">CALCULATE</button>
+        <button onclick="hasil.innerHTML=''">DEL</button>
+      </div>
+      <div id="hari" style="font-size:17px"></div>
+    </div>
+    <div id="hasil" class="geser"></div>
+<script>
+  function ambilTanggal(){
+ let a=pilih.value.split("-");
+ thn.value=+a[0];bln.value=+a[1];tgl.value=+a[2];
+ tampilTanggal();
+}
+function tampilTanggal(){
+ dTgl.textContent=tgl.value;dBln.textContent=bln.value;
+ dThn.textContent=thn.value;
+ let namaHari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ let namaBulan=["Januari","Februari","Maret","April","Mei","Juni","Juli",
+ "Agustus","September","Oktober","November","Desember"];
+ let pasaran=["Pahing","Pon","Wage","Kliwon","Legi"];
+ let d=new Date(Date.UTC(+thn.value,+bln.value-1,+tgl.value));
+ let acuan=Date.UTC(2026,11,21);
+ let selisih=Math.round((d-acuan)/86400000);
+ let p=pasaran[((selisih%5)+5)%5];
+ hari.textContent=namaHari[d.getUTCDay()]+" "+p+", "+
+ tgl.value+" "+namaBulan[+bln.value-1]+" "+thn.value+" M";
+}
+tampilTanggal();
+window.onerror=function(m,s,l){
+hasil.innerHTML="ERROR: "+m+" baris "+l;
+};
+let skrg=new Date();
+tgl.value=skrg.getDate();
+bln.value=skrg.getMonth()+1;
+thn.value=skrg.getFullYear();
+pilih.value=thn.value+"-"+String(bln.value).padStart(2,"0")+"-"+String(tgl.value).padStart(2,"0");
+tampilTanggal();
+  
+function Rad(d){return d*Math.PI/180}
+function Deg(r){return r*180/Math.PI}
+function SinA(d){return Math.sin(Rad(d))}
+function CosA(d){return Math.cos(Rad(d))}
+function TanA(d){return Math.tan(Rad(d))}
+function ModFDiv(a,b){return a-b*Math.floor(a/b)}
+function Asn(x){return Math.asin(x)}
+function Acs(x){return Math.acos(x)}
+function Atn(x){return Math.atan(x)}
+function Sin(x){return Math.sin(x)}
+function Cos(x){return Math.cos(x)}
+function Tan(x){return Math.tan(x)}
+function Atn2(y,x){return Math.atan2(y,x)}
+function Des(x){return x.toFixed(8)}
+function Des2(x){return x.toFixed(2)}
+function pecah(data){
+ let s=data<0?'-':' ';
+ data=Math.abs(data);
+ let d=Math.floor(data);
+ let mnt=(data-d)*60;
+ let m=Math.floor(mnt);
+ let dtk=(mnt-m)*60;
+ if(dtk>59.55){dtk=0;m++}
+ if(m>59){m=0;d++}
+ return[s,d,m,dtk];
+}
+function Dms3(data){
+ let p=pecah(data);
+ return p[0]+String(p[1]).padStart(3,'0')+"° "+
+ String(p[2]).padStart(2,'0')+"' "+
+ String(Math.round(p[3])).padStart(2,'0')+"''";
+}
+function Dms(data){
+ let p=pecah(data);
+ return p[0]+String(p[1]).padStart(2,'0')+"° "+
+ String(p[2]).padStart(2,'0')+"' "+
+ String(Math.round(p[3])).padStart(2,'0')+"''";
+}
+function Dms4(data){
+ let p=pecah(data);
+ return p[0]+String(p[2]).padStart(2,'0')+"' "+
+ p[3].toFixed(2).padStart(5,'0')+"''";
+}
+function Dms6(data){
+ let p=pecah(data);
+ return p[0]+String(p[2]).padStart(2,'0')+"m "+
+ String(Math.round(p[3])).padStart(2,'0')+"s";
+}
+function Dms8(data){
+ let p=pecah(data);
+ return p[0]+p[3].toFixed(2).padStart(5,'0')+"''";
+}
+function KMJD(TglM,BlnM,ThnM,JamDes,Tz){
+ let DDUT=TglM+(JamDes-Tz)/24;
+ let MM,YM,A,B;
+ if(BlnM>2){MM=BlnM;YM=ThnM}
+ else{MM=BlnM+12;YM=ThnM-1}
+ if(ThnM+BlnM/100+TglM/10000>=1582.1015){
+  A=Math.floor(YM/100);
+  B=2-A+Math.floor(A/4);
+ }else{A=0;B=0}
+ return Math.floor(365.25*(YM+4716))+
+ Math.floor(30.6001*(MM+1))+DDUT+B-1524.5;
+}
+function DeltaT(data){
+ let JD1=data+0.5;
+ let Z=Math.floor(JD1);
+ let F=JD1-Z;
+ let A;
+ if(Z<2299161)A=Z;
+ else{
+  let AA=Math.floor((Z-1867216.25)/36524.25);
+  A=Z+1+AA-Math.floor(AA/4);
+ }
+ let B=A+1524;
+ let C=Math.floor((B-122.1)/365.25);
+ let D=Math.floor(365.25*C);
+ let E=Math.floor((B-D)/30.6001);
+ let tgl=B-D-Math.floor(30.6001*E)+F;
+ let M=E>13?E-13:E-1;
+ let Y=M<3?C-4715:C-4716;
+ let K=Y+(M-1)/12+tgl/365;
+ let T=K-2000;
+ return 62.92+0.32217*T+0.005589*T*T;
+}
+  function argNutasi(JD){
+ let T=(JD-2451545)/36525;
+ let D=297.85036+445267.11148*T-0.0019142*T*T+T*T*T/189474;
+ let M=357.52772+35999.05034*T-0.0001603*T*T-T*T*T/300000;
+ let MMM=134.96298+477198.867398*T+0.0086972*T*T+T*T*T/56250;
+ let F=93.27191+483202.017538*T-0.0036825*T*T+T*T*T/327270;
+ let Omg=125.04452-1934.136261*T+0.0020708*T*T+T*T*T/450000;
+ return[T,Rad(ModFDiv(D,360)),Rad(ModFDiv(M,360)),
+ Rad(ModFDiv(MMM,360)),Rad(ModFDiv(F,360)),
+ Rad(ModFDiv(Omg,360))];
+}
+let tabelPsi=[
+[-171996,-174.2,0,0,0,0,1],[-13187,-1.6,-2,0,0,2,2],[-2274,-0.2,0,0,0,2,2],[2062,0.2,0,0,0,0,2],
+[1426,-3.4,0,1,0,0,0],[712,0.1,0,0,1,0,0],[-517,1.2,-2,1,0,2,2],[-386,-0.4,0,0,0,2,1],
+[-301,0,0,0,1,2,2],[217,-0.5,-2,-1,0,2,2],[-158,0,-2,0,1,0,0],[129,0.1,-2,0,0,2,1],
+[123,0,0,0,-1,2,2],[63,0,2,0,0,0,0],[63,0.1,0,0,1,0,1],[-59,0,2,0,-1,2,2],
+[-58,-0.1,0,0,-1,0,1],[-51,0,0,0,1,2,1],[48,0,-2,0,2,0,0],[46,0,0,0,-2,2,1],
+[-38,0,2,0,0,2,2],[-31,0,0,0,2,2,2],[29,0,0,0,2,0,0],[29,0,-2,0,1,2,2],
+[26,0,0,0,0,2,0],[-22,0,-2,0,0,2,0],[21,0,0,0,-1,2,1],[17,-0.1,0,2,0,0,0],
+[16,0,2,0,-1,0,1],[-16,0.1,-2,2,0,2,2],[-15,0,0,1,0,0,1],[-13,0,-2,0,1,0,1],
+[-12,0,0,-1,0,0,1],[11,0,0,0,2,-2,0],[-10,0,2,0,-1,2,1],[-8,0,2,0,1,2,2],
+[7,0,0,1,0,2,2],[-7,0,-2,1,1,0,0],[-7,0,0,-1,0,2,2],[-7,0,2,0,0,2,1],
+[6,0,2,0,1,0,0],[6,0,-2,0,2,2,2],[6,0,-2,0,1,2,1],[-6,0,2,0,-2,0,1],
+[-6,0,2,0,0,0,1],[5,0,0,-1,1,0,0],[-5,0,-2,-1,0,2,1],[-5,0,-2,0,0,0,1],
+[-5,0,0,0,2,2,1],[4,0,-2,0,2,0,1],[4,0,-2,1,0,2,1],[4,0,0,0,1,-2,0],
+[-4,0,-1,0,1,0,0],[-4,0,-2,1,0,0,0],[-4,0,1,0,0,0,0],[3,0,0,0,1,2,0],
+[-3,0,0,0,-2,2,2],[-3,0,-1,-1,1,0,0],[-3,0,0,1,1,0,0],[-3,0,0,-1,1,2,2],
+[-3,0,2,-1,-1,2,2],[-3,0,0,0,3,2,2],[-3,0,2,-1,0,2,2]];
+let tabelEps=[
+[92025,8.9,0,0,0,0,1],[5736,-3.1,-2,0,0,2,2],[977,-0.5,0,0,0,2,2],[-895,0.5,0,0,0,0,2],
+[54,-0.1,0,1,0,0,0],[-7,0,0,0,1,0,0],[224,-0.6,-2,1,0,2,2],[200,0,0,0,0,2,1],
+[129,-0.1,0,0,1,2,2],[-95,0.3,-2,-1,0,2,2],[0,0,-2,0,1,0,0],[-70,0,-2,0,0,2,1],
+[-53,0,0,0,-1,2,2],[0,0,2,0,0,0,0],[-33,0,0,0,1,0,1],[26,0,2,0,-1,2,2],
+[32,0,0,0,-1,0,1],[27,0,0,0,1,2,1],[0,0,-2,0,2,0,0],[-24,0,0,0,-2,2,1],
+[16,0,2,0,0,2,2],[13,0,0,0,2,2,2],[0,0,0,0,2,0,0],[-12,0,-2,0,1,2,2],
+[0,0,0,0,0,2,0],[0,0,-2,0,0,2,0],[-10,0,0,0,-1,2,1],[0,0,0,2,0,0,0],
+[-8,0,2,0,-1,0,1],[7,0,-2,2,0,2,2],[9,0,0,1,0,0,1],[7,0,-2,0,1,0,1],
+[6,0,0,-1,0,0,1],[0,0,0,0,2,-2,0],[5,0,2,0,-1,2,1],[3,0,2,0,1,2,2],
+[-3,0,0,1,0,2,2],[0,0,-2,1,1,0,0],[3,0,0,-1,0,2,2],[3,0,2,0,0,2,1],
+[0,0,2,0,1,0,0],[-3,0,-2,0,2,2,2],[-3,0,-2,0,1,2,1],[3,0,2,0,-2,0,1],
+[3,0,2,0,0,0,1],[0,0,0,-1,1,0,0],[3,0,-2,-1,0,2,1],[3,0,-2,0,0,0,1],
+[3,0,0,0,2,2,1],[0,0,-2,0,2,0,1],[0,0,-2,1,0,2,1],[0,0,0,0,1,-2,0],
+[0,0,-1,0,1,0,0],[0,0,-2,1,0,0,0],[0,0,1,0,0,0,0],[0,0,0,0,1,2,0],
+[0,0,0,0,-2,2,2],[0,0,-1,-1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,-1,1,2,2],
+[0,0,2,-1,-1,2,2],[0,0,0,0,3,2,2],[0,0,2,-1,0,2,2]];
+function hitungNutasi(JD,tabel,fungsi){
+ let a=argNutasi(JD),T=a[0],hasil=0;
+ for(let r of tabel){
+  hasil+=(r[0]+r[1]*T)*fungsi(
+  r[2]*a[1]+r[3]*a[2]+r[4]*a[3]+r[5]*a[4]+r[6]*a[5]);
+ }
+ return hasil/36000000;
+}
+function NutationInLongitude(JD){
+ return hitungNutasi(JD,tabelPsi,Math.sin);
+}
+function NutationInObliquity(JD){
+ return hitungNutasi(JD,tabelEps,Math.cos);
+}
+function MeanObliquityOfEcliptic(JD){
+ let T=(JD-2451545)/36525;
+ let U=T/100;
+ return 23+26/60+21.448/3600+
+ (-4680.93*U-1.55*U**2+1999.25*U**3-51.38*U**4
+ -249.67*U**5-39.05*U**6+7.12*U**7+27.87*U**8
+ +5.79*U**9+2.45*U**10)/3600;
+}
+function ObliquityOfEcliptic(JD){
+ return MeanObliquityOfEcliptic(JD)+
+ NutationInObliquity(JD);
+}
+  function seriVSOP(Tau,tabel){
+ let s=0;
+ for(let r of tabel)s+=r[0]*Math.cos(r[1]+r[2]*Tau);
+ return s;
+}
+let tabL0=[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],
+[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],
+[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],
+[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],
+[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],
+[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],
+[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],
+[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],
+[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],
+[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],
+[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],
+[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],
+[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],
+[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],
+[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],
+[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],
+[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],
+[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],
+[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],
+[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],
+[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],
+[25,3.16,4690.48]];
+let tabL1=[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],
+[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],
+[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],
+[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],
+[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],
+[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],
+[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],
+[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],
+[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],
+[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],
+[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],
+[6,4.67,4690.48]];
+let tabL2=[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],
+[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],
+[10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],
+[5,4.66,1577.34],[4,1.03,7.11],[4,3.44,5573.14],
+[3,5.14,796.3],[3,6.05,5507.55],[3,1.19,242.73],
+[3,6.12,529.69],[3,0.31,398.15],[3,2.28,553.57],
+[2,4.38,5223.69],[2,3.75,0.98]];
+let tabL3=[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],
+[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23],[1,5.97,242.73]];
+let tabL4=[[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]];
+let tabL5=[[1,3.14,0]];
+function EarthHeliocentricLongitude(JD){
+ let Tau=(JD-2451545)/365250;
+ let L=(seriVSOP(Tau,tabL0)+seriVSOP(Tau,tabL1)*Tau+
+ seriVSOP(Tau,tabL2)*Tau**2+seriVSOP(Tau,tabL3)*Tau**3+
+ seriVSOP(Tau,tabL4)*Tau**4+seriVSOP(Tau,tabL5)*Tau**5)/100000000;
+ return ModFDiv(Deg(L),360);
+}
+  let tabB0=[[280,3.199,84334.662],[102,5.422,5507.553],[80,3.88,5223.69],
+[44,3.7,2352.87],[32,4,1577.34]];
+let tabB1=[[9,3.9,5507.55],[6,1.73,5223.69]];
+function EarthHeliocentricLatitude(JD){
+ let Tau=(JD-2451545)/365250;
+ let B=(seriVSOP(Tau,tabB0)+seriVSOP(Tau,tabB1)*Tau)/100000000;
+ return Deg(B);
+}
+let tabR0=[[100013989,0,0],[1670700,3.0984635,6283.07585],[13956,3.05525,12566.1517],
+[3084,5.1985,77713.7715],[1628,1.1739,5753.3849],[1576,2.8469,7860.4194],
+[925,5.453,11506.77],[542,4.564,3930.21],[472,3.661,5884.927],
+[346,0.964,5507.553],[329,5.9,5223.694],[307,0.299,5573.143],
+[243,4.273,11790.629],[212,5.847,1577.344],[186,5.022,10977.079],
+[175,3.012,18849.228],[110,5.055,5486.778],[98,0.89,6069.78],
+[86,5.69,15720.84],[86,1.27,161000.69],[65,0.27,17260.15],
+[63,0.92,529.69],[57,2.01,83996.85],[56,5.24,71430.7],
+[49,3.25,2544.31],[47,2.58,775.52],[45,5.54,9437.76],
+[43,6.01,6275.96],[39,5.36,4694],[38,2.39,8827.39],
+[37,0.83,19651.05],[37,4.9,12139.55],[36,1.67,12036.46],
+[35,1.84,2942.46],[33,0.24,7084.9],[32,0.18,5088.63],
+[32,1.78,398.15],[28,1.21,6286.6],[28,1.9,6279.55],
+[26,4.59,10447.39]];
+let tabR1=[[103019,1.10749,6283.07585],[1721,1.0644,12566.1517],[702,3.142,0],
+[32,1.02,18849.23],[31,2.84,5507.55],[25,1.32,5223.69],
+[18,1.42,1577.34],[10,5.91,10977.08],[9,1.42,6275.96],
+[9,0.27,5486.78]];
+let tabR2=[[4359,5.7846,6283.0758],[124,5.579,12566.152],[12,3.14,0],
+[9,3.63,77713.77],[6,1.87,5573.14],[3,5.47,18849.23]];
+let tabR3=[[145,4.273,6283.076],[7,3.92,12566.15]];
+let tabR4=[[4,2.56,6283.08]];
+function EarthRadiusVector(JD){
+ let Tau=(JD-2451545)/365250;
+ return (seriVSOP(Tau,tabR0)+seriVSOP(Tau,tabR1)*Tau+
+ seriVSOP(Tau,tabR2)*Tau**2+seriVSOP(Tau,tabR3)*Tau**3+
+ seriVSOP(Tau,tabR4)*Tau**4)/100000000;
+}
+function thetaFK5(JD){
+ let L=EarthHeliocentricLongitude(JD);
+ let B=EarthHeliocentricLatitude(JD);
+ let Theta=ModFDiv(L+180,360);
+ let Beta=-B;
+ let T=(JD-2451545)/36525;
+ let Lameda=Theta-1.397*T-0.00031*T*T;
+ let DeltaTheta=(-0.09033+0.03916*
+ (Cos(Rad(Lameda))+Sin(Rad(Lameda)))*Tan(Rad(Beta)))/3600;
+ return[Theta+DeltaTheta,Beta,Lameda];
+}
+function SunApparentGeocentricLongitude(JD){
+ let a=thetaFK5(JD);
+ let aberasi=(-20.4898/EarthRadiusVector(JD))/3600;
+ return ModFDiv(a[0]+NutationInLongitude(JD)+aberasi,360);
+}
+function SunApparentGeocentricLatitude(JD){
+ return thetaFK5(JD)[1];
+}
+function SunApparentRightAscension(JD){
+ let Lambda=SunApparentGeocentricLongitude(JD);
+ let Beta=SunApparentGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let Alpha=Deg(Atn2(Sin(Rad(Lambda))*Cos(Rad(Epsilon))-
+ Tan(Rad(Beta))*Sin(Rad(Epsilon)),Cos(Rad(Lambda))));
+ return ModFDiv(Alpha,360);
+}
+function SunApparentDeclination(JD){
+ let Lambda=SunApparentGeocentricLongitude(JD);
+ let Beta=SunApparentGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ return Deg(Asn(Sin(Rad(Beta))*Cos(Rad(Epsilon))+
+ Cos(Rad(Beta))*Sin(Rad(Epsilon))*Sin(Rad(Lambda))));
+}
+function EquationOfTime(JD){
+ let tau=(JD-2451545)/365250;
+ let Alpha=SunApparentRightAscension(JD);
+ let DeltaPsi=NutationInLongitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let L0=280.4664567+360007.6982779*tau+0.03032028*tau**2+
+ tau**3/49931-tau**4/15300-tau**5/2000000;
+ L0=L0%360;
+ let E=L0-0.0057183-Alpha+DeltaPsi*Cos(Rad(Epsilon));
+ if(Math.abs(E)*4<20)E=E/15;
+ else if(E>0)E=E/15-24;
+ else E=E/15+24;
+ return E;
+}
+function SunAngularSemiDiameter(JD){
+ return (15+59.63/60)/EarthRadiusVector(JD)/60;
+}
+function gstApparent(JD){
+ let T=(JD-2451545)/36525;
+ let GST=ModFDiv(280.46061837+360.98564736629*(JD-2451545)+
+ 0.000387933*T*T-T*T*T/38710000,360);
+ return ModFDiv(GST+NutationInLongitude(JD)*
+ CosA(ObliquityOfEcliptic(JD)),360);
+}
+function GhaM(JD){
+ return ModFDiv(gstApparent(JD)-
+ SunApparentRightAscension(JD),360);
+}
+  function seriELP(T,tabel,fungsi){
+ let s=0;
+ for(let r of tabel)s+=r[0]*fungsi(r[1]+r[2]*T);
+ return s;
+}
+let tabLm0=[
+[6.2887738,134.9634114,477198.8676],[1.2740106,100.7369970,413335.3554],
+[0.65830943,235.7004084,890534.2230],[0.21361825,269.9268228,954397.7353],
+[-0.18511586,357.5291092,35999.0503],[-0.11433213,186.5441986,966404.0351],
+[0.05879321,325.7735856,-63863.5122],[0.05706551,103.2078878,377336.3051],
+[0.05332117,10.6638198,1367733.0907],[0.04575792,238.1712992,854535.1727],
+[-0.04092258,222.5656978,-441199.8173],[-0.03471892,297.8502042,445267.1115],
+[-0.03038341,132.4925206,513197.9179],[0.01532696,49.1562098,-75869.8120],
+[-0.01252767,321.5076100,1443602.9027],[0.01098147,308.4192127,-489205.1674],
+[0.01067495,336.4374054,1303869.5784],[0.01003439,44.8902341,1431596.6029],
+[0.00854794,201.4739940,826670.7108],[-0.00788808,98.2661062,449334.4057],
+[-0.00676617,233.2295176,926533.2733],[-0.00516242,162.8867928,-31931.7561],
+[0.00498735,295.3793134,481266.1618],[0.00403619,13.1347106,1331734.0404],
+[0.00399436,145.6272312,1844931.9583],[0.00386085,111.4008168,1781068.4461],
+[0.00366502,190.8101743,-541062.3799],[-0.00268863,87.6022864,-918398.6850],
+[-0.00260163,287.2811957,1379739.3905],[0.00239043,328.2444765,-99862.5625],
+[-0.00234808,72.8136156,922465.9791],[0.00223616,240.6421900,818536.1225],
+[-0.00211949,267.4559319,990396.7856],[-0.00206875,355.0582184,71998.1006],
+[0.00204755,105.6787787,341337.2548],[-0.0017731,184.1196211,401329.0556],
+  [-0.00159489,62.2446070,1856938.2581],[0.001215,338.9082962,1267870.5281],
+[-0.00111045,96.4710214,1920801.7703],[-0.00089158,38.5872012,858602.4669],
+[-0.00080959,8.1929290,1403732.1410],[0.00075886,203.9448849,790671.6605],
+[-0.00071332,220.0948070,-405200.7670],[-0.00070033,95.7952154,485333.4560],
+[0.00069136,323.3026948,-27864.4619],[0.00059613,51.6271006,-111868.8623],
+[0.00054937,246.3642282,2258267.3137],[0.00053713,179.8536455,1908795.4705],
+[0.00051966,113.8717076,1745069.3958],[-0.00048694,27.9233814,-509130.6237],
+[-0.00039921,46.6853189,-39870.7617],[-0.00038127,83.3826241,-12006.2998],
+[0.00035051,70.3427248,958465.0294],[-0.00034003,263.6237898,381403.5993],
+[0.00032968,66.5105827,349471.8432],[0.00032694,148.0981220,1808932.9080],
+[-0.00032269,130.0216297,549196.9682],[0.00029936,160.4159020,4067.2942],
+[0.00029431,280.5906425,2322130.8259],[-0.00027506,197.2080184,2334137.1257],
+[0.00026341,55.8467629,-1018261.2475],[0.0002088,15.6056014,1295734.9901],
+[-0.00018594,312.6388751,-1395597.5526],[-0.00017645,333.9665146,1339868.6287],
+[-0.00016222,207.7770270,1399664.8468],[-0.00016203,111.3060056,-521136.9235],
+[0.00015877,77.1744024,1717204.9338],[-0.00015573,139.2293870,-1030267.5473],
+[-0.0001547,300.3210950,409268.0612],[-0.00015164,42.4193433,1467595.6532],
+[-0.00014881,152.3177843,902540.5228],[0.00013289,193.2810651,-577061.4302],
+  [-0.00012605,319.0830325,878527.9232],[-0.00011839,289.7520865,1343740.3402],
+[0.00011676,13.0883973,1932808.0701],[0.00011483,184.0733078,1002403.0853],
+[0.00011229,173.5506126,1335801.3346],[0.00010959,212.1378138,2194403.8015],
+[-0.00010615,64.7154979,1820939.2078],[-0.00010403,186.5905120,365330.0053],
+[-0.00009933,199.0031032,862669.7611],[0.00009713,25.4524906,-473131.5735],
+[0.00009439,243.1130809,782537.0722],[-0.00009129,231.4344328,2398000.6379],
+[0.00008576,341.3791871,1231871.4779],[0.00008376,36.0214992,-1407603.8524],
+[0.00008357,149.8932068,337465.5434],[0.00008172,330.7153673,-135861.6128],
+[0.00008126,302.2109911,1240006.0662],[-0.00008062,143.1563403,1880931.0086],
+[-0.00008031,108.9299260,1817067.4964],[0.00007847,248.8351190,2222268.2634],
+[0.00007604,36.1163104,894601.5172],[0.00007316,319.0367192,1479601.9530],
+[0.00007064,124.3944028,1411671.1466],[-0.00007029,347.0064140,369397.2995],
+[-0.00006941,320.8318040,8134.5884],[0.00006859,108.1496695,305338.2045],
+[-0.00006428,41.0580920,822603.4166],[0.0000607,21.3276396,2735466.1813],
+[-0.00005593,162.9816041,2270273.6135],[-0.00005364,85.1313956,-882399.6347],
+[-0.0000516,230.7586268,962532.3236]];
+let tabLm1=[
+[3.95801,119.7524,131.8489],[1.96196,125.0455,-1934.1362],
+[-0.31752,233.0867,479264.2898],[0.25032,107.4411,-20.1862],
+[-0.22821,81.5232,22518.4428],[0.21892,344.7896,-477067.0188],
+[0.20536,254.7188,477330.7165],[-0.17881,345.2585,480890.6839],
+[0.17744,67.3439,32964.4672],[0.1565,276.7408,-18.8294],
+[0.13703,260.0092,475264.7314],[0.1365,350.0824,-479133.0038],
+[0.1237,208.6855,476229.3841],[0.10017,311.5895,964469.8989],
+[-0.09543,152.5142,9037.5128],[0.09015,67.7377,-2281.2258],
+[0.08376,163.2312,45036.8856],[-0.08038,220.1798,-1935.5332],
+[0.07856,73.6904,-969.4835],[0.0681,98.0899,2065.4221],
+[-0.06292,205.5247,150.6783],[0.05866,327.1213,-380370.8882],
+[0.05401,209.8312,33718.147],[-0.05127,132.666,65928.9344],
+[0.05071,357.251,-411269.9333]];
+function Lm(JD){
+ let T=(JD-2451545)/36525;
+ return ModFDiv(218.31665+481267.88134*T
+ -13.268*0.0001*T*T+1.856*0.000001*T*T*T
+ -1.534*0.00000001*T*T*T*T
+ +seriELP(T,tabLm0,SinA)
+ +0.001*seriELP(T,tabLm1,SinA),360);
+}
+function MoonApparentLongitudeElp2000(JD){
+ return ModFDiv(Lm(JD)+NutationInLongitude(JD)-0.7/3600,360);
+}
+  let tabBm0=[
+[5.1281219,93.2720993,483202.0175],[0.28060196,228.2355107,960400.8852],
+[0.27769266,41.6913121,-6003.1499],[0.17323679,142.4283091,407332.2055],
+[0.05541215,194.0090963,896537.3729],[0.04627058,7.4648977,-69866.6621],
+[0.03257241,328.9725077,1373736.2406],[0.01719776,3.1989221,1437599.7528],
+[0.00926589,277.3917205,884531.0731],[0.00882213,176.6547234,471195.7177],
+[0.00821572,144.8991999,371333.1552],[0.00432396,232.5014863,-547065.5298],
+[0.00420043,103.9359191,1850935.1082],[-0.00335948,139.9574183,443331.2558],
+[0.00246337,196.4799872,860538.3226],[0.00221071,331.4433985,1337737.1903],
+[0.00206515,9.9357885,-105865.7124],[-0.00186984,129.2935985,-924401.8349],
+[0.00182766,243.1653061,820667.5609],[-0.00179446,90.8012085,519201.0678],
+[-0.00174902,279.8162980,1449606.0526],[-0.00156454,315.8377971,42002.2002],
+[-0.00149122,31.1223035,928469.1290],[-0.00147535,225.7646199,996399.9354],
+[-0.00140998,39.2204212,29995.9004],[-0.00134434,264.2570099,-447202.9672],
+[-0.00133493,204.5781049,-37934.9060],[0.00110668,138.1623335,1914798.6204],
+[0.00102068,18.1287175,1297866.4285],[0.00083291,69.7095047,1787071.5960],
+[0.0007774,215.1471134,-972407.1850],[0.00067052,294.7460934,1309872.7283],
+[0.00060731,315.8841104,-559071.8295],[0.00059616,52.3551318,1361729.9408],
+[0.00049055,279.8626113,848532.0228],[-0.00045123,59.0456850,419338.5053],
+[0.00043925,311.6181348,948394.5854],[0.00042215,238.8993305,2328133.9758],
+    [0.00042101,97.5380749,-1024264.3974],[-0.00036606,191.5382055,932536.4232],
+[-0.00035119,326.5016169,1409735.2909],[0.00033108,204.6729161,2264270.4636],
+[0.00031517,106.4068099,1814936.0579],[0.00030161,147.3700907,335334.1049],
+[-0.00028316,54.7797093,1926804.9202],[-0.00022853,274.9208296,920530.1234],
+[0.00022339,202.1072141,-1935.8557],[0.00022294,28.6514127,964468.1793],
+[-0.00022033,354.3301871,-1401600.7025],[-0.00021973,4.9940069,-33867.6118],
+[-0.00018539,166.0857149,1405667.9967],[0.00018062,234.9723771,-583064.5800],
+[-0.00017745,0.7280313,1473598.8031],[0.00017603,108.2018947,343468.6933],
+[0.00016549,245.6361969,784668.5106],[-0.00016359,339.5415163,439263.9616],
+[0.00013149,153.0921289,1775065.2962],[-0.00011941,69.6146935,-515133.7736],
+[0.00011526,20.5996083,1261867.3782],[0.00010653,333.9142894,1301738.1400],
+[-0.00009773,80.2785133,852599.3170],[0.00009411,72.1803956,1751072.5457],
+[0.00009141,180.9206991,-1036270.6972],[0.00008742,198.9508780,824539.2723],
+[-0.00008692,174.1838326,507194.7680],[-0.00008477,305.3151019,375400.4494],
+[-0.00008369,180.8743857,-435196.6674],[-0.00008088,90.8475218,-81872.9619],
+[0.00007462,12.4066793,-141864.7627],[0.00007313,273.1257448,2391997.4881],
+[0.00007058,284.0822736,-57860.3623],[-0.00006801,20.5532950,1862941.4080],
+[-0.00006584,101.4650283,1886934.1585],[0.00005938,297.2169842,1273873.6780],
+[0.00005905,339.6363275,2741469.3312],[-0.0000572,131.8593005,1341804.4844]];
+let tabBm1=[
+[-2.23474,218.3174,481267.8813],[0.4195,314.9967,481266.4844],
+[0.1751,213.0248,483333.8664],[0.17504,26.4804,-483070.1687],
+[0.12663,83.354,4069.0137],[-0.11548,353.2808,958466.749],
+[0.09062,31.7733,-485136.1537],[0.08293,342.617,-409266.3417]];
+function MoonApparentLatitudeElp2000(JD){
+ let T=(JD-2451545)/36525;
+ return seriELP(T,tabBm0,SinA)
+ +0.001*seriELP(T,tabBm1,SinA);
+}
+  let tabRm0=[
+[-20905.355,134.9634114,477198.8676],[-3699.1109,100.7369970,413335.3554],
+[-2955.9676,235.7004084,890534.2230],[-569.9251,269.9268228,954397.7353],
+[246.1585,325.7735856,-63863.5122],[-204.586,238.1712992,854535.1727],
+[-170.7331,10.6638198,1367733.0907],[-152.1377,103.2078878,377336.3051],
+[-129.6201,222.5656978,-441199.8173],[108.7427,297.8502042,445267.1115],
+[104.7552,132.4925206,513197.9179],[79.6606,308.4192127,-489205.1674],
+[48.8883,357.5291092,35999.0503],[-34.7825,336.4374054,1303869.5784],
+[30.8238,233.2295176,926533.2733],[24.2085,98.2661062,449334.4057],
+[-23.2104,44.8902341,1431596.6029],[-21.6363,201.4739940,826670.7108],
+[-16.6747,295.3793134,481266.1618],[14.4027,190.8101743,-541062.3799],
+[-12.8314,13.1347106,1331734.0404],[-11.65,111.4008168,1781068.4461],
+[-10.4448,145.6272312,1844931.9583],[10.3211,49.1562098,-75869.8120],
+[10.0562,328.2444765,-99862.5625],[-9.8844,240.6421900,818536.1225],
+[8.7516,274.1927984,-553068.6797],[-8.3791,162.8867928,-31931.7561],
+[-7.0027,87.6022864,-918398.6850],[6.322,72.8136156,922465.9791],
+[5.7509,267.4559319,990396.7856],[-4.9501,105.6787787,341337.2548],
+    [-4.4212,83.3826241,-12006.2998],[4.1311,184.1196211,401329.0556],
+[-3.958,338.9082962,1267870.5281],[3.2582,38.5872012,858602.4669],
+[-3.1483,186.5441986,966404.0351],[2.6164,8.1929290,1403732.1410],
+[2.3536,95.7952154,485333.4560],[-2.1171,220.0948070,-405200.7670],
+[-1.897,203.9448849,790671.6605],[-1.7385,27.9233814,-509130.6237],
+[-1.5714,113.8717076,1745069.3958],[-1.4226,246.3642282,2258267.3137],
+[-1.4189,173.5506126,1335801.3346],[1.1655,130.0216297,549196.9682],
+[-1.1169,179.8536455,1908795.4705],[1.0657,355.0582184,71998.1006],
+[-0.9333,70.3427248,958465.0294],[0.8624,263.6237898,381403.5993],
+[0.8512,160.4159020,4067.2942],[-0.8488,148.0981220,1808932.9080],
+[-0.7956,111.3060056,-521136.9235],[0.7785,55.8467629,-1018261.2475],
+[0.774,152.3177843,902540.5228],[-0.6697,280.5906425,2322130.8259],
+[-0.6575,15.6056014,1295734.9901],[0.6571,51.6271006,-111868.8623],
+[0.5963,287.2811957,1379739.3905],[0.5788,333.9665146,1339868.6287],
+[-0.5142,66.5105827,349471.8432],[-0.5079,284.8566182,814664.4110]];
+let tabRm1=[
+[1.0587,233.0866,479264.2898],[0.7278,344.7895,-477067.0188],
+[-0.6826,254.719,477330.7165],[0.5983,345.2589,480890.6839],
+[-0.4565,260.0092,475264.7314],[0.4528,350.0824,-479133.0038],
+[-0.4101,208.6847,476229.3841],[0.205,192.2132,-857569.7559],
+[0.2047,244.0516,-890402.3742],[-0.2037,355.4532,890666.0719],
+[0.1664,287.6902,-845497.3374],[-0.1578,241.4058,477178.6814],
+[0.1578,331.4791,-477219.0538],[0.1575,327.1237,-380370.8882],
+[0.1445,357.2452,-411269.9333],[-0.1381,306.5599,-454680.4248],
+[0.1348,19.0126,-413203.5065],[-0.1267,220.4892,413467.2043],
+[0.1267,292.3791,-444234.4005],[-0.1236,205.7982,-868015.7802],
+[-0.1205,263.7606,458372.241],[0.12,216.4928,499717.3105],
+[0.1162,62.6005,-368298.4698],[-0.1126,209.3053,413315.1692],
+[0.1125,7.8297,-413355.5416],[-0.1123,343.8467,890514.0368],
+[0.1122,232.4426,-890554.4092],[-0.1069,0.7459,888600.0868],
+[-0.105,202.1456,510163.3348],[-0.105,257.4688,-824605.2887],
+[-0.1006,340.7609,-390816.9126]];
+function Rm(JD){
+ let T=(JD-2451545)/36525;
+ return 385000.57+seriELP(T,tabRm0,CosA)
+ +seriELP(T,tabRm1,CosA);
+}
+function MoonParallaxElp2000(JD){
+ return Deg(Asn(6378.14/Rm(JD)));
+}
+function MoonSemiDiameterElp2000(JD){
+ return 358473400/(Rm(JD)*3600);
+}
+function MoonApparentRightAscensionElp2000(JD){
+ let Lambda=MoonApparentLongitudeElp2000(JD);
+ let Beta=MoonApparentLatitudeElp2000(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let Alpha=Deg(Atn2(Sin(Rad(Lambda))*Cos(Rad(Epsilon))-
+ Tan(Rad(Beta))*Sin(Rad(Epsilon)),Cos(Rad(Lambda))));
+ return ModFDiv(Alpha,360);
+}
+function MoonApparentDeclinationElp2000(JD){
+ let Lambda=MoonApparentLongitudeElp2000(JD);
+ let Beta=MoonApparentLatitudeElp2000(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ return Deg(Asn(SinA(Beta)*CosA(Epsilon)+
+ CosA(Beta)*SinA(Epsilon)*SinA(Lambda)));
+}
+function GhaB(JD){
+ return ModFDiv(gstApparent(JD)-
+ MoonApparentRightAscensionElp2000(JD),360);
+}
+function Fib(JD){
+ let mob=Rad(SunApparentGeocentricLongitude(JD));
+ let TrueBeta=Rad(MoonApparentLatitudeElp2000(JD));
+ let TrueLambda=Rad(MoonApparentLongitudeElp2000(JD));
+ let RSun=EarthRadiusVector(JD)*149597870.7;
+ let RMoon=Rm(JD);
+ let Dummy=Cos(TrueBeta)*Cos(TrueLambda-mob);
+ let Psi=Math.PI/2-Atn(Dummy/Math.sqrt(1-Dummy*Dummy));
+ let Y=RSun*Sin(Psi);
+ let X=RMoon-RSun*Dummy;
+ let IL=Atn2(Y,X);
+ return (1+Cos(IL))/2;
+}
+function MoonBrightLimbAngle(JD){
+ let DeltaSun=SunApparentDeclination(JD);
+ let AlphaSun=SunApparentRightAscension(JD);
+ let DeltaMoon=MoonApparentDeclinationElp2000(JD);
+ let AlphaMoon=MoonApparentRightAscensionElp2000(JD);
+ let y=Cos(Rad(DeltaSun))*Sin(Rad(AlphaSun-AlphaMoon));
+ let x=Sin(Rad(DeltaSun))*Cos(Rad(DeltaMoon))-
+ Cos(Rad(DeltaSun))*Sin(Rad(DeltaMoon))*
+ Cos(Rad(AlphaSun-AlphaMoon));
+ return ModFDiv(Deg(Atn2(y,x)),360);
+}
+  function hitungWin(){
+ let T=+tgl.value,B=+bln.value,Y=+thn.value;
+ let css="<style>"+
+ ".tb{overflow-x:auto}"+
+ ".tb table{border-collapse:collapse;font-size:12px;white-space:nowrap}"+
+ ".tb th,.tb td{border:1px solid #999;padding:3px 5px;text-align:center;color:#000;background:#fff}"+
+ ".tb th{text-align:center;background:#ddd}"+
+ ".tb td:nth-child(even){background:#eee}"+
+ ".jd{text-align:center;font-weight:bold;margin:10px 0 4px}"+
+      "</style>";
+      let s="<div class=jd>DATA MATAHARI</div><div class=tb><table><tr>"+
+            "<th>Jam<br>Gmt</th><th>Apparent<br>Longitude</th>"+
+            "<th>Apparent<br>Latitude</th><th>Apparent<br>Right Ascension</th>"+
+            "<th>Apparent<br>Declination</th><th>True Geocentric<br>Distance</th>"+
+            "<th>Semi<br>Diameter</th><th>Equation<br>Of Time</th>"+
+            "<th>GHA</th><th>Jam<br>Gmt</th></tr>";
+          let m="<div class=jd>DATA BULAN</div><div class=tb><table><tr>"+
+                "<th>Jam<br>Gmt</th><th>Apparent<br>Longitude</th>"+
+                "<th>Apparent<br>Latitude</th><th>Apparent<br>Right Ascension</th>"+
+                "<th>Apparent<br>Declination</th><th>Horizontal<br>Parallax</th>"+
+                "<th>Semi<br>Diameter</th><th>Fraction<br>Illumination</th>"+
+                "<th>GHA</th><th>Distance</th>"+
+                "<th>Angle<br>Bright Limb</th><th>Jam<br>Gmt</th></tr>";
+              for(let jam=0;jam<=24;jam++){
+      let JD=KMJD(T,B,Y,jam,0);
+      if(pilian.checked)JD+=DeltaT(JD)/86400;
+      s+="<tr><td>"+jam+"</td>"+
+      "<td>"+Dms3(SunApparentGeocentricLongitude(JD))+"</td>"+
+      "<td>"+Dms8(SunApparentGeocentricLatitude(JD))+"</td>"+
+      "<td>"+Dms3(SunApparentRightAscension(JD))+"</td>"+
+      "<td>"+Dms(SunApparentDeclination(JD))+"</td>"+
+      "<td>"+Des(EarthRadiusVector(JD))+"</td>"+
+      "<td>"+Dms4(SunAngularSemiDiameter(JD))+"</td>"+
+      "<td>"+Dms6(EquationOfTime(JD))+"</td>"+
+      "<td>"+Dms3(GhaM(JD))+"</td>"+
+      "<td>"+jam+"</td></tr>";
+      m+="<tr><td>"+jam+"</td>"+
+      "<td>"+Dms3(MoonApparentLongitudeElp2000(JD))+"</td>"+
+      "<td>"+Dms(MoonApparentLatitudeElp2000(JD))+"</td>"+
+      "<td>"+Dms3(MoonApparentRightAscensionElp2000(JD))+"</td>"+
+      "<td>"+Dms(MoonApparentDeclinationElp2000(JD))+"</td>"+
+      "<td>"+Dms(MoonParallaxElp2000(JD))+"</td>"+
+      "<td>"+Dms4(MoonSemiDiameterElp2000(JD))+"</td>"+
+      "<td>"+Des(Fib(JD))+"</td>"+
+      "<td>"+Dms3(GhaB(JD))+"</td>"+
+      "<td>"+Des2(Rm(JD))+"</td>"+
+      "<td>"+Dms3(MoonBrightLimbAngle(JD))+"</td>"+
+      "<td>"+jam+"</td></tr>";
+      }
+      hasil.innerHTML=css+
+      "<p>Delta T = "+DeltaT(KMJD(T,B,Y,0,0)).toFixed(2)+" detik</p>"+
+      s+"</table></div>"+
+      m+"</table></div>";
+      }
+
+</script>
+<script>
+// ===== HILAL WIN (HilalEphemeris) =====
+const HW_Rad=d=>d*Math.PI/180, HW_Deg=r=>r*180/Math.PI;
+const HW_SinA=d=>Math.sin(HW_Rad(d)), HW_CosA=d=>Math.cos(HW_Rad(d)), HW_TanA=d=>Math.tan(HW_Rad(d));
+const HW_Mod=(a,b)=>a-b*Math.floor(a/b);
+const HW_R0=x=>Math.round(x);
+function HW_R1(x){let a=Math.trunc(x),b=Math.trunc((x-a)*10),c=(x-a)*10-b;return a+(b+(c>0.5?1:0))/10}
+function HW_R2(x){let a=Math.trunc(x),b=Math.trunc((x-a)*100),c=(x-a)*100-b;return a+(b+(c>0.5?1:0))/100}
+function HW_DMS(x){let s=x<0?'-':' ',a=Math.abs(x),d=Math.floor(a),m=Math.floor((a-d)*60),dt=Math.round(((a-d)*60-m)*60);
+ if(dt==60){dt=0;m++} if(m==60){m=0;d++}
+ return s+String(d).padStart(2,'0')+'° '+String(m).padStart(2,'0')+"' "+String(dt).padStart(2,'0')+"''"}
+function HW_HMS(x){x=HW_Mod(x,24);let h=Math.floor(x),m=Math.floor((x-h)*60),s=Math.round(((x-h)*60-m)*60);
+ if(s==60){s=0;m++} if(m==60){m=0;h=(h+1)%24}
+ return String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0')}
+function HW_HMS2(x){let s=x<0?'-':'';x=Math.abs(x);let h=Math.floor(x),m=Math.floor((x-h)*60),dt=Math.round(((x-h)*60-m)*60);
+ if(dt==60){dt=0;m++} if(m==60){m=0;h++}
+ return s+String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(dt).padStart(2,'0')}
+function HW_JdtoHarpas(jd,tz){const H=['Ahad','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'],
+ P=['Legi','Pahing','Pon','Wage','Kliwon'];let z=Math.floor(jd+tz/24+0.5);
+ return H[(z+1)%7]+' '+P[(z+3)%5]}
+function HW_JdtoTanggal(jd,tz){let z=Math.floor(jd+tz/24+0.5),a=z;
+ if(z>=2299161){let al=Math.floor((z-1867216.25)/36524.25);a=z+1+al-Math.floor(al/4)}
+ let b=a+1524,c=Math.floor((b-122.1)/365.25),d=Math.floor(365.25*c),e=Math.floor((b-d)/30.6001);
+ let tgl=b-d-Math.floor(30.6001*e),bln=e<14?e-1:e-13,thn=bln>2?c-4716:c-4715;
+ const B=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ return tgl+' '+B[bln]+' '+thn}
+function HW_NewMoonUT(BlnH,ThnH){
+ let k=12*ThnH+BlnH-17050,T=k/1236.85;
+ let JDE=2451550.09765+29.530588853*k+0.0001337*T*T-0.00000015*T**3+0.00000000073*T**4;
+ let E=1-0.002516*T-0.0000074*T*T;
+ let M=HW_Rad(HW_Mod(2.5534+29.10535669*k-0.0000218*T*T-0.00000011*T**3,360));
+ let MS=HW_Rad(HW_Mod(201.5643+385.81693528*k+0.0107438*T*T+0.00001239*T**3-0.000000058*T**4,360));
+ let F=HW_Rad(HW_Mod(160.7108+390.67050274*k-0.0016341*T*T-0.00000227*T**3+0.000000011*T**4,360));
+ let Om=HW_Rad(HW_Mod(124.7746-1.5637558*k+0.0020691*T*T+0.00000215*T**3,360));
+ const A=(a,b,c)=>HW_Rad(HW_Mod(a+b*k+c*T*T,360));
+ let PT=-0.4072*Math.sin(MS)+0.17241*E*Math.sin(M)+0.01608*Math.sin(2*MS)
+  +0.01039*Math.sin(2*F)+0.00739*E*Math.sin(MS-M)-0.00514*E*Math.sin(MS+M)
+  +0.00208*E*E*Math.sin(2*M)-0.00111*Math.sin(MS-2*F)-0.00057*Math.sin(MS+2*F)
+  +0.00056*E*Math.sin(2*MS+M)-0.00042*Math.sin(3*MS)+0.00042*E*Math.sin(M+2*F)
+  +0.00038*E*Math.sin(M-2*F)-0.00024*E*Math.sin(2*MS-M)-0.00017*Math.sin(Om)
+  -0.00007*Math.sin(MS+2*M)+0.00004*Math.sin(2*MS-2*F)+0.00004*Math.sin(3*M)
+  +0.00003*Math.sin(MS+M-2*F)+0.00003*Math.sin(2*MS+2*F)-0.00003*Math.sin(MS+M+2*F)
+  +0.00003*Math.sin(MS-M+2*F)-0.00002*Math.sin(MS-M-2*F)-0.00002*Math.sin(3*MS+M)
+  +0.00002*Math.sin(4*MS);
+ let PK=0.000325*Math.sin(A(299.77,0.107408,-0.009173))+0.000165*Math.sin(A(251.88,0.016321,0))
+  +0.000164*Math.sin(A(251.83,26.651886,0))+0.000035*Math.sin(A(239.56,25.513099,0))
+  +0.000023*Math.sin(A(331.55,3.592518,0));
+ return JDE+PK+PT+0.5+DeltaT(JDE)/3600;
+}
+function HW_Hilal(bln,thn,Tz,Lt,Bt,Tt,ph,kota){
+ const Nm=['','Muharram','Shafar',"Robi'ul Awal","Robi'uts Tsani",'Jumadil Ula','Jumadil Akhiroh','Rojab',"Sya'ban",'Ramadlan','Syawwal',"Dzul Qo'dah",'Dzul Hijjah'];
+ let JdIjtUt=HW_NewMoonUT(bln,thn);
+ let Z=Math.floor(JdIjtUt),A=Z;
+ if(Z>=2299161){let AA=Math.floor((Z-1867216.25)/36524.25);A=Z+1+AA-Math.floor(AA/4)}
+ let B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),e=Math.floor((B-D)/30.6001);
+ let tglM=Math.floor(B-D-Math.floor(30.6001*e)),blnM=e>13?e-13:e-1,thnM=blnM<3?C-4715:C-4716;
+ let Jam=(JdIjtUt-Math.floor(JdIjtUt))*24;
+ let JamA=Math.trunc(Jam-1),JamB=Math.trunc(Jam),Jamc=Math.trunc(Jam+1);
+ let K13=Fib(KMJD(tglM,blnM,thnM,JamA,0)),K14=Fib(KMJD(tglM,blnM,thnM,JamB,0)),K15=Fib(KMJD(tglM,blnM,thnM,Jamc,0));
+ let JamFib=K15<K14?Jamc:(K14<K15?JamB:(K13<K14?JamA:JamB));
+ let JdA=KMJD(tglM,blnM,thnM,JamFib,0),JdB=KMJD(tglM,blnM,thnM,JamFib+1,0);
+ let Delta=HW_R1(DeltaT(JdA));
+ let AlmA=HW_R0(SunApparentGeocentricLongitude(JdA)*3600)/3600;
+ let AlmB=HW_R0(SunApparentGeocentricLongitude(JdB)*3600)/3600;
+ let Sm=Math.abs(AlmA-AlmB);
+ let AlbA=HW_R0(MoonApparentLongitudeElp2000(JdA)*3600)/3600;
+ let AlbB=HW_R0(MoonApparentLongitudeElp2000(JdB)*3600)/3600;
+ let Sb=Math.abs(AlbA-AlbB),MB=AlmA-AlbA;
+ let JamIjtimakUt=HW_Mod(JamFib+MB/(Sb-Sm)-Delta/3600,24);
+ let jamWd1=JamIjtimakUt+Tz,jamWd=HW_Mod(jamWd1,24);
+ let JdIjtimakWd=KMJD(tglM,blnM,thnM,jamWd1,0);
+ let HarpasWd=HW_JdtoHarpas(JdIjtimakWd,0),TglWd=HW_JdtoTanggal(JdIjtimakWd,0);
+ let JD1=JdIjtimakWd+0.5;Z=Math.floor(JD1);A=Z;
+ if(Z>=2299161){let AA=Math.floor((Z-1867216.25)/36524.25);A=Z+1+AA-Math.floor(AA/4)}
+ B=A+1524;C=Math.floor((B-122.1)/365.25);D=Math.floor(365.25*C);e=Math.floor((B-D)/30.6001);
+ let TglM=Math.floor(B-D-Math.floor(30.6001*e)),BlnM=e>13?e-13:e-1,ThnM=BlnM<3?C-4715:C-4716;
+ let KetJam=Tz==7?'WIB':Tz==8?'WITA':Tz==9?'WIT':'GMT+'+Tz;
+ let TglG=TglM+ph,BlnG=BlnM,ThnG=ThnM;
+ let Jd11=KMJD(TglG,BlnG,ThnG,18-Tz,0);
+ let d11=HW_R0(SunApparentDeclination(Jd11)*3600)/3600;
+ let Sd11=HW_R2(SunAngularSemiDiameter(Jd11)*3600)/3600;
+ let e11=HW_R0(EquationOfTime(Jd11)*3600)/3600;
+ let Dip=0.0293*Math.sqrt(Tt);
+ let h11=-(16/60+34.5/60+Dip);
+ let t11=HW_Deg(Math.acos(-HW_TanA(Lt)*HW_TanA(d11)+HW_SinA(h11)/HW_CosA(Lt)/HW_CosA(d11)));
+ let A1=12-e11+t11/15,A1Wd=A1-Bt/15,c1=HW_Mod(A1Wd,1);
+ let JdA1=KMJD(TglG,BlnG,ThnG,Math.trunc(A1Wd),0),JdB1=KMJD(TglG,BlnG,ThnG,Math.trunc(A1Wd+1),0);
+ let dmA=HW_R0(SunApparentDeclination(JdA1)*3600)/3600,dmB=HW_R0(SunApparentDeclination(JdB1)*3600)/3600;
+ let Dm=dmA-(dmA-dmB)*c1;
+ let SdmA=HW_R2(SunAngularSemiDiameter(JdA1)*3600)/3600,SdmB=HW_R2(SunAngularSemiDiameter(JdB1)*3600)/3600;
+ let Sdm=SdmA-(SdmA-SdmB)*c1;
+ let eA=HW_R0(EquationOfTime(JdA1)*3600)/3600,eB=HW_R0(EquationOfTime(JdB1)*3600)/3600;
+ let E=eA-(eA-eB)*c1;
+ let hm=-(Sdm+34.5/60+Dip);
+ let tm=HW_Deg(Math.acos(-HW_TanA(Lt)*HW_TanA(Dm)+HW_SinA(hm)/HW_CosA(Lt)/HW_CosA(Dm)));
+ let GmW=12-E+((Tz*15)-Bt+tm)/15,GmU=GmW-Tz;
+ let Delta2=HW_R2(DeltaT(JdA1)),GmD=GmU+Delta2/3600,c2=HW_Mod(GmD,1);
+ let JdA2=KMJD(TglG,BlnG,ThnG,Math.trunc(GmD),0),JdB2=KMJD(TglG,BlnG,ThnG,Math.trunc(GmD+1),0);
+ const itp=(f)=>{let a=HW_R0(f(JdA2)*3600)/3600,b=HW_R0(f(JdB2)*3600)/3600;return a-(a-b)*c2};
+ const itp2=(f)=>{let a=HW_R2(f(JdA2)*3600)/3600,b=HW_R2(f(JdB2)*3600)/3600;return a-(a-b)*c2};
+ let Arm=itp(SunApparentRightAscension),Arb=itp(MoonApparentRightAscensionElp2000);
+ let Db=itp(MoonApparentDeclinationElp2000),Sdb=itp2(MoonSemiDiameterElp2000),Hpb=itp(MoonParallaxElp2000);
+ let tc=Arm-Arb+tm;
+ let hc=HW_Deg(Math.asin(HW_SinA(Lt)*HW_SinA(Db)+HW_CosA(Lt)*HW_CosA(Db)*HW_CosA(tc)));
+ let Dr=hc-HW_CosA(hc)*Hpb+Sdb;
+ let Ref=0.01659/HW_TanA(Dr+10.3/(Dr+5.1255));
+ let hcT=hc-HW_CosA(hc)*Hpb,hcU=hcT+Ref+Dip+Sdb,hcC=hcU-Sdb,hcL=hcC-Sdb;
+ let NF=HW_Deg(Math.asin(HW_TanA(Lt)*HW_TanA(Db))),PNF=HW_CosA(NF)*Hpb;
+ let SBS=90+NF+PNF-(Sdb+0.575+Dip),Lm=(SBS-tc)/15,Terc=GmW+Lm;
+ let Azm=HW_Deg(Math.atan(HW_CosA(Lt)*HW_TanA(Dm)/HW_SinA(tm)-HW_SinA(Lt)/HW_TanA(tm)));
+ let Azb=HW_Deg(Math.atan(HW_CosA(Lt)*HW_TanA(Db)/HW_SinA(tc)-HW_SinA(Lt)/HW_TanA(tc)));
+ let PH=Azb-Azm;
+ let Nurul=Math.sqrt(Math.abs(PH*PH+hcU*hcU))/15;
+ let Mrg=HW_Deg(Math.atan(PH/hcU));
+ let EloG=HW_Deg(Math.acos(HW_SinA(Dm)*HW_SinA(Db)+HW_CosA(Dm)*HW_CosA(Db)*HW_CosA(Arb-Arm)));
+ let EloT=HW_Deg(Math.acos(HW_SinA(hm)*HW_SinA(hcT)+HW_CosA(hm)*HW_CosA(hcT)*HW_CosA(PH)));
+ let AbsBz=Math.abs(Mrg);
+ let Keadaan1=AbsBz<15?'Terlentang':Mrg>15?'Miring ke Utara':'Miring ke Selatan';
+ let Keadaan2=Lm>0?Keadaan1:'Di bawah Ufuk';
+ let Keadaan3=AbsBz<15?'Di Atas Matahari':Mrg>15?'Di Utara Matahari':'Di Selatan Matahari';
+ return 'ASTRO SANTRI\nHISAB HILAL '+(modeHilal=='elp'?'ELP':'WIN')+' HISAB AWAL BULAN '+document.getElementById('hwBln').selectedOptions[0].text+' '+ '    Bulan Hijriyah       = '+Nm[bln]+' '+thn+'\n'+
+ "  1.Hari Ijtima'         = "+HarpasWd+'\n'+
+ '  2.Tanggal              = '+TglWd+'\n'+
+ '  3.Pukul                = '+HW_HMS(jamWd)+' '+KetJam+'\n'+
+ '  4.Terbenam Matahari    = '+HW_HMS(GmW)+' '+KetJam+'\n'+
+ '  6.Terbenam Bulan       = '+HW_HMS(Terc)+' '+KetJam+'\n'+
+ '  7.Tinggi Hilal Hakiki  = '+HW_DMS(hc)+'\n'+
+ '  8.a Tinggi Hilal Upper = '+HW_DMS(hcU)+'\n'+
+ '    b Tinggi Hilal Center= '+HW_DMS(hcC)+'\n'+
+ '    c Tinggi Hilal Lower = '+HW_DMS(hcL)+'\n'+
+ '  9.Tinggi Toposentris   = '+HW_DMS(hcT)+'\n'+
+ '  10.Azimut Matahari     = '+HW_DMS(270+Azm)+'\n'+
+ '                         = '+HW_DMS(Azm)+'\n'+
+ '  11.Azimut Bulan        = '+HW_DMS(270+Azb)+'\n'+
+ '                         = '+HW_DMS(Azb)+'\n'+
+ '  12.Keadaan Hilal       = '+Keadaan2+'\n'+
+ '                         = '+Keadaan3+'\n'+
+ '  13.Elongasi Geosentris = '+HW_DMS(EloG)+'\n'+
+ '  14.Elongasi Toposentris= '+HW_DMS(EloT)+'\n'+
+ '  15.Besar Cahaya        = '+Nurul.toFixed(13)+' Jari\n'+
+ '  16.Lama Hilal          = '+HW_HMS2(Lm);
+}
+// panel
+let hw=document.createElement('div');
+hw.innerHTML='<h1 style="text-align:center;color:#ffd977">☾ HILAL WIN</h1>'+
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">'+
+ '<div><label>Bulan Hijriyah</label><select id="hwBln">'+
+ [1,2,3,4,5,6,7,8,9,10,11,12].map(i=>'<option value="'+i+'"'+(i==9?' selected':'')+'>'+i+'</option>').join('')+
+ '</select></div><div><label>Tahun Hijriyah</label><input id="hwThn" type="number" value="1448"></div>'+
+ '<div><label>Garapan</label><select id="hwGar"><option value="0">Saat Hari Ijtima\'</option><option value="1">Sehari Setelah Ijtima\'</option></select></div></div>'+
+ '<button onclick="HW_Hitung()">☾ HITUNG HILAL</button>'+
+ '<button class="salin" onclick="navigator.clipboard.writeText(\'```\'+document.getElementById(\'hwHasil\').textContent+\'```\');alert(\'Data Terkopi\')">SALIN HASIL</button>'+
+ '<pre id="hwHasil"></pre>';
+//document.querySelector('.wrap').appendChild(hw);
+//hw.style.cssText='background:#0a0803;color:#f5e6b8;font-family:Georgia,serif;padding:14px;margin:8px;border:2px solid #b8860b;border-radius:16px';
+hw.style.cssText='background:#0a0803;color:#f5e6b8;font-family:Georgia,serif;padding:14px;margin:8px;border:2px solid #b8860b;border-radius:16px;box-sizing:border-box;max-width:calc(100vw - 16px);overflow:hidden';
+hw.innerHTML+='<style>#hwHasil{white-space:pre-wrap;font-size:12.5px;line-height:1.6}#hwThn,#hwBln,#hwGar{width:100%;box-sizing:border-box;padding:10px}button{width:100%;padding:12px;margin-top:8px}</style>';
+document.body.appendChild(hw);
+function HW_Hitung(){
+ let tz=7,lt=-7.93,bt=113.75,Tt=300,kota='Astro Santri Kediri';
+ try{let d=JSON.parse(localStorage.getItem('lokasiAstro'));if(d){tz=+d.tz||7;lt=+d.lt;bt=+d.bt;Tt=+d.Tt;kota=d.kota||d.nama||kota}}catch(e){}
+ document.getElementById('hwHasil').textContent=HW_Hilal(
+  +document.getElementById('hwBln').value,+document.getElementById('hwThn').value,
+  tz,lt,bt,Tt,+document.getElementById('hwGar').value,kota);
+}
+HW_Hitung();
+hw.id='hwPanel';
+
+var modeHilal=localStorage.getItem('mode');
+if(modeHilal=='win'||modeHilal=='elp'){
+ if(modeHilal=='elp')hw.innerHTML=hw.innerHTML.replace('HILAL WIN','HILAL ELP');   
+ HW_Hitung();
+  var st=document.createElement('style');
+ st.textContent='body>*:not(#hwPanel){display:none!important}';
+ document.head.appendChild(st);
+}
+</script>
+  <script>
+// ===== PETA HILAL DI DALAM PANEL HILAL =====
+(function(){
+  const panel=document.getElementById('hwPanel');
+  const div=document.createElement('div');
+  div.style.cssText='text-align:center;margin-top:16px';
+  div.innerHTML='<h2 style="color:#ffd977">🗺️ PETA HILAL</h2>'+
+   '<div>Visibilitas saat Matahari terbenam</div><br>'+
+   '<canvas id="petaHilal" width="380" height="250" '+
+   'style="background:#0a2a4a;border:2px solid #c9a227;'+
+   'border-radius:12px;max-width:96%;height:auto"></canvas>'+
+   '<div id="infoPeta" style="font-family:monospace;'+
+   'font-size:15px;line-height:1.7"></div>'+
+   '<div>🟩 MABIMS 3°/6,4° 🟨 Di atas ufuk 🟥 Di bawah ufuk</div>'+
+   '<button onclick="gambarPeta()">🗺️ HITUNG PETA</button>';
+  panel.appendChild(div);
+
+  function altDari(gha,dec,lat,lon){
+    let ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    let jd=jdTengah;
+    for(let i=0;i<8;i++){
+      const jdTT=jd+DeltaT(jd)/86400;
+      const alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    const jdTT=jd+DeltaT(jd)/86400;
+    let altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT)*CosA(altB);
+    const elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT))*CosA(
+      MoonApparentLongitudeElp2000(jdTT)
+      -SunApparentGeocentricLongitude(jdTT))));
+    return {alt:altB,elong:elong};
+  }
+  window.gambarPeta=function(){
+    const info=document.getElementById('infoPeta');
+    info.textContent='Menghitung...';
+    setTimeout(function(){
+      try{
+        const bln=+document.getElementById('hwBln').value;
+        const thn=+document.getElementById('hwThn').value;
+        const gar=+document.getElementById('hwGar').value;
+        let jdIjt=HW_NewMoonUT(bln,thn);
+        let Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          let AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        let B=A+1524,C=Math.floor((B-122.1)/365.25);
+        let Dd=Math.floor(365.25*C);
+        let e=Math.floor((B-Dd)/30.6001);
+        let tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        let blnM=e>13?e-13:e-1;
+        let thnM=blnM<3?C-4715:C-4716;
+        const jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        const c=document.getElementById('petaHilal')
+          .getContext('2d');
+        const lon1=94,lon2=142,lat1=7,lat2=-12,langkah=2;
+        const X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        const Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*250};
+        for(let lon=lon1;lon<lon2;lon+=langkah){
+          for(let lat=lat2;lat<lat1;lat+=langkah){
+            const k=keadaan(lat+1,lon+1,jdTengah);
+            c.fillStyle=(k.alt>=3&&k.elong>=6.4)?'#2e9e4f':
+              (k.alt>0?'#d9b62a':'#8e2f2f');
+            c.fillRect(X(lon),Y(lat+langkah),
+              X(lon+langkah)-X(lon)+1,
+              Y(lat)-Y(lat+langkah)+1);
+          }
+        }
+        c.strokeStyle='rgba(255,255,255,.35)';
+        c.fillStyle='#fff';c.font='11px monospace';
+        for(let lon=100;lon<=140;lon+=10){
+          c.beginPath();c.moveTo(X(lon),0);
+          c.lineTo(X(lon),250);c.stroke();
+          c.fillText(lon+'°',X(lon)+2,245);
+        }
+        const kota=[['Astro Santri Kediri',-7.9414,111.947],
+          ['Jakarta',-6.2,106.8],['Aceh',5.5,95.3],
+          ['Makassar',-5.1,119.4],['Jayapura',-2.5,140.7]];
+        c.font='bold 11px sans-serif';
+        kota.forEach(function(k){
+          c.beginPath();c.arc(X(k[2]),Y(k[1]),3.5,0,7);
+          c.fillStyle='#fff';c.fill();
+          c.fillText(k[0],k[2]>135?X(k[2])-58:X(k[2])+5,Y(k[1])+3);
+        });
+        const m=keadaan(-7.9414,111.947,jdTengah);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°<br>'+
+          ((m.alt>=3&&m.elong>=6.4)?
+            'Memenuhi kriteria MABIMS':
+            'Belum memenuhi kriteria MABIMS');
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// Sembunyikan semua kecuali Panel Hilal
+(function(){
+  var panel=document.getElementById('hwPanel');
+  panel.style.display='block';
+  Array.prototype.forEach.call(document.body.children,
+  function(el){
+    if(el!==panel && el.tagName!=='SCRIPT'){
+      el.style.display='none';
+    }
+  });
+})();
+</script>
+  <script>
+// Sembunyikan semua sebelum Panel Hilal
+(function(){
+  var el=document.getElementById('hwPanel');
+  el.style.display='block';
+  while(el && el!==document.body){
+    var s=el.previousElementSibling;
+    while(s){
+      var sebelum=s.previousElementSibling;
+      if(s.tagName!=='SCRIPT') s.style.display='none';
+      s=sebelum;
+    }
+    el=el.parentElement;
+  }
+})();
+</script>
+  <script>
+// ===== PETA DUNIA TRANSPARAN + ARSIR =====
+(function(){
+  // Garis pantai kasar: [lon,lat,lon,lat,...]
+  var daratan=[
+   // Amerika Utara
+   [-168,66,-140,70,-125,71,-110,68,-95,69,-85,66,-80,73,-75,72,-65,62,-55,52,-65,45,-70,42,-74,39,-76,35,-81,31,-81,25,-84,30,-89,29,-94,29,-97,26,-97,22,-94,18,-90,21,-87,21,-83,15,-79,9,-83,9,-90,14,-95,16,-102,18,-105,20,-110,24,-114,29,-117,33,-122,37,-124,46,-128,52,-135,58,-150,60,-162,58,-168,66],
+   // Amerika Selatan
+   [-79,9,-72,12,-64,10,-55,6,-50,0,-44,-3,-35,-8,-39,-13,-39,-22,-48,-28,-52,-33,-58,-39,-62,-41,-65,-45,-67,-50,-68,-55,-71,-54,-74,-50,-73,-44,-72,-37,-71,-30,-70,-20,-70,-18,-75,-15,-77,-12,-80,-5,-80,1,-77,4,-79,9],
+   // Afrika
+   [-6,35,10,37,20,32,30,31,32,31,35,28,38,22,40,15,43,12,48,11,51,12,48,5,42,-2,40,-10,39,-18,35,-24,32,-29,27,-34,20,-35,17,-32,12,-18,13,-12,9,-4,4,6,-1,9,4,10,-17,15,-17,21,-16,27,-10,31,-6,35],
+   // Eurasia
+   [-9,43,-2,48,0,49,5,53,8,55,8,57,18,56,21,60,24,65,25,71,40,68,55,69,70,72,85,73,100,77,115,73,130,72,150,70,170,67,178,66,170,60,160,55,156,51,142,50,141,45,135,35,129,33,122,31,120,25,110,20,108,12,104,8,100,6,98,10,94,17,91,22,88,22,80,15,77,8,72,20,66,25,61,25,57,27,52,26,50,29,48,30,43,12,43,12,39,21,35,28,34,31,36,36,30,36,27,37,22,37,19,40,12,44,8,44,3,43,-9,37,-9,43],
+   // Australia
+   [113,-22,114,-28,115,-34,118,-35,124,-33,129,-32,132,-32,136,-35,138,-36,140,-38,145,-38,150,-37,153,-32,153,-27,151,-24,149,-20,146,-19,143,-15,142,-11,142,-14,141,-17,136,-15,136,-12,132,-11,130,-13,126,-14,122,-17,118,-20,113,-22],
+   // Greenland
+   [-45,60,-30,68,-22,70,-20,76,-30,82,-50,80,-58,76,-55,70,-53,64,-45,60],
+   // Sumatera, Jawa, Kalimantan, Sulawesi, Papua
+   [95,5,97,5,100,2,104,-3,106,-6,104,-5,102,-4,100,0,97,3,95,5],
+   [105,-6,110,-7,114,-8,114,-9,108,-8,105,-7,105,-6],
+   [109,1,110,3,113,5,117,6,119,2,117,-2,114,-3,110,-3,109,1],
+   [119,0,121,1,123,0,121,-1,120,-3,121,-5,119,-5,119,-2,119,0],
+   [131,-1,136,-2,141,-3,146,-6,150,-9,147,-9,142,-8,137,-7,132,-4,131,-1]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<5;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  window.gambarPeta=function(){
+    var info=document.getElementById('infoPeta');
+    info.textContent='Menghitung peta dunia...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaHilal');
+        kanvas.width=380;kanvas.height=260;
+        var c=kanvas.getContext('2d');
+        var lon1=-180,lon2=180,lat1=78,lat2=-58;
+        var X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        var Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*260};
+        // Latar laut + daratan transparan
+        c.fillStyle='#0a2a4a';c.fillRect(0,0,380,260);
+        function gambarDaratan(isi,garis){
+          daratan.forEach(function(p){
+            c.beginPath();
+            for(var i=0;i<p.length;i+=2){
+              if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+              else c.lineTo(X(p[i]),Y(p[i+1]));
+            }
+            c.closePath();
+            if(isi){c.fillStyle=isi;c.fill();}
+            if(garis){c.strokeStyle=garis;
+              c.lineWidth=0.7;c.stroke();}
+          });
+        }
+        gambarDaratan('rgba(255,255,255,0.10)',null);
+        // Kotak warna transparan + arsir
+        var langkah=4;
+        for(var lon=lon1;lon<lon2;lon+=langkah){
+          for(var lat=lat2;lat<lat1;lat+=langkah){
+            var k=keadaan(lat+2,lon+2,jdTengah);
+            var mabims=(k.alt>=3&&k.elong>=6.4);
+            c.fillStyle=mabims?'rgba(46,204,113,0.45)':
+              (k.alt>0?'rgba(241,196,15,0.40)':
+                        'rgba(231,76,60,0.35)');
+            c.fillRect(X(lon),Y(lat+langkah),
+              X(lon+langkah)-X(lon)+1,
+              Y(lat)-Y(lat+langkah)+1);
+            if(mabims){ // arsir miring zona MABIMS
+              c.strokeStyle='rgba(0,70,30,0.55)';
+              c.lineWidth=0.6;c.beginPath();
+              c.moveTo(X(lon),Y(lat));
+              c.lineTo(X(lon+langkah),Y(lat+langkah));
+              c.stroke();
+            }
+          }
+        }
+        // Garis pantai di atas warna
+        gambarDaratan(null,'rgba(255,255,255,0.65)');
+        // Titik Astro Santri Kediri
+        c.beginPath();c.arc(X(111.947),Y(-7.9414),3,0,7);
+        c.fillStyle='#fff';c.fill();
+        c.font='bold 11px sans-serif';
+        c.fillText('Astro Santri Kediri',X(111.947)+5,Y(-7.9414)+3);
+        var m=keadaan(-7.9414,111.947,jdTengah);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°<br>'+
+          'Arsir hijau MABIMS, kuning di atas ufuk, '+
+          'merah di bawah ufuk';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// ===== PETA INDONESIA TRANSPARAN + ARSIR =====
+(function(){
+  var daratan=[
+   // Sumatera
+   [95,5.6,96,5.2,97.5,5,98.5,3.8,100,2,101,1,102.5,-0.5,104,-2.5,105.8,-5.9,105,-5,103.5,-4,102,-3,100.5,-1,99,1.5,97.5,3,96,4.5,95,5.6],
+   // Jawa
+   [105.3,-6.8,107,-6.8,110,-6.9,112,-7,114.4,-7.6,114.6,-8.7,112,-8.3,110,-8,107.5,-7.8,105.8,-7,105.3,-6.8],
+   // Kalimantan
+   [109,0.8,109.6,2,110.3,2.9,112,3.5,113.5,4.8,116,6.8,117.9,6,118,3,117.5,0.5,116.5,-2,114.5,-3.3,112,-3,110,-2.8,109,0.8],
+   // Sulawesi
+   [119,-0.5,120.5,0.8,123.8,0.9,124,0,122,-0.8,120.8,-1,121,-2.5,122.8,-3.8,122,-4.5,120.8,-3.5,120.5,-5.5,119.5,-5.6,119.3,-3,119,-0.5],
+   // Papua
+   [130.8,-1,132,-0.8,134,-1.5,136,-1.8,138,-2,141,-2.6,144,-3.8,146,-6,147.8,-7,150,-9.5,150.8,-10.3,147,-9.3,144,-8,141,-8.2,138,-7,136,-4.8,133,-3.8,131.5,-3,130.8,-1],
+   // Bali, Lombok, Sumbawa, Flores, Timor
+   [114.4,-8.2,115.7,-8.2,115.6,-8.8,114.5,-8.8,114.4,-8.2],
+   [116,-8.3,116.6,-8.3,116.5,-8.9,116,-8.9,116,-8.3],
+   [116.8,-8.4,119,-8.4,119,-9,117,-9,116.8,-8.4],
+   [119.5,-8.4,122.9,-8.3,122.9,-8.9,119.7,-8.9,119.5,-8.4],
+   [123.5,-10.3,127,-8.4,131,-9,130,-9.8,126,-9.5,124,-10.5,123.5,-10.3],
+   // Maluku: Halmahera, Seram
+   [127.5,1.5,128.8,2,128.5,0,127.8,-0.5,127.5,1.5],
+   [128,-3,131,-3,131,-3.8,128.2,-3.6,128,-3],
+   // Semenanjung Malaya + Thailand selatan
+   [98,7,100,6,101,3,103.5,1.5,104,2.5,102,5,100.5,7,98,7],
+   // Filipina selatan (Mindanao)
+   [122,7.5,126,7.8,126.5,9.5,123,9,122,7.5],
+   // Australia utara
+   [113,-22,114,-12,122,-17,126,-14,130,-12.5,132,-11,136,-12,136,-15,141,-13,142,-11,142,-14,141,-17,142,-20,142,-12,137,-12,135,-15,132,-20,129,-22,122,-22,113,-22]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<6;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  window.gambarPeta=function(){
+    var info=document.getElementById('infoPeta');
+    info.textContent='Menghitung...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaHilal');
+        kanvas.width=380;kanvas.height=250;
+        var c=kanvas.getContext('2d');
+        var lon1=94,lon2=142,lat1=8,lat2=-13;
+        var X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        var Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*250};
+        c.fillStyle='#0a2a4a';c.fillRect(0,0,380,250);
+        function gambarDaratan(isi,garis){
+          daratan.forEach(function(p){
+            c.beginPath();
+            for(var i=0;i<p.length;i+=2){
+              if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+              else c.lineTo(X(p[i]),Y(p[i+1]));
+            }
+            c.closePath();
+            if(isi){c.fillStyle=isi;c.fill();}
+            if(garis){c.strokeStyle=garis;
+              c.lineWidth=0.8;c.stroke();}
+          });
+        }
+        gambarDaratan('rgba(255,255,255,0.12)',null);
+        var langkah=1;
+        for(var lon=lon1;lon<lon2;lon+=langkah){
+          for(var lat=lat2;lat<lat1;lat+=langkah){
+            var k=keadaan(lat+0.5,lon+0.5,jdTengah);
+            var mabims=(k.alt>=3&&k.elong>=6.4);
+            c.fillStyle=mabims?'rgba(46,204,113,0.45)':
+              (k.alt>0?'rgba(241,196,15,0.42)':
+                        'rgba(231,76,60,0.38)');
+            c.fillRect(X(lon),Y(lat+langkah),
+              X(lon+langkah)-X(lon)+1,
+              Y(lat)-Y(lat+langkah)+1);
+            if(mabims){
+              c.strokeStyle='rgba(0,70,30,0.5)';
+              c.lineWidth=0.6;c.beginPath();
+              c.moveTo(X(lon),Y(lat));
+              c.lineTo(X(lon+langkah),Y(lat+langkah));
+              c.stroke();
+            }
+          }
+        }
+        gambarDaratan(null,'rgba(255,255,255,0.8)');
+        var kota=[['Astro Santri Kediri',-7.9414,111.947],
+          ['Jakarta',-6.2,106.8],['Aceh',5.5,95.3],
+          ['Makassar',-5.1,119.4],['Jayapura',-2.5,140.7]];
+        c.font='bold 11px sans-serif';
+        kota.forEach(function(k){
+          c.beginPath();c.arc(X(k[2]),Y(k[1]),3.5,0,7);
+          c.fillStyle='#fff';c.fill();
+          c.fillText(k[0],k[2]>135?X(k[2])-58:X(k[2])+5,
+            Y(k[1])+3);
+        });
+        var m=keadaan(-7.9414,111.947,jdTengah);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°<br>'+
+          'Arsir hijau MABIMS, kuning di atas ufuk, '+
+          'merah di bawah ufuk';
+        var leg=info.nextElementSibling;
+        if(leg&&leg.tagName==='DIV')
+          leg.style.display='none';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// ===== PETA INDONESIA + GARIS TINGGI & ELONGASI =====
+(function(){
+  var daratan=[
+   [95,5.6,96,5.2,97.5,5,98.5,3.8,100,2,101,1,102.5,-0.5,104,-2.5,105.8,-5.9,105,-5,103.5,-4,102,-3,100.5,-1,99,1.5,97.5,3,96,4.5,95,5.6],
+   [105.3,-6.8,107,-6.8,110,-6.9,112,-7,114.4,-7.6,114.6,-8.7,112,-8.3,110,-8,107.5,-7.8,105.8,-7,105.3,-6.8],
+   [109,0.8,109.6,2,110.3,2.9,112,3.5,113.5,4.8,116,6.8,117.9,6,118,3,117.5,0.5,116.5,-2,114.5,-3.3,112,-3,110,-2.8,109,0.8],
+   [119,-0.5,120.5,0.8,123.8,0.9,124,0,122,-0.8,120.8,-1,121,-2.5,122.8,-3.8,122,-4.5,120.8,-3.5,120.5,-5.5,119.5,-5.6,119.3,-3,119,-0.5],
+   [130.8,-1,132,-0.8,134,-1.5,136,-1.8,138,-2,141,-2.6,144,-3.8,146,-6,147.8,-7,150,-9.5,150.8,-10.3,147,-9.3,144,-8,141,-8.2,138,-7,136,-4.8,133,-3.8,131.5,-3,130.8,-1],
+   [114.4,-8.2,115.7,-8.2,115.6,-8.8,114.5,-8.8,114.4,-8.2],
+   [116,-8.3,116.6,-8.3,116.5,-8.9,116,-8.9,116,-8.3],
+   [116.8,-8.4,119,-8.4,119,-9,117,-9,116.8,-8.4],
+   [119.5,-8.4,122.9,-8.3,122.9,-8.9,119.7,-8.9,119.5,-8.4],
+   [123.5,-10.3,127,-8.4,131,-9,130,-9.8,126,-9.5,124,-10.5,123.5,-10.3],
+   [127.5,1.5,128.8,2,128.5,0,127.8,-0.5,127.5,1.5],
+   [128,-3,131,-3,131,-3.8,128.2,-3.6,128,-3],
+   [98,7,100,6,101,3,103.5,1.5,104,2.5,102,5,100.5,7,98,7],
+   [122,7.5,126,7.8,126.5,9.5,123,9,122,7.5],
+   [113,-22,114,-12,122,-17,126,-14,130,-12.5,132,-11,136,-12,136,-15,141,-13,142,-11,142,-14,141,-17,142,-20,142,-12,137,-12,135,-15,132,-20,129,-22,122,-22,113,-22]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<6;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  window.gambarPeta=function(){
+    var info=document.getElementById('infoPeta');
+    info.textContent='Menghitung...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaHilal');
+        kanvas.width=380;kanvas.height=250;
+        var c=kanvas.getContext('2d');
+        var lon1=94,lon2=142,lat1=8,lat2=-13;
+        var X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        var Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*250};
+        // Hitung grid dulu, simpan nilainya
+        var ALT=[],ELG=[];
+        for(var j=0;j<=21;j++){ALT[j]=[];ELG[j]=[];
+          for(var i=0;i<=48;i++){
+            var k=keadaan(lat2+j,lon1+i,jdTengah);
+            ALT[j][i]=k.alt;ELG[j][i]=k.elong;
+          }
+        }
+        c.fillStyle='#0a2a4a';c.fillRect(0,0,380,250);
+        function gambarDaratan(isi,garis){
+          daratan.forEach(function(p){
+            c.beginPath();
+            for(var i=0;i<p.length;i+=2){
+              if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+              else c.lineTo(X(p[i]),Y(p[i+1]));
+            }
+            c.closePath();
+            if(isi){c.fillStyle=isi;c.fill();}
+            if(garis){c.strokeStyle=garis;
+              c.lineWidth=0.8;c.stroke();}
+          });
+        }
+        gambarDaratan('rgba(255,255,255,0.12)',null);
+        // Warna zona transparan, tanpa arsir rapat
+        for(var j2=0;j2<21;j2++){
+          for(var i2=0;i2<48;i2++){
+            var a=ALT[j2][i2],el=ELG[j2][i2];
+            c.fillStyle=(a>=3&&el>=6.4)?
+              'rgba(46,204,113,0.40)':
+              (a>0?'rgba(241,196,15,0.38)':
+                   'rgba(231,76,60,0.35)');
+            c.fillRect(X(lon1+i2),Y(lat2+j2+1),
+              X(lon1+i2+1)-X(lon1+i2)+1,
+              Y(lat2+j2)-Y(lat2+j2+1)+1);
+          }
+        }
+        gambarDaratan(null,'rgba(255,255,255,0.8)');
+        // Garis kontur: interpolasi tiap kotak
+        function kontur(G,nilai,warna,tebal,putus){
+          c.strokeStyle=warna;c.lineWidth=tebal;
+          c.setLineDash(putus||[]);
+          for(var j=0;j<21;j++){
+            for(var i=0;i<48;i++){
+              var p=[[i,j,G[j][i]],[i+1,j,G[j][i+1]],
+                     [i+1,j+1,G[j+1][i+1]],[i,j+1,G[j+1][i]]];
+              var titik=[];
+              for(var s=0;s<4;s++){
+                var p1=p[s],p2=p[(s+1)%4];
+                if((p1[2]-nilai)*(p2[2]-nilai)<0){
+                  var t=(nilai-p1[2])/(p2[2]-p1[2]);
+                  titik.push([p1[0]+t*(p2[0]-p1[0]),
+                              p1[1]+t*(p2[1]-p1[1])]);
+                }
+              }
+              if(titik.length>=2){
+                c.beginPath();
+                c.moveTo(X(lon1+titik[0][0]),
+                         Y(lat2+titik[0][1]));
+                c.lineTo(X(lon1+titik[1][0]),
+                         Y(lat2+titik[1][1]));
+                c.stroke();
+              }
+            }
+          }
+          c.setLineDash([]);
+        }
+        kontur(ALT,0,'#ffffff',1.6);          // tinggi 0°
+        kontur(ALT,3,'#00ff88',2.2);          // tinggi 3°
+        kontur(ELG,6.4,'#ffcc00',2.2,[6,4]);  // elongasi 6,4°
+        var kota=[['Astro Santri Kediri',-7.9414,111.947],
+          ['Jakarta',-6.2,106.8],['Aceh',5.5,95.3],
+          ['Makassar',-5.1,119.4],['Jayapura',-2.5,140.7]];
+        c.font='bold 11px sans-serif';
+        kota.forEach(function(k){
+          c.beginPath();c.arc(X(k[2]),Y(k[1]),3.5,0,7);
+          c.fillStyle='#fff';c.fill();
+          c.fillText(k[0],k[2]>135?X(k[2])-58:X(k[2])+5,
+            Y(k[1])+3);
+        });
+        var m=keadaan(-7.9414,111.947,jdTengah);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°<br>'+
+          '<span style="color:#fff">━ Tinggi 0°</span> '+
+          '<span style="color:#00ff88">━ Tinggi 3°</span> '+
+          '<span style="color:#ffcc00">┅ Elongasi 6,4°</span>';
+        var leg=info.nextElementSibling;
+        if(leg&&leg.tagName==='DIV')
+          leg.style.display='none';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// ===== SEMBUNYI EPhemeris + PETA HILAL INDONESIA =====
+(function(){
+  // 1) Sembunyikan semua sebelum Panel Hilal
+  var el=document.getElementById('hwPanel');
+  el.style.display='block';
+  while(el && el!==document.body){
+    var s=el.previousElementSibling;
+    while(s){
+      var sebelum=s.previousElementSibling;
+      if(s.tagName!=='SCRIPT') s.style.display='none';
+      s=sebelum;
+    }
+    el=el.parentElement;
+  }
+  // 2) Buat wadah peta di dalam Panel Hilal
+  var panel=document.getElementById('hwPanel');
+  var div=document.createElement('div');
+  div.style.cssText='text-align:center;margin-top:16px';
+  div.innerHTML='<h2 style="color:#ffd977">🗺️ PETA HILAL</h2>'+
+   '<div>Visibilitas saat Matahari terbenam</div><br>'+
+   '<canvas id="petaHilal" width="380" height="250" '+
+   'style="background:#0a2a4a;border:2px solid #c9a227;'+
+   'border-radius:12px;max-width:96%;height:auto"></canvas>'+
+   '<div id="infoPeta" style="font-family:monospace;'+
+   'font-size:15px;line-height:1.7"></div>'+
+   '<button onclick="gambarPeta()">🗺️ HITUNG PETA</button>';
+  panel.appendChild(div);
+
+  // 3) Garis pantai
+  var daratan=[
+   [95,5.6,96,5.2,97.5,5,98.5,3.8,100,2,101,1,102.5,-0.5,104,-2.5,105.8,-5.9,105,-5,103.5,-4,102,-3,100.5,-1,99,1.5,97.5,3,96,4.5,95,5.6],
+   [105.3,-6.8,107,-6.8,110,-6.9,112,-7,114.4,-7.6,114.6,-8.7,112,-8.3,110,-8,107.5,-7.8,105.8,-7,105.3,-6.8],
+   [109,0.8,109.6,2,110.3,2.9,112,3.5,113.5,4.8,116,6.8,117.9,6,118,3,117.5,0.5,116.5,-2,114.5,-3.3,112,-3,110,-2.8,109,0.8],
+   [119,-0.5,120.5,0.8,123.8,0.9,124,0,122,-0.8,120.8,-1,121,-2.5,122.8,-3.8,122,-4.5,120.8,-3.5,120.5,-5.5,119.5,-5.6,119.3,-3,119,-0.5],
+   [130.8,-1,132,-0.8,134,-1.5,136,-1.8,138,-2,141,-2.6,144,-3.8,146,-6,147.8,-7,150,-9.5,150.8,-10.3,147,-9.3,144,-8,141,-8.2,138,-7,136,-4.8,133,-3.8,131.5,-3,130.8,-1],
+   [114.4,-8.2,115.7,-8.2,115.6,-8.8,114.5,-8.8,114.4,-8.2],
+   [116,-8.3,116.6,-8.3,116.5,-8.9,116,-8.9,116,-8.3],
+   [116.8,-8.4,119,-8.4,119,-9,117,-9,116.8,-8.4],
+   [119.5,-8.4,122.9,-8.3,122.9,-8.9,119.7,-8.9,119.5,-8.4],
+   [123.5,-10.3,127,-8.4,131,-9,130,-9.8,126,-9.5,124,-10.5,123.5,-10.3],
+   [127.5,1.5,128.8,2,128.5,0,127.8,-0.5,127.5,1.5],
+   [128,-3,131,-3,131,-3.8,128.2,-3.6,128,-3],
+   [98,7,100,6,101,3,103.5,1.5,104,2.5,102,5,100.5,7,98,7],
+   [122,7.5,126,7.8,126.5,9.5,123,9,122,7.5],
+   [113,-22,114,-12,122,-17,126,-14,130,-12.5,132,-11,136,-12,136,-15,141,-13,142,-11,142,-14,141,-17,142,-20,142,-12,137,-12,135,-15,132,-20,129,-22,122,-22,113,-22]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<6;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  // 4) Gambar peta + garis BMKG
+  window.gambarPeta=function(){
+    var info=document.getElementById('infoPeta');
+    info.textContent='Menghitung...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaHilal');
+        kanvas.width=380;kanvas.height=250;
+        var c=kanvas.getContext('2d');
+        var lon1=94,lon2=142,lat1=8,lat2=-13;
+        var X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        var Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*250};
+        var ALT=[],ELG=[];
+        for(var j=0;j<=21;j++){ALT[j]=[];ELG[j]=[];
+          for(var i=0;i<=48;i++){
+            var k=keadaan(lat2+j,lon1+i,jdTengah);
+            ALT[j][i]=k.alt;ELG[j][i]=k.elong;
+          }
+        }
+        c.fillStyle='#0a2a4a';c.fillRect(0,0,380,250);
+        function gambarDaratan(isi,garis){
+          daratan.forEach(function(p){
+            c.beginPath();
+            for(var i=0;i<p.length;i+=2){
+              if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+              else c.lineTo(X(p[i]),Y(p[i+1]));
+            }
+            c.closePath();
+            if(isi){c.fillStyle=isi;c.fill();}
+            if(garis){c.strokeStyle=garis;
+              c.lineWidth=0.8;c.stroke();}
+          });
+        }
+        gambarDaratan('rgba(255,255,255,0.12)',null);
+        for(var j2=0;j2<21;j2++){
+          for(var i2=0;i2<48;i2++){
+            var a=ALT[j2][i2],el2=ELG[j2][i2];
+            c.fillStyle=(a>=3&&el2>=6.4)?
+              'rgba(46,204,113,0.40)':
+              (a>0?'rgba(241,196,15,0.38)':
+                   'rgba(231,76,60,0.35)');
+            var x0=Math.round(X(lon1+i2));
+            var x1=Math.round(X(lon1+i2+1));
+            var y0=Math.round(Y(lat2+j2+1));
+            var y1=Math.round(Y(lat2+j2));
+            c.fillRect(x0,y0,x1-x0,y1-y0);
+          }
+        }
+        gambarDaratan(null,'rgba(255,255,255,0.8)');
+        function kontur(G,nilai,warna,tebal,putus){
+          c.strokeStyle=warna;c.lineWidth=tebal;
+          c.setLineDash(putus||[]);
+          for(var j=0;j<21;j++){
+            for(var i=0;i<48;i++){
+              var p=[[i,j,G[j][i]],[i+1,j,G[j][i+1]],
+                     [i+1,j+1,G[j+1][i+1]],[i,j+1,G[j+1][i]]];
+              var titik=[];
+              for(var s=0;s<4;s++){
+                var p1=p[s],p2=p[(s+1)%4];
+                if((p1[2]-nilai)*(p2[2]-nilai)<0){
+                  var t=(nilai-p1[2])/(p2[2]-p1[2]);
+                  titik.push([p1[0]+t*(p2[0]-p1[0]),
+                              p1[1]+t*(p2[1]-p1[1])]);
+                }
+              }
+              if(titik.length>=2){
+                c.beginPath();
+                c.moveTo(X(lon1+titik[0][0]),
+                         Y(lat2+titik[0][1]));
+                c.lineTo(X(lon1+titik[1][0]),
+                         Y(lat2+titik[1][1]));
+                c.stroke();
+              }
+            }
+          }
+          c.setLineDash([]);
+        }
+        kontur(ALT,0,'#ffffff',1.6);
+        kontur(ALT,3,'#00ff88',2.2);
+        kontur(ELG,6.4,'#ffcc00',2.2,[6,4]);
+        var kota=[['Astro Santri Kediri',-7.9414,111.947],
+          ['Jakarta',-6.2,106.8],['Aceh',5.5,95.3],
+          ['Makassar',-5.1,119.4],['Jayapura',-2.5,140.7]];
+        c.font='bold 11px sans-serif';
+        kota.forEach(function(k){
+          c.beginPath();c.arc(X(k[2]),Y(k[1]),3.5,0,7);
+          c.fillStyle='#fff';c.fill();
+          c.fillText(k[0],k[2]>135?X(k[2])-58:X(k[2])+5,
+            Y(k[1])+3);
+        });
+        var m=keadaan(-7.9414,111.947,jdTengah);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°<br>'+
+          '<span style="color:#fff">━ Tinggi 0°</span> '+
+          '<span style="color:#00ff88">━ Tinggi 3°</span> '+
+          '<span style="color:#ffcc00">┅ Elongasi 6,4°</span>';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// Sembunyikan hasil perhitungan lengkap di Panel Hilal
+(function(){
+  var panel=document.getElementById('hwPanel');
+  var penanda=['Ijtima','DATA LENGKAP','Keadaan Hilal',
+               'Lama Hilal','Posisi Hilal'];
+  var semua=panel.querySelectorAll('*');
+  for(var i=0;i<semua.length;i++){
+    var el=semua[i];
+    if(el.querySelector('input,select,canvas,button'))
+      continue;
+    var teks=el.textContent||'';
+    var kena=false;
+    for(var j=0;j<penanda.length;j++){
+      if(teks.indexOf(penanda[j])>=0){kena=true;break;}
+    }
+    if(!kena)continue;
+    // Naik ke wadah terbesar yang tidak berisi input/peta
+    var wadah=el;
+    while(wadah.parentElement &&
+          wadah.parentElement!==panel &&
+          !wadah.parentElement.querySelector(
+            'input,select,canvas')){
+      wadah=wadah.parentElement;
+    }
+    wadah.style.display='none';
+  }
+})();
+</script>
+  <script>
+// Beres-beres: tampilkan lagi Garapan, buang peta dobel
+(function(){
+  var gar=document.getElementById('hwGar');
+  if(gar){
+    var el=gar;
+    while(el && el.id!=='hwPanel'){
+      el.style.display='';
+      el=el.parentElement;
+    }
+  }
+  var kanvas=document.querySelectorAll('#petaHilal');
+  for(var i=1;i<kanvas.length;i++){
+    var wadah=kanvas[i].parentElement;
+    if(wadah) wadah.remove();
+  }
+  var info=document.querySelectorAll('#infoPeta');
+  for(var j=1;j<info.length;j++) info[j].remove();
+})();
+</script>
+  <script>
+// Buang tombol HITUNG HILAL dan SALIN
+(function(){
+  var tombol=document.querySelectorAll('button');
+  for(var i=0;i<tombol.length;i++){
+    var teks=(tombol[i].textContent||'').trim();
+    if(teks.indexOf('SALIN')>=0 ||
+       teks==='HITUNG HILAL' ||
+       teks.indexOf('HITUNG HILAL')>=0){
+      tombol[i].style.display='none';
+    }
+  }
+})();
+</script>
+  <script>
+// Ganti judul jadi Astro Santri Kediri
+(function(){
+  document.title='Astro Santri Kediri';
+  var jalan=document.createTreeWalker(
+    document.body,NodeFilter.SHOW_TEXT);
+  var simpul;
+  while(simpul=jalan.nextNode()){
+    if(simpul.nodeValue.indexOf('HILAL WIN')>=0){
+      simpul.nodeValue=simpul.nodeValue
+        .replace(/HILAL WIN/g,'ASTRO SANTRI KEDIRI');
+    }
+  }
+})();
+</script>
+  <script>
+// ===== PETA HILAL ZONA A B C D + TEPI HALUS =====
+(function(){
+  var daratan=[
+   [95,5.6,96,5.2,97.5,5,98.5,3.8,100,2,101,1,102.5,-0.5,104,-2.5,105.8,-5.9,105,-5,103.5,-4,102,-3,100.5,-1,99,1.5,97.5,3,96,4.5,95,5.6],
+   [105.3,-6.8,107,-6.8,110,-6.9,112,-7,114.4,-7.6,114.6,-8.7,112,-8.3,110,-8,107.5,-7.8,105.8,-7,105.3,-6.8],
+   [109,0.8,109.6,2,110.3,2.9,112,3.5,113.5,4.8,116,6.8,117.9,6,118,3,117.5,0.5,116.5,-2,114.5,-3.3,112,-3,110,-2.8,109,0.8],
+   [119,-0.5,120.5,0.8,123.8,0.9,124,0,122,-0.8,120.8,-1,121,-2.5,122.8,-3.8,122,-4.5,120.8,-3.5,120.5,-5.5,119.5,-5.6,119.3,-3,119,-0.5],
+   [130.8,-1,132,-0.8,134,-1.5,136,-1.8,138,-2,141,-2.6,144,-3.8,146,-6,147.8,-7,150,-9.5,150.8,-10.3,147,-9.3,144,-8,141,-8.2,138,-7,136,-4.8,133,-3.8,131.5,-3,130.8,-1],
+   [114.4,-8.2,115.7,-8.2,115.6,-8.8,114.5,-8.8,114.4,-8.2],
+   [116,-8.3,116.6,-8.3,116.5,-8.9,116,-8.9,116,-8.3],
+   [116.8,-8.4,119,-8.4,119,-9,117,-9,116.8,-8.4],
+   [119.5,-8.4,122.9,-8.3,122.9,-8.9,119.7,-8.9,119.5,-8.4],
+   [123.5,-10.3,127,-8.4,131,-9,130,-9.8,126,-9.5,124,-10.5,123.5,-10.3],
+   [127.5,1.5,128.8,2,128.5,0,127.8,-0.5,127.5,1.5],
+   [128,-3,131,-3,131,-3.8,128.2,-3.6,128,-3],
+   [98,7,100,6,101,3,103.5,1.5,104,2.5,102,5,100.5,7,98,7],
+   [122,7.5,126,7.8,126.5,9.5,123,9,122,7.5],
+   [113,-22,114,-12,122,-17,126,-14,130,-12.5,132,-11,136,-12,136,-15,141,-13,142,-11,142,-14,141,-17,142,-20,142,-12,137,-12,135,-15,132,-20,129,-22,122,-22,113,-22]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<6;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  window.gambarPeta=function(){
+    var info=document.getElementById('infoPeta');
+    info.textContent='Menghitung...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaHilal');
+        kanvas.width=380;kanvas.height=250;
+        var c=kanvas.getContext('2d');
+        var lon1=94,lon2=142,lat1=8,lat2=-13;
+        var X=function(lon){
+          return (lon-lon1)/(lon2-lon1)*380};
+        var Y=function(lat){
+          return (lat1-lat)/(lat1-lat2)*250};
+        var ALT=[],ELG=[];
+        for(var j=0;j<=21;j++){ALT[j]=[];ELG[j]=[];
+          for(var i=0;i<=48;i++){
+            var k=keadaan(lat2+j,lon1+i,jdTengah);
+            ALT[j][i]=k.alt;ELG[j][i]=k.elong;
+          }
+        }
+        // Warna per piksel, nilai diinterpolasi
+        function nilai(G,fx,fy){
+          var i=Math.min(47,Math.floor(fx));
+          var j=Math.min(20,Math.floor(fy));
+          var tx=fx-i,ty=fy-j;
+          return G[j][i]*(1-tx)*(1-ty)+G[j][i+1]*tx*(1-ty)
+                +G[j+1][i]*(1-tx)*ty+G[j+1][i+1]*tx*ty;
+        }
+        var img=c.createImageData(380,250);
+        for(var py=0;py<250;py++){
+          var fy=(250-py)/250*21;
+          for(var px=0;px<380;px++){
+            var fx=px/380*48;
+            var a=nilai(ALT,fx,fy),el=nilai(ELG,fx,fy);
+            var r,g,b;
+            if(a>=3&&el>=6.4){r=46;g=204;b=113}       // A
+            else if(a>=3){r=64;g=196;b=220}           // B
+            else if(a>0){r=165;g=165;b=165}           // C
+            else{r=190;g=60;b=50}                     // D
+            var o=(py*380+px)*4;
+            img.data[o]=r*0.55+10*0.45;
+            img.data[o+1]=g*0.55+42*0.45;
+            img.data[o+2]=b*0.55+74*0.45;
+            img.data[o+3]=255;
+          }
+        }
+        c.putImageData(img,0,0);
+        function gambarDaratan(isi,garis){
+          daratan.forEach(function(p){
+            c.beginPath();
+            for(var i=0;i<p.length;i+=2){
+              if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+              else c.lineTo(X(p[i]),Y(p[i+1]));
+            }
+            c.closePath();
+            if(isi){c.fillStyle=isi;c.fill();}
+            if(garis){c.strokeStyle=garis;
+              c.lineWidth=0.8;c.stroke();}
+          });
+        }
+        gambarDaratan('rgba(255,255,255,0.10)',
+                      'rgba(255,255,255,0.85)');
+        function kontur(G,nilaiG,warna,tebal,putus){
+          c.strokeStyle=warna;c.lineWidth=tebal;
+          c.setLineDash(putus||[]);
+          for(var j=0;j<21;j++){
+            for(var i=0;i<48;i++){
+              var p=[[i,j,G[j][i]],[i+1,j,G[j][i+1]],
+                     [i+1,j+1,G[j+1][i+1]],[i,j+1,G[j+1][i]]];
+              var titik=[];
+              for(var s=0;s<4;s++){
+                var p1=p[s],p2=p[(s+1)%4];
+                if((p1[2]-nilaiG)*(p2[2]-nilaiG)<0){
+                  var t=(nilaiG-p1[2])/(p2[2]-p1[2]);
+                  titik.push([p1[0]+t*(p2[0]-p1[0]),
+                              p1[1]+t*(p2[1]-p1[1])]);
+                }
+              }
+              if(titik.length>=2){
+                c.beginPath();
+                c.moveTo(X(lon1+titik[0][0]),
+                         Y(lat2+titik[0][1]));
+                c.lineTo(X(lon1+titik[1][0]),
+                         Y(lat2+titik[1][1]));
+                c.stroke();
+              }
+            }
+          }
+          c.setLineDash([]);
+        }
+        kontur(ALT,0,'#ffffff',1.6);
+        kontur(ALT,3,'#00ff88',2.2);
+        kontur(ELG,6.4,'#ffcc00',2.2,[6,4]);
+        var kota=[['Astro Santri Kediri',-7.9414,111.947],
+          ['Jakarta',-6.2,106.8],['Aceh',5.5,95.3],
+          ['Makassar',-5.1,119.4],['Jayapura',-2.5,140.7]];
+        c.font='bold 11px sans-serif';
+        kota.forEach(function(k){
+          c.beginPath();c.arc(X(k[2]),Y(k[1]),3.5,0,7);
+          c.fillStyle='#fff';c.fill();
+          c.fillText(k[0],k[2]>135?X(k[2])-58:X(k[2])+5,
+            Y(k[1])+3);
+        });
+        var m=keadaan(-7.9414,111.947,jdTengah);
+        var zona=(m.alt>=3&&m.elong>=6.4)?'A':
+          m.alt>=3?'B':m.alt>0?'C':'D';
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>Astro Santri Kediri: tinggi hilal '+
+          m.alt.toFixed(2)+'°, elongasi '+
+          m.elong.toFixed(2)+'°, Zona '+zona+'<br>'+
+          '🟩 A MABIMS 🟦 B tinggi≥3° '+
+          '⬜ C di atas ufuk 🟥 D di bawah ufuk<br>'+
+          '<span style="color:#fff">━ Tinggi 0°</span> '+
+          '<span style="color:#00ff88">━ Tinggi 3°</span> '+
+          '<span style="color:#ffcc00">┅ Elongasi 6,4°</span>';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarPeta();
+})();
+</script>
+  <script>
+// ===== PETA DUNIA ZONA A B C D =====
+(function(){
+  var benua=[
+   // Amerika Utara
+   [-168,66,-140,70,-125,70,-110,68,-95,69,-85,66,-80,62,-78,58,-65,50,-60,46,-70,42,-74,39,-76,35,-80,32,-81,26,-84,30,-89,29,-94,29,-97,26,-97,22,-94,18,-90,21,-87,21,-83,23,-79,22,-77,20,-83,15,-87,13,-92,15,-97,16,-102,18,-105,20,-110,24,-114,29,-117,33,-122,37,-124,46,-130,54,-150,60,-165,60,-168,66],
+   // Amerika Selatan
+   [-77,7,-72,12,-64,10,-52,5,-44,-3,-35,-8,-39,-13,-40,-22,-48,-26,-52,-33,-58,-39,-65,-41,-65,-45,-67,-50,-68,-55,-71,-54,-74,-50,-73,-44,-73,-37,-72,-30,-70,-20,-70,-18,-75,-15,-79,-8,-80,-4,-77,4,-77,7],
+   // Afrika
+   [-17,15,-16,21,-13,28,-9,32,-6,35,10,37,11,34,20,32,30,31,32,31,35,28,38,22,40,15,43,12,48,11,51,12,48,5,42,-2,40,-10,40,-18,36,-22,33,-27,28,-33,20,-35,17,-32,12,-18,13,-12,8,-13,7,-17,15],
+   // Eurasia
+   [-9,43,-2,49,0,51,5,53,8,55,8,57,18,56,21,55,24,58,28,59,30,60,28,66,32,70,45,68,55,69,68,69,75,72,90,75,105,77,120,73,135,72,150,70,160,70,170,66,178,65,178,62,162,60,156,51,142,50,141,45,135,35,129,33,122,31,120,25,110,20,108,12,104,8,100,6,98,10,97,16,92,16,91,22,88,22,80,15,77,8,73,20,66,25,61,25,57,27,52,26,50,29,48,30,43,12,45,12,55,17,59,22,55,24,52,25,48,28,43,29,36,36,30,36,27,37,22,37,19,40,12,44,8,44,3,43,-2,37,-9,37,-9,43],
+   // Australia
+   [113,-22,114,-28,115,-34,118,-35,124,-33,130,-32,135,-35,138,-36,140,-38,145,-38,150,-37,153,-30,153,-25,151,-20,149,-20,146,-19,143,-15,142,-11,142,-14,141,-17,140,-18,136,-15,136,-12,132,-11,130,-13,126,-14,122,-17,118,-20,113,-22],
+   // Indonesia kasar
+   [95,6,100,2,104,-3,106,-6,110,-7,114,-8,119,-9,124,-10,131,-9,136,-8,141,-3,141,-8,136,-4,131,-1,124,1,119,0,114,3,109,1,104,2,98,4,95,6],
+   // Jepang
+   [130,31,133,34,137,35,140,36,141,40,142,44,140,44,139,38,135,34,131,33,130,31],
+   // Inggris
+   [-5,50,-3,53,-5,56,-8,55,-6,52,-5,50],
+   // Selandia Baru
+   [167,-46,172,-41,174,-37,178,-38,176,-40,174,-42,169,-47,167,-46]
+  ];
+  function altDari(gha,dec,lat,lon){
+    var ha=((gha+lon+180)%360+360)%360-180;
+    return Deg(Asn(SinA(dec)*SinA(lat)
+      +CosA(dec)*CosA(lat)*CosA(ha)));
+  }
+  function keadaan(lat,lon,jdTengah){
+    var jd=jdTengah+(111.947-lon)/360;
+    for(var i=0;i<6;i++){
+      var jdTT=jd+DeltaT(jd)/86400;
+      var alt=altDari(GhaM(jd),
+        SunApparentDeclination(jdTT),lat,lon);
+      jd+=(alt+0.833)/360;
+      if(Math.abs(alt+0.833)<0.02)break;
+    }
+    var jdTT2=jd+DeltaT(jd)/86400;
+    var altB=altDari(GhaB(jd),
+      MoonApparentDeclinationElp2000(jdTT2),lat,lon);
+    altB-=MoonParallaxElp2000(jdTT2)*CosA(altB);
+    var elong=Deg(Acs(CosA(
+      MoonApparentLatitudeElp2000(jdTT2))*CosA(
+      MoonApparentLongitudeElp2000(jdTT2)
+      -SunApparentGeocentricLongitude(jdTT2))));
+    return {alt:altB,elong:elong};
+  }
+  var wadah=document.createElement('div');
+  wadah.innerHTML=
+    '<h3 style="color:#e7c65a">🌍 Peta Dunia Hilal</h3>'+
+    '<canvas id="petaDunia2" width="720" height="270" '+
+    'style="width:100%;max-width:720px;border:2px solid #c9a227;'+
+    'border-radius:10px"></canvas>'+
+    '<div id="infoDunia" style="font-size:14px"></div>'+
+    '<button onclick="gambarDunia()">Gambar Ulang Peta Dunia</button>';
+  document.body.appendChild(wadah);
+
+  window.gambarDunia=function(){
+    var info=document.getElementById('infoDunia');
+    info.textContent='Menghitung peta dunia...';
+    setTimeout(function(){
+      try{
+        var bln=+document.getElementById('hwBln').value;
+        var thn=+document.getElementById('hwThn').value;
+        var gar=+document.getElementById('hwGar').value;
+        var jdIjt=HW_NewMoonUT(bln,thn);
+        var Z=Math.floor(jdIjt),A=Z;
+        if(Z>=2299161){
+          var AA=Math.floor((Z-1867216.25)/36524.25);
+          A=Z+1+AA-Math.floor(AA/4);
+        }
+        var B=A+1524,C=Math.floor((B-122.1)/365.25);
+        var Dd=Math.floor(365.25*C);
+        var e=Math.floor((B-Dd)/30.6001);
+        var tglM=Math.floor(B-Dd-Math.floor(30.6001*e));
+        var blnM=e>13?e-13:e-1;
+        var thnM=blnM<3?C-4715:C-4716;
+        var jdTengah=KMJD(tglM+gar,blnM,thnM,18,7);
+        var kanvas=document.getElementById('petaDunia2');
+        var c=kanvas.getContext('2d');
+        var W=720,H=270,lon1=-180,lat1=75,lat2=-60;
+        var X=function(lon){return (lon-lon1)/360*W};
+        var Y=function(lat){return (lat1-lat)/135*H};
+        var NLON=181,NLAT=68,ALT=[],ELG=[];
+        for(var j=0;j<NLAT;j++){ALT[j]=[];ELG[j]=[];
+          for(var i=0;i<NLON;i++){
+            var k=keadaan(lat2+j*2,lon1+i*2,jdTengah);
+            ALT[j][i]=k.alt;ELG[j][i]=k.elong;
+          }
+        }
+        function nilai(G,fx,fy){
+          var i=Math.min(NLON-2,Math.floor(fx));
+          var j=Math.min(NLAT-2,Math.floor(fy));
+          var tx=fx-i,ty=fy-j;
+          return G[j][i]*(1-tx)*(1-ty)+G[j][i+1]*tx*(1-ty)
+                +G[j+1][i]*(1-tx)*ty+G[j+1][i+1]*tx*ty;
+        }
+        var img=c.createImageData(W,H);
+        for(var py=0;py<H;py++){
+          var fy=(H-py)/H*(NLAT-1);
+          for(var px=0;px<W;px++){
+            var fx=px/W*(NLON-1);
+            var a=nilai(ALT,fx,fy),el=nilai(ELG,fx,fy);
+            var r,g,b;
+            if(a>=3&&el>=6.4){r=46;g=204;b=113}
+            else if(a>=3){r=64;g=196;b=220}
+            else if(a>0){r=165;g=165;b=165}
+            else{r=190;g=60;b=50}
+            var o=(py*W+px)*4;
+            img.data[o]=r*0.55+10*0.45;
+            img.data[o+1]=g*0.55+42*0.45;
+            img.data[o+2]=b*0.55+74*0.45;
+            img.data[o+3]=255;
+          }
+        }
+        c.putImageData(img,0,0);
+        benua.forEach(function(p){
+          c.beginPath();
+          for(var i=0;i<p.length;i+=2){
+            if(i===0)c.moveTo(X(p[i]),Y(p[i+1]));
+            else c.lineTo(X(p[i]),Y(p[i+1]));
+          }
+          c.closePath();
+          c.fillStyle='rgba(255,255,255,0.10)';c.fill();
+          c.strokeStyle='rgba(255,255,255,0.85)';
+          c.lineWidth=0.8;c.stroke();
+        });
+        function kontur(G,nilaiG,warna,tebal,putus){
+          c.strokeStyle=warna;c.lineWidth=tebal;
+          c.setLineDash(putus||[]);
+          for(var j=0;j<NLAT-1;j++){
+            for(var i=0;i<NLON-1;i++){
+              var p=[[i,j,G[j][i]],[i+1,j,G[j][i+1]],
+                     [i+1,j+1,G[j+1][i+1]],[i,j+1,G[j+1][i]]];
+              var titik=[];
+              for(var s=0;s<4;s++){
+                var p1=p[s],p2=p[(s+1)%4];
+                if((p1[2]-nilaiG)*(p2[2]-nilaiG)<0){
+                  var t=(nilaiG-p1[2])/(p2[2]-p1[2]);
+                  titik.push([p1[0]+t*(p2[0]-p1[0]),
+                              p1[1]+t*(p2[1]-p1[1])]);
+                }
+              }
+              if(titik.length>=2){
+                c.beginPath();
+                c.moveTo(X(lon1+titik[0][0]*2),
+                         Y(lat2+titik[0][1]*2));
+                c.lineTo(X(lon1+titik[1][0]*2),
+                         Y(lat2+titik[1][1]*2));
+                c.stroke();
+              }
+            }
+          }
+          c.setLineDash([]);
+        }
+        kontur(ALT,0,'#ffffff',1.4);
+        kontur(ALT,3,'#00ff88',1.8);
+        kontur(ELG,6.4,'#ffcc00',1.8,[6,4]);
+        c.beginPath();c.arc(X(111.947),Y(-7.9414),4,0,7);
+        c.fillStyle='#fff';c.fill();
+        c.strokeStyle='#000';c.stroke();
+        c.font='bold 12px sans-serif';c.fillStyle='#fff';
+        c.fillText('Astro Santri Kediri',X(111.947)+7,Y(-7.9414)+4);
+        info.innerHTML='Tanggal rukyat '+(tglM+gar)+'-'+
+          blnM+'-'+thnM+'<br>'+
+          '🟩 A MABIMS 🟦 B tinggi≥3° '+
+          '⬜ C di atas ufuk 🟥 D di bawah ufuk';
+      }catch(err){
+        info.textContent='Error: '+err.message;
+      }
+    },50);
+  };
+  gambarDunia();
+})();
+</script>
+  <script>
+// HITUNG PETA sekalian menggambar peta dunia
+(function(){
+  var lama=window.gambarPeta;
+  window.gambarPeta=function(){
+    lama();
+    setTimeout(function(){
+      if(window.gambarDunia) gambarDunia();
+    },100);
+  };
+})();
+</script>
+  <script>
+// Rapikan kotak peta dunia
+(function(){
+  var k=document.getElementById('petaDunia2');
+  if(!k) return;
+  var w=k.parentNode;
+  w.style.cssText='background:linear-gradient(#1a1408,#000);'+
+    'border:2px solid #c9a227;border-radius:16px;'+
+    'padding:14px 10px;margin:14px auto;max-width:760px;'+
+    'color:#fff3c4;text-align:center;font-family:Georgia,serif';
+  var tombol=w.getElementsByTagName('button');
+  for(var i=0;i<tombol.length;i++)
+    tombol[i].style.display='none';
+})();
+</script>
+  
+  </body></html>
