@@ -1,64 +1,70 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mawaris</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mawaris</title>
 <style>
-body{font-family:sans-serif;margin:12px;background:#f7f5ef;color:#222}
+body{font-family:sans-serif;margin:8px;background:#f7f5ef;color:#222}
 h2{text-align:center} .box{background:#fff;border-radius:10px;padding:12px;margin:10px 0}
+#hasil{padding:8px}
 label{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eee}
 input{width:110px;text-align:right;font-size:16px}
 .tombol{display:flex;gap:6px}
 .tombol button{flex:1;padding:14px 2px;font-size:16px;background:#146c43;color:#fff;border:0;border-radius:10px}
 .tombol button.kecil{background:#555}
 @media print{body>*{display:none}body>#hasil{display:block}}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border-bottom:1px solid #ddd;padding:6px 2px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:9px}
+td,th{border-bottom:1px solid #ddd;padding:5px 0;text-align:right}
 td:first-child,th:first-child{text-align:left}
-.geser{overflow-x:auto}.geser table{min-width:430px}
-.ketgeser{font-size:12px;color:#666;text-align:right}
+td:nth-child(2),th:nth-child(2){text-align:center}
+td:nth-child(2){font-size:12px;font-weight:bold}
+.tengah{text-align:center}
+.nowrap{white-space:nowrap}
+.geser{overflow-x:auto}
 </style></head><body>
-<h2>PEMBAGIAN HARTA WARIS<br>Astro Santri Kediri</h2>
-<div style="text-align:center;font-size:13px;margin-top:-8px">
-Madzhab Syafi'i, referensi kitab ada di runing text<br>
-Rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom
-</div>
-<marquee style="font-size:16px;color:#0057ff;font-weight:bold;margin:6px 0">
-المراجع: الرحبية &nbsp;•&nbsp; شرح السنشوري &nbsp;•&nbsp; عدة الفارض &nbsp;•&nbsp; سلاح الناهض على عدة الفارض &nbsp;•&nbsp; إعانة الطالب &nbsp;•&nbsp; بيان الغامض &nbsp;•&nbsp; تقريرات معهد الفلاح فلاصا &nbsp;•&nbsp; تقريرات معهد ليربايا &nbsp;•&nbsp; والكتب المعتبرة
-</marquee>
-<div style="text-align:center">
-<button onclick="let a=document.getElementById('about');a.style.display=a.style.display=='block'?'none':'block'" style="padding:8px 22px;font-size:14px;background:#0057ff;color:#fff;border:0;border-radius:20px">Tentang Aplikasi</button>
-</div>
-<div class="box" id="about" style="display:none;font-size:14px;line-height:1.6">
-<button onclick="document.getElementById('about').style.display='none'" style="float:right;padding:6px 16px;font-size:13px;background:#555;color:#fff;border:0;border-radius:20px">TUTUP</button>
-<b>PEMBAGIAN HARTA WARIS</b><br>Astro Santri Kediri<br>
-Madzhab Syafi'i, rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom.<br><br>
-<b>المراجع</b><br>
-1. الرحبية<br>2. شرح السنشوري<br>3. عدة الفارض<br>
-4. سلاح الناهض على عدة الفارض<br>5. إعانة الطالب<br>
-6. بيان الغامض للفقير القادري<br>7. كيف تجاب للفقير<br>
-تقريرات معهد الفلاح فلاصا<br>تقريرات معهد ليربايا<br>والكتب المعتبرة<br><br>
-<b>Masalah yang sudah ter-cover:</b><br>
-- Ahli furud dan asabah<br>
-- Mahjub, isian yang terhalang otomatis hilang<br>
-- Aul dan rad<br>- Gharawain<br>- Musytarikah<br>- Akdariyah<br>
-- Kakek bersama saudara: muqasamah, 1/3 sisa, 1/6, dan mu'addah<br>
-- Dzawil arham dengan tanzil<br>
-- Asal masalah, siham, dan harga 1 siham<br>
-- Salin hasil dan cetak PDF<br><br>
-<b>Belum ter-cover:</b> munasakhah, dihitung bertahap memakai form ini berkali-kali.
-</div>
-<div class="box">
-<label>Harta <input id="harta" type="number" min="0" onfocus="fokus(this)" onblur="lepas(this)" value="330000000"></label>
-<label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" onfocus="fokus(this)" onblur="lepas(this)" value="0"></label>
-</div>
-<div class="box" id="isian"></div>
-<div class="tombol">
-<button onclick="hitung()">HITUNG</button>
-<button class="kecil" onclick="hapus()">HAPUS</button>
-<button class="kecil" onclick="salin()">SALIN</button>
-<button class="kecil" onclick="window.print()">PDF</button>
-</div>
-<div class="box" id="hasil">Isi jumlah ahli waris, lalu tekan HITUNG.</div>
+    <h2>PEMBAGIAN HARTA WARIS<br>Astro Santri Kediri</h2>
+    <div style="text-align:center;font-size:13px;margin-top:-8px">
+      Madzhab Syafi'i, referensi kitab ada di runing text<br>
+      Rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom
+    </div>
+    <marquee style="font-size:16px;color:#0057ff;font-weight:bold;margin:6px 0">
+      المراجع: الرحبية &nbsp;•&nbsp; شرح السنشوري &nbsp;•&nbsp; عدة الفارض &nbsp;•&nbsp; سلاح الناهض على عدة الفارض &nbsp;•&nbsp; إعانة الطالب &nbsp;•&nbsp; بيان الغامض &nbsp;•&nbsp; تقريرات معهد الفلاح فلاصا &nbsp;•&nbsp; تقريرات معهد ليربايا &nbsp;•&nbsp; والكتب المعتبرة
+    </marquee>
+    <div style="text-align:center">
+      <button onclick="let a=document.getElementById('about');a.style.display=a.style.display=='block'?'none':'block'" style="padding:8px 22px;font-size:14px;background:#0057ff;color:#fff;border:0;border-radius:20px">Tentang Aplikasi</button>
+    </div>
+    <div class="box" id="about" style="display:none;font-size:14px;line-height:1.6">
+      <button onclick="document.getElementById('about').style.display='none'" style="float:right;padding:6px 16px;font-size:13px;background:#555;color:#fff;border:0;border-radius:20px">TUTUP</button>
+      <b>PEMBAGIAN HARTA WARIS</b><br>Astro Santri Kediri<br>
+      Madzhab Syafi'i, rad kepada ahli furud selain suami/istri, karena baitul mal tidak intidhom.<br><br>
+      <b>المراجع</b><br>
+      1. الرحبية<br>2. شرح السنشوري<br>3. عدة الفارض<br>
+      4. سلاح الناهض على عدة الفارض<br>5. إعانة الطالب<br>
+      6. بيان الغامض للفقير القادري<br>7. كيف تجاب للفقير<br>
+      تقريرات معهد الفلاح فلاصا<br>تقريرات معهد ليربايا<br>والكتب المعتبرة<br><br>
+      <b>Masalah yang sudah ter-cover:</b><br>
+      - Ahli furud dan asabah: ن bin nafs, ب bil ghair, مع ma'al ghair, بق baqi<br>
+      - Mahjub, isian yang terhalang otomatis hilang<br>
+      - Sdr pr kandung/sebapak مع menghajibi yang di bawahnya, seperti sdr laki-lakinya<br>
+      - اصل المسئلة dari furudnya, siham asabah bil ghair digabung di kolom asal, lalu عول, رد, dan تصحيح bertahap<br>
+      - الغراوين<br>- Musytarikah<br>- Akdariyah<br>
+      - جدول الجد مع الإخوة: تعين, استواء الأمرين, استواء الأمور, المقاسمة, ثلث الباقي, ثلث الجامع, السدس, dan mu'addah<br>
+      - Dzawil arham dengan tanzil<br>
+      - Asal masalah, siham, dan harga 1 siham<br>
+      - Salin hasil dan cetak PDF<br><br>
+      <b>Belum ter-cover:</b> munasakhah, dihitung bertahap memakai form ini berkali-kali.
+    </div>
+    <div class="box">
+      <label>Harta <input id="harta" type="number" min="0" onfocus="fokus(this)" onblur="lepas(this)" value="330000000"></label>
+      <label>Biaya + hutang + wasiat <input id="biaya" type="number" min="0" onfocus="fokus(this)" onblur="lepas(this)" value="0"></label>
+    </div>
+    <div class="box" id="isian"></div>
+    <div class="tombol">
+      <button onclick="hitung()">HITUNG</button>
+      <button class="kecil" onclick="hapus()">HAPUS</button>
+      <button class="kecil" onclick="salin()">SALIN</button>
+      <button class="kecil" onclick="window.print()">PDF</button>
+    </div>
+    <div class="box" id="hasil">Isi jumlah ahli waris, lalu tekan HITUNG.</div>
 <script>
 const AHLI=[
 ["anakLk","Anak laki-laki"],["anakPr","Anak perempuan"],
@@ -80,6 +86,13 @@ const AHLI=[
 ["dzBibiAyah","Dzawil: bibi dari ayah (ammah)"],
 ["dzBibiIbu","Dzawil: bibi dari ibu (khalah)"],
 ["dzKakekIbu","Dzawil: kakek dari ibu"]];
+const SINGKAT={anakLk:"Anak lk",anakPr:"Anak pr",nenekAyah:"Nenek ayah",
+ nenekIbu:"Nenek ibu",cucuLk:"Cucu lk",cucuPr:"Cucu pr",
+ sdrLkKdg:"Sdr lk kdg",sdrPrKdg:"Sdr pr kdg",anakSdrKdg:"Anak sdr kdg",
+ sdrLkSebapak:"Sdr lk sebpk",sdrPrSebapak:"Sdr pr sebpk",
+ anakSdrSebapak:"Anak sdr sebpk",sdrLkSeibu:"Sdr lk seibu",
+ sdrPrSeibu:"Sdr pr seibu",pamanKdg:"Paman kdg",pamanSebapak:"Paman sebpk",
+ anakPamanKdg:"Anak paman kdg",anakPamanSebapak:"Anak paman sebpk"};
 const TANZIL={dzAnakAnakPr:"anakPr",dzAnakSdrPrKdg:"sdrPrKdg",
  dzAnakSdrPrSebapak:"sdrPrSebapak",dzAnakSdrSeibu:"sdrPrSeibu",
  dzPamanSeibu:"ayah",dzBibiAyah:"ayah",dzBibiIbu:"ibu",dzKakekIbu:"ibu"};
@@ -115,6 +128,13 @@ function segarkan(){
   anakPamanKdg:atas||n.kakek>0||n.sdrLkKdg>0||n.sdrLkSebapak>0||n.anakSdrKdg>0||n.anakSdrSebapak>0||n.pamanKdg>0||n.pamanSebapak>0,
   anakPamanSebapak:atas||n.kakek>0||n.sdrLkKdg>0||n.sdrLkSebapak>0||n.anakSdrKdg>0||n.anakSdrSebapak>0||n.pamanKdg>0||n.pamanSebapak>0||n.anakPamanKdg>0};
  if(n.kakek>0&&n.ayah==0&&!descLk){mahjub.sdrLkSebapak=false;mahjub.sdrPrSebapak=false;}
+ const maalKdg=descPr&&!descLk&&n.ayah==0&&n.kakek==0&&n.sdrPrKdg>0&&n.sdrLkKdg==0;
+ const maalSebapak=descPr&&!descLk&&n.ayah==0&&n.kakek==0&&n.sdrPrSebapak>0&&n.sdrLkKdg==0&&n.sdrPrKdg==0&&n.sdrLkSebapak==0;
+ if(maalKdg){mahjub.sdrLkSebapak=true;mahjub.sdrPrSebapak=true;}
+ if(maalKdg||maalSebapak){
+  mahjub.anakSdrKdg=true;mahjub.anakSdrSebapak=true;
+  mahjub.pamanKdg=true;mahjub.pamanSebapak=true;
+  mahjub.anakPamanKdg=true;mahjub.anakPamanSebapak=true;}
  DZ.forEach(k=>mahjub[k]=adaSelainPasangan);
  AHLI.forEach(a=>{let k=document.getElementById(a[0]),mati=!!mahjub[a[0]];
   if(mati)k.value=0;
@@ -149,45 +169,46 @@ function hitung(){
  if((+biaya.value||0)>(+harta.value||0))ket.push("Biaya + hutang + wasiat melebihi harta, tirkah habis.");
  const tirkah=Math.max(0,(+harta.value||0)-(+biaya.value||0));
  const F=(k,v,c)=>{if(n[k]>0&&v>0){furud[k]=v;catatan[k]=c}};
- const A=(k,w,c)=>{if(n[k]>0){bobot[k]=w;catatan[k]=(catatan[k]?catatan[k]+" + ":"")+c}};
+ const A=(k,w,c)=>{if(n[k]>0){bobot[k]=w;catatan[k]=(catatan[k]?catatan[k]+"+":"")+c}};
  const descLk=n.anakLk>0||n.cucuLk>0,descPr=n.anakPr>0||n.cucuPr>0,desc=descLk||descPr;
  const sdr=n.sdrLkKdg+n.sdrPrKdg+n.sdrLkSebapak+n.sdrPrSebapak+n.sdrLkSeibu+n.sdrPrSeibu;
  if(n.suami>0&&n.istri>0)ket.push("Suami dan istri tidak bisa bersama, salah satu nolkan.");
- F("suami",desc?1/4:1/2,desc?"1/4":"1/2");
- F("istri",desc?1/8:1/4,desc?"1/8":"1/4");
+ F("suami",desc?1/4:1/2,desc?"١/٤":"١/٢");
+ F("istri",desc?1/8:1/4,desc?"١/٨":"١/٤");
  const gharawain=!desc&&sdr<2&&n.ayah>0&&(n.suami>0||n.istri>0);
- if(gharawain){F("ibu",(1-(furud.suami||furud.istri||0))/3,"1/3 sisa (gharawain)");ket.push("Kasus gharawain.");}
- else F("ibu",(desc||sdr>=2)?1/6:1/3,(desc||sdr>=2)?"1/6":"1/3");
+ if(gharawain){F("ibu",(1-(furud.suami||furud.istri||0))/3,"١/٣بق");ket.push("Kasus الغراوين.");}
+ else F("ibu",(desc||sdr>=2)?1/6:1/3,(desc||sdr>=2)?"١/٦":"١/٣");
  if(n.ibu==0){let nenek=[];
   if(n.nenekIbu>0)nenek.push("nenekIbu");
   if(n.nenekAyah>0&&n.ayah==0)nenek.push("nenekAyah");
-  nenek.forEach(k=>F(k,(1/6)/nenek.length,"1/6 bersama"));}
- if(n.anakLk==0&&n.anakPr>0)F("anakPr",n.anakPr==1?1/2:2/3,n.anakPr==1?"1/2":"2/3");
+  nenek.forEach(k=>F(k,(1/6)/nenek.length,"١/٦ bersama"));}
+ if(n.anakLk==0&&n.anakPr>0)F("anakPr",n.anakPr==1?1/2:2/3,n.anakPr==1?"١/٢":"٢/٣");
  if(n.anakLk==0&&n.cucuLk==0&&n.cucuPr>0){
-  if(n.anakPr==0)F("cucuPr",n.cucuPr==1?1/2:2/3,n.cucuPr==1?"1/2":"2/3");
-  else if(n.anakPr==1)F("cucuPr",1/6,"1/6 takmilah");}
+  if(n.anakPr==0)F("cucuPr",n.cucuPr==1?1/2:2/3,n.cucuPr==1?"١/٢":"٢/٣");
+  else if(n.anakPr==1)F("cucuPr",1/6,"١/٦ تكملة");}
  const seibu=n.sdrLkSeibu+n.sdrPrSeibu;
  if(!desc&&n.ayah==0&&n.kakek==0&&seibu>0){let t=seibu==1?1/6:1/3;
-  if(n.sdrLkSeibu)F("sdrLkSeibu",t*n.sdrLkSeibu/seibu,seibu==1?"1/6":"1/3 bersama");
-  if(n.sdrPrSeibu)F("sdrPrSeibu",t*n.sdrPrSeibu/seibu,seibu==1?"1/6":"1/3 bersama");}
+  if(n.sdrLkSeibu)F("sdrLkSeibu",t*n.sdrLkSeibu/seibu,seibu==1?"١/٦":"١/٣ bersama");
+  if(n.sdrPrSeibu)F("sdrPrSeibu",t*n.sdrPrSeibu/seibu,seibu==1?"١/٦":"١/٣ bersama");}
  const adaSdrKakek=n.sdrLkKdg+n.sdrPrKdg+n.sdrLkSebapak+n.sdrPrSebapak>0;
  if(!desc&&n.ayah==0&&n.kakek==0){
-  if(n.sdrLkKdg==0&&n.sdrPrKdg>0)F("sdrPrKdg",n.sdrPrKdg==1?1/2:2/3,n.sdrPrKdg==1?"1/2":"2/3");
+  if(n.sdrLkKdg==0&&n.sdrPrKdg>0)F("sdrPrKdg",n.sdrPrKdg==1?1/2:2/3,n.sdrPrKdg==1?"١/٢":"٢/٣");
   if(n.sdrLkKdg==0&&n.sdrPrKdg==0&&n.sdrLkSebapak==0&&n.sdrPrSebapak>0)
-   F("sdrPrSebapak",n.sdrPrSebapak==1?1/2:2/3,n.sdrPrSebapak==1?"1/2":"2/3");
+   F("sdrPrSebapak",n.sdrPrSebapak==1?1/2:2/3,n.sdrPrSebapak==1?"١/٢":"٢/٣");
   else if(n.sdrPrKdg==1&&n.sdrLkSebapak==0&&n.sdrPrSebapak>0)
-   F("sdrPrSebapak",1/6,"1/6 takmilah");}
+   F("sdrPrSebapak",1/6,"١/٦ تكملة");}
  if(n.ayah>0){
-  if(descLk)F("ayah",1/6,"1/6");
-  else if(descPr){F("ayah",1/6,"1/6");A("ayah",2,"asabah");}
-  else A("ayah",2,"asabah");
+  if(descLk)F("ayah",1/6,"١/٦");
+  else if(descPr){F("ayah",1/6,"١/٦");A("ayah",2,"بق");}
+  else A("ayah",2,"ن");
  }else if(n.kakek>0&&!adaSdrKakek){
-  if(descLk)F("kakek",1/6,"1/6");
-  else if(descPr){F("kakek",1/6,"1/6");A("kakek",2,"asabah");}
-  else A("kakek",2,"asabah");}
+  if(descLk)F("kakek",1/6,"١/٦");
+  else if(descPr){F("kakek",1/6,"١/٦");A("kakek",2,"بق");}
+  else A("kakek",2,"ن");}
+ let furudAwal={...furud};
  const musytarikah=n.suami>0&&!desc&&n.ayah==0&&n.kakek==0&&seibu>=2&&n.sdrLkKdg>0&&(n.ibu>0||n.nenekIbu>0||n.nenekAyah>0);
  if(musytarikah){
-  ket.push("Kasus musytarikah: 1/3 dibagi rata per kepala, sdr kandung ikut sdr seibu.");
+  ket.push("Kasus musytarikah: ١/٣ dibagi rata per kepala, sdr kandung ikut sdr seibu.");
   let kepala=seibu+n.sdrLkKdg+n.sdrPrKdg;
   delete furud.sdrLkSeibu;delete furud.sdrPrSeibu;
   if(n.sdrLkSeibu)F("sdrLkSeibu",(1/3)*n.sdrLkSeibu/kepala,"musytarikah");
@@ -199,50 +220,74 @@ function hitung(){
  if(akdariyah){
   ket.push("Kasus akdariyah: asal 6 aul ke 9, bagian kakek dan saudara perempuan digabung lalu dibagi 2:1.");
   furud={suami:3/9,ibu:2/9,kakek:8/27};furud[sdrPrAkd]=4/27;
-  catatan={suami:"3/9",ibu:"2/9",kakek:"8/27",[sdrPrAkd]:"4/27"};}
+  catatan={suami:"٣/٩",ibu:"٢/٩",kakek:"٨/٢٧",[sdrPrAkd]:"٤/٢٧"};}
  let kakekSdr=false;
  if(n.kakek>0&&n.ayah==0&&adaSdrKakek&&!descLk&&!akdariyah){
   kakekSdr=true;
   let sisaK=1-Object.values(furud).reduce((a,b)=>a+b,0);
   let W=2*n.sdrLkKdg+n.sdrPrKdg+2*n.sdrLkSebapak+n.sdrPrSebapak;
   if(sisaK<=1/6+1e-9){
-   F("kakek",1/6,"1/6");
-   if(n.sdrPrKdg&&!n.sdrLkKdg)F("sdrPrKdg",n.sdrPrKdg==1?1/2:2/3,n.sdrPrKdg==1?"1/2":"2/3");
+   F("kakek",1/6,"السدس");
+   if(n.sdrPrKdg&&!n.sdrLkKdg)F("sdrPrKdg",n.sdrPrKdg==1?1/2:2/3,n.sdrPrKdg==1?"١/٢":"٢/٣");
    else if(n.sdrPrSebapak&&!n.sdrLkSebapak&&!n.sdrPrKdg)
-    F("sdrPrSebapak",n.sdrPrSebapak==1?1/2:2/3,n.sdrPrSebapak==1?"1/2":"2/3");
-   ket.push("Kakek bersama saudara: sisa sedikit, kakek 1/6 lalu aul bila perlu.");
+    F("sdrPrSebapak",n.sdrPrSebapak==1?1/2:2/3,n.sdrPrSebapak==1?"١/٢":"٢/٣");
+   ket.push("الجد مع الإخوة: تعين, السدس, lalu عول bila perlu.");
   }else{
-   let muq=sisaK*2/(2+W),pilihan=Math.max(muq,sisaK/3,1/6);
-   let namaPilihan=pilihan==muq?"muqasamah":(pilihan==sisaK/3?"1/3 sisa":"1/6");
+   // جدول الجد مع الإخوة:
+   // مع ذوي الفروض dibandingkan المقاسمة, ثلث الباقي, السدس.
+   // عدم ذوي الفروض dibandingkan المقاسمة dan ثلث الجامع saja.
+   let adaFard=sisaK<1-1e-9;
+   let opsi=[[sisaK*2/(2+W),"المقاسمة"],
+             [sisaK/3,adaFard?"ثلث الباقي":"ثلث الجامع"]];
+   if(adaFard)opsi.push([1/6,"السدس"]);
+   let pilihan=Math.max(...opsi.map(o=>o[0]));
+   let menang=opsi.filter(o=>Math.abs(o[0]-pilihan)<1e-9).map(o=>o[1]);
+   // Urutan tulisan mengikuti tabel.
+   let urutan={"المقاسمة,ثلث الباقي":"المقاسمة وثلث الباقي",
+    "ثلث الباقي,السدس":"ثلث الباقي والسدس",
+    "المقاسمة,السدس":"المقاسمة والسدس",
+    "المقاسمة,ثلث الجامع":"المقاسمة وثلث الجامع",
+    "المقاسمة,ثلث الباقي,السدس":"المقاسمة والسدس وثلث الباقي"};
+   let namaPilihan=urutan[menang.join(",")]||menang.join(" و");
+   let keadaan=menang.length==3?"استواء الأمور":
+    (menang.length==2?"استواء الأمرين":"تعين");
    F("kakek",pilihan,namaPilihan);
-   ket.push("Kakek bersama saudara: dipilih "+namaPilihan+" yang terbesar.");
+   ket.push("الجد مع الإخوة: "+keadaan+", "+namaPilihan+".");
    let sisaSdr=sisaK-pilihan;
    const bagi=(pasangan,jumlah)=>{let tot=pasangan.reduce((a,[k,w])=>a+w*n[k],0);
-    if(tot>0)pasangan.forEach(([k,w])=>F(k,jumlah*w*n[k]/tot,"sisa kakek"));};
-   if(n.sdrLkKdg>0){bagi([["sdrLkKdg",2],["sdrPrKdg",1]],sisaSdr);
+    if(tot>0)pasangan.forEach(([k,w,c])=>F(k,jumlah*w*n[k]/tot,c));};
+   if(n.sdrLkKdg>0){bagi([["sdrLkKdg",2,"ن"],["sdrPrKdg",1,"ب"]],sisaSdr);
     if(n.sdrLkSebapak||n.sdrPrSebapak)ket.push("Mu'addah: sdr sebapak dihitung melawan kakek, lalu mahjub oleh sdr kandung.");}
    else if(n.sdrPrKdg>0){
     let untukKdg=Math.min(n.sdrPrKdg==1?1/2:2/3,sisaSdr);
     if(!n.sdrLkSebapak&&!n.sdrPrSebapak)untukKdg=sisaSdr;
-    F("sdrPrKdg",untukKdg,"furud/sisa kakek");
-    if(sisaSdr-untukKdg>1e-9)bagi([["sdrLkSebapak",2],["sdrPrSebapak",1]],sisaSdr-untukKdg);
-   }else bagi([["sdrLkSebapak",2],["sdrPrSebapak",1]],sisaSdr);
+    F("sdrPrKdg",untukKdg,"بق");
+    if(sisaSdr-untukKdg>1e-9)bagi([["sdrLkSebapak",2,"ن"],["sdrPrSebapak",1,"ب"]],sisaSdr-untukKdg);
+   }else bagi([["sdrLkSebapak",2,"ن"],["sdrPrSebapak",1,"ب"]],sisaSdr);
   }}
- const tingkat=[[["anakLk",2],["anakPr",1]],[["cucuLk",2],["cucuPr",1]],
-  [["sdrLkKdg",2],["sdrPrKdg",1]],[["sdrLkSebapak",2],["sdrPrSebapak",1]],
-  [["anakSdrKdg",2]],[["anakSdrSebapak",2]],[["pamanKdg",2]],
-  [["pamanSebapak",2]],[["anakPamanKdg",2]],[["anakPamanSebapak",2]]];
+ const tingkatAwal=[
+  [["anakLk",2,"ن"],["anakPr",1,"ب"]],
+  [["cucuLk",2,"ن"],["cucuPr",1,"ب"]],
+  [["sdrLkKdg",2,"ن"],["sdrPrKdg",1,"ب"]],
+  [["sdrLkSebapak",2,"ن"],["sdrPrSebapak",1,"ب"]]];
+ const tingkatBawah=[
+  [["anakSdrKdg",2,"ن"]],[["anakSdrSebapak",2,"ن"]],
+  [["pamanKdg",2,"ن"]],[["pamanSebapak",2,"ن"]],
+  [["anakPamanKdg",2,"ن"]],[["anakPamanSebapak",2,"ن"]]];
  let asabahAda=Object.keys(bobot).length>0;
  if(!asabahAda&&!musytarikah&&!akdariyah&&!kakekSdr){
-  for(const t of tingkat)if(n[t[0][0]]>0){
-   t.forEach(([k,w])=>{delete furud[k];A(k,w*n[k],"asabah")});asabahAda=true;break;}
+  for(const t of tingkatAwal)if(n[t[0][0]]>0){
+   t.forEach(([k,w,c])=>{delete furud[k];A(k,w*n[k],c)});asabahAda=true;break;}
   if(!asabahAda&&descPr){
-   if(n.sdrPrKdg>0){delete furud.sdrPrKdg;A("sdrPrKdg",n.sdrPrKdg,"asabah maal ghair");asabahAda=true;}
-   else if(n.sdrPrSebapak>0){delete furud.sdrPrSebapak;A("sdrPrSebapak",n.sdrPrSebapak,"asabah maal ghair");asabahAda=true;}}}
+   if(n.sdrPrKdg>0){delete furud.sdrPrKdg;A("sdrPrKdg",n.sdrPrKdg,"مع");asabahAda=true;}
+   else if(n.sdrPrSebapak>0){delete furud.sdrPrSebapak;A("sdrPrSebapak",n.sdrPrSebapak,"مع");asabahAda=true;}}
+  if(!asabahAda)for(const t of tingkatBawah)if(n[t[0][0]]>0){
+   t.forEach(([k,w,c])=>{delete furud[k];A(k,w*n[k],c)});asabahAda=true;break;}}
  let bagian={};Object.keys(furud).forEach(k=>bagian[k]=furud[k]);
  let totalFurud=Object.values(furud).reduce((a,b)=>a+b,0),sisa=1-totalFurud;
  if(Math.abs(sisa)<1e-9)sisa=0;
- if(sisa<0){ket.push("Aul: furud melebihi harta, semua dikurangi sebanding.");
+ let aul=sisa<0,rad=false;
+ if(aul){ket.push("Aul: furud melebihi harta, semua dikurangi sebanding.");
   Object.keys(bagian).forEach(k=>bagian[k]/=totalFurud);}
  else if(asabahAda&&sisa>0){
   let totB=Object.values(bobot).reduce((a,b)=>a+b,0);
@@ -250,7 +295,7 @@ function hitung(){
  }else if(sisa>0){
   let penerima=Object.keys(furud).filter(k=>k!="suami"&&k!="istri");
   let tot=penerima.reduce((a,k)=>a+furud[k],0),dzAda=DZ.filter(k=>n[k]>0);
-  if(tot>0){ket.push("Rad: sisa dikembalikan ke ahli furud selain suami/istri.");
+  if(tot>0){rad=true;ket.push("Rad: sisa dikembalikan ke ahli furud selain suami/istri.");
    penerima.forEach(k=>bagian[k]+=sisa*furud[k]/tot);}
   else if(dzAda.length){
    ket.push("Dzawil arham tanzil: diturunkan ke kedudukan penghubungnya.");
@@ -265,12 +310,63 @@ function hitung(){
   }else ket.push("Sisa "+rp(sisa*tirkah)+" tidak ada penerimanya (baitul mal).");}
  const fpb=(a,b)=>b?fpb(b,a%b):a,kpk=(a,b)=>a/fpb(a,b)*b;
  const penyebut=x=>{for(let d=1;d<=1000;d++)if(Math.abs(x*d-Math.round(x*d))<1e-9)return d;return 1};
- let asl=1;Object.values(bagian).forEach(b=>{if(b>0)asl=kpk(asl,penyebut(b))});
- let siham={};Object.keys(bagian).forEach(k=>siham[k]=Math.round(bagian[k]*asl));
- let totalSiham=Object.values(siham).reduce((a,b)=>a+b,0);
+ let asl=1;
+ if(akdariyah||musytarikah)asl=6;
+ else if(kakekSdr){
+  Object.values(furudAwal).forEach(v=>asl=kpk(asl,penyebut(v)));
+  if(furud.kakek)asl=kpk(asl,penyebut(furud.kakek));
+ }else if(Object.keys(furud).length)
+  Object.values(furud).forEach(v=>asl=kpk(asl,penyebut(v)));
+ else if(asabahAda)asl=Object.values(bobot).reduce((a,b)=>a+b,0);
+ else Object.values(bagian).forEach(b=>{if(b>0)asl=kpk(asl,penyebut(b))});
+ let siham={};
+ if(akdariyah){siham={suami:3,ibu:2,kakek:1};siham[sdrPrAkd]=3;}
+ else if(aul||musytarikah)Object.keys(furud).forEach(k=>siham[k]=furud[k]*asl);
+ else if(rad&&!furud.suami&&!furud.istri)
+  Object.keys(furud).forEach(k=>siham[k]=furud[k]*asl);
+ else Object.keys(bagian).forEach(k=>siham[k]=bagian[k]*asl);
+ let tahap=[{asl:asl,siham:{...siham},label:"اصل المسئلة"}];
+ if(aul||akdariyah){
+  let aslAul=Math.round(Object.values(siham).reduce((a,b)=>a+b,0));
+  tahap.push({asl:aslAul,siham:{...siham},label:"عول"});
+  asl=aslAul;
+ }else if(rad&&!furud.suami&&!furud.istri){
+  let aslRad=Math.round(Object.values(siham).reduce((a,b)=>a+b,0));
+  tahap.push({asl:aslRad,siham:{...siham},label:"رد"});
+  asl=aslRad;}
+ AHLI.forEach(a=>{let k=a[0];
+  if(n[k]>0&&siham[k]>0){
+   let kali=1;
+   while(kali<=1000&&(Math.abs(siham[k]*kali-Math.round(siham[k]*kali))>1e-9
+    ||Math.round(siham[k]*kali)%n[k]!=0))kali++;
+   if(kali>1){asl*=kali;Object.keys(siham).forEach(x=>siham[x]*=kali);
+    tahap.push({asl:asl,siham:{...siham},label:"تصحيح"});}}});
+ let totalSiham=Math.round(Object.values(siham).reduce((a,b)=>a+b,0));
+ const angkaArab=s=>String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+ const tampilSiham=v=>{
+  if(!v)return "0";
+  let d=penyebut(v);
+  return d==1?Math.round(v):`<span dir="ltr">${angkaArab(Math.round(v*d)+"/"+d)}</span>`;};
+ const PASANGAN=[["anakLk","anakPr"],["cucuLk","cucuPr"],
+  ["sdrLkKdg","sdrPrKdg"],["sdrLkSebapak","sdrPrSebapak"]];
+ let gabungAwal={},gabungKedua={};
+ if(tahap.length>1)PASANGAN.forEach(([lk,pr])=>{
+  if(n[lk]>0&&n[pr]>0&&bobot[lk]&&bobot[pr]){
+   gabungAwal[lk]=pr;gabungKedua[pr]=lk;}});
  let baris=AHLI.filter(a=>n[a[0]]>0).map(a=>{let k=a[0],b=bagian[k]||0;
-  return `<tr><td>${a[1]} (${n[k]})</td><td>${catatan[k]||"mahjub"}</td><td><b>${siham[k]||0}</b></td><td>${Math.round(b*tirkah).toLocaleString("id-ID")}</td><td>${Math.round(b*tirkah/n[k]).toLocaleString("id-ID")}</td></tr>`}).join("");
- hasil.innerHTML=`<b>Tirkah yang dibagi: ${rp(tirkah)}</b><br><b>Asal masalah: ${asl}</b> &nbsp; Jumlah siham: ${totalSiham}<br>Harga 1 siham: ${rp(tirkah/asl)}<br>${ket.join("<br>")}<div class="ketgeser">geser tabel &rarr;</div><div class="geser"><table><tr><th>Ahli waris</th><th>Bagian</th><th>Siham</th><th>Bersama</th><th>Per orang</th></tr>${baris}</table></div>`;
+  let kolom=tahap.map((t,i)=>{
+   if(i==0&&gabungKedua[k])return "";
+   if(i==0&&gabungAwal[k])
+    return `<td rowspan="2" class="tengah" style="vertical-align:middle">${tampilSiham((t.siham[k]||0)+(t.siham[gabungAwal[k]]||0))}</td>`;
+   return i==tahap.length-1
+    ?`<td class="tengah"><b>${tampilSiham(t.siham[k]||0)}</b></td>`
+    :`<td class="tengah">${tampilSiham(t.siham[k]||0)}</td>`;}).join("");
+  return `<tr><td class="nowrap">${SINGKAT[k]||a[1]} (${n[k]})</td><td class="nowrap"><span dir="ltr">${catatan[k]||"محجوب"}</span></td>${kolom}<td class="nowrap">${Math.round(b*tirkah).toLocaleString("id-ID")}</td><td class="nowrap">${Math.round(b*tirkah/n[k]).toLocaleString("id-ID")}</td></tr>`}).join("");
+ let judulAtas=`<tr><th></th><th></th>`+tahap.map(t=>
+  `<th class="tengah nowrap">${t.label}</th>`).join("")+`<th></th><th></th></tr>`;
+ let judulBawah=`<tr><th class="nowrap">Ahli</th><th class="nowrap">فروض وعصبة</th>`+
+  tahap.map(t=>`<th class="tengah">${t.asl}</th>`).join("")+`<th class="nowrap">Jumlah</th><th class="nowrap">Per org</th></tr>`;
+ hasil.innerHTML=`<b>Tirkah yang dibagi: ${rp(tirkah)}</b><br><b>Asal masalah: ${tahap.map(t=>t.asl).join(" &rarr; ")}</b> &nbsp; Jumlah siham: ${totalSiham}<br>Harga 1 siham: ${rp(tirkah/asl)}<br>${ket.join("<br>")}<div class="geser"><table>${judulAtas}${judulBawah}${baris}</table></div>`;
  hasil.scrollIntoView({behavior:"smooth"});
 }
 segarkan();hitung();
@@ -281,7 +377,7 @@ function salin(){let teks=hasil.innerText;
  if(navigator.clipboard)navigator.clipboard.writeText(teks);
  else{let t=document.createElement("textarea");t.value=teks;
  document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
- alert("Hasil sudah disalin, tinggal tempel di WA.");}
+ alert("Hasil sudah disalin, n\ tinggal tempel di WA.");}
 </script>
-</body>
+  </body>
 </html>
