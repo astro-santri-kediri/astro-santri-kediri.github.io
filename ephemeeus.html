@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ephemeris Meeus</title>
+<style>
+body{font-family:serif;background:#f5f5f5;color:#000;margin:0}
+button{padding:10px;border:1px solid #999;border-radius:4px;
+background:#e8e8e8;font-size:15px;width:100%}
+table{border-collapse:collapse;font-size:12px;white-space:nowrap}
+td,th{border:1px solid #446;padding:5px}
+.atas{position:sticky;top:0;z-index:10;background:#f5f5f5;
+text-align:center;padding:10px;border-bottom:1px solid #ccc}
+.kotak{background:#fff;border:1px solid #bbb;padding:8px;font-size:17px}
+.geser{overflow-x:auto;padding:8px}
+.judul{background:#0b1e3a;color:#ffd76a;font-size:22px;
+font-weight:bold;padding:10px;letter-spacing:2px;margin:-10px -10px 0}
+.jalan{overflow:hidden;background:#ffd76a;color:#0b1e3a;
+margin:0 -10px 10px;padding:5px 0;font-size:15px}
+.jalan span{display:inline-block;white-space:nowrap;
+padding-left:100%;animation:jalan 18s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+</style></head><body>
+    <div class="atas">
+      <div class="judul">EPHEMERIS MEEUS</div>
+      <div class="jalan"><span id="jalanTeks">الناقل : ابن اليوم القادري &nbsp;•&nbsp; Data Matahari dan Bulan per jam GMT</span></div>
+      <input id="pilih" type="date" value="2026-12-21"
+        onchange="ambilTanggal()" style="width:100%;padding:10px;
+        font-size:16px;box-sizing:border-box;margin-bottom:8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px">
+        <div class="kotak" id="dTgl">21</div>
+        <div class="kotak" id="dBln">12</div>
+        <div class="kotak" id="dThn">2026</div>
+      </div>
+      <input id="tgl" type="hidden" value="21">
+      <input id="bln" type="hidden" value="12">
+      <input id="thn" type="hidden" value="2026">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <label style="text-align:left;font-size:16px">
+          <input id="pilian" type="checkbox" style="width:20px;height:20px"> DeltaT</label>
+        <span></span>
+        <button onclick="hitungEphe()">CALCULATE</button>
+        <button onclick="hasil.innerHTML=''">DEL</button>
+      </div>
+      <div id="hari" style="font-size:17px"></div>
+    </div>
+    <div id="hasil" class="geser"></div>
+<script>
+  
+  
+function ambilTanggal(){
+ let a=pilih.value.split("-");
+ thn.value=+a[0];bln.value=+a[1];tgl.value=+a[2];
+ tampilTanggal();
+}
+function tampilTanggal(){
+ dTgl.textContent=tgl.value;dBln.textContent=bln.value;
+ dThn.textContent=thn.value;
+ let namaHari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ let namaBulan=["Januari","Februari","Maret","April","Mei","Juni","Juli",
+ "Agustus","September","Oktober","November","Desember"];
+ let pasaran=["Pahing","Pon","Wage","Kliwon","Legi"];
+ let d=new Date(Date.UTC(+thn.value,+bln.value-1,+tgl.value));
+ let acuan=Date.UTC(2026,11,21);
+ let selisih=Math.round((d-acuan)/86400000);
+ let p=pasaran[((selisih%5)+5)%5];
+ hari.textContent=namaHari[d.getUTCDay()]+" "+p+", "+
+ tgl.value+" "+namaBulan[+bln.value-1]+" "+thn.value+" M";
+}
+tampilTanggal();
+</script>
+<script>
+window.onerror=function(m,s,l){
+hasil.innerHTML="ERROR: "+m+" baris "+l;
+};
+</script>
+<script>
+let skrg=new Date();
+tgl.value=skrg.getDate();
+bln.value=skrg.getMonth()+1;
+thn.value=skrg.getFullYear();
+pilih.value=thn.value+"-"+String(bln.value).padStart(2,"0")+"-"+String(tgl.value).padStart(2,"0");
+tampilTanggal();
+function Rad(d){return d*Math.PI/180}
+function Deg(r){return r*180/Math.PI}
+function SinA(d){return Math.sin(Rad(d))}
+function CosA(d){return Math.cos(Rad(d))}
+function TanA(d){return Math.tan(Rad(d))}
+function ModFDiv(a,b){return a-b*Math.floor(a/b)}
+function Asn(x){return Math.asin(x)}
+function Acs(x){return Math.acos(x)}
+function Atn(x){return Math.atan(x)}
+function Sin(x){return Math.sin(x)}
+function Cos(x){return Math.cos(x)}
+function Tan(x){return Math.tan(x)}
+function Atn2(y,x){return Math.atan2(y,x)}
+function Des(x){return x.toFixed(8)}
+function Des2(x){return x.toFixed(2)}
+
+function pecah(data){
+ let s=data<0?'-':' ';
+ data=Math.abs(data);
+ let d=Math.floor(data);
+ let mnt=(data-d)*60;
+ let m=Math.floor(mnt);
+ let dtk=(mnt-m)*60;
+ if(dtk>59.55){dtk=0;m++}
+ if(m>59){m=0;d++}
+ return[s,d,m,dtk];
+}
+function Dms3(data){
+ let p=pecah(data);
+ return p[0]+String(p[1]).padStart(3,'0')+"° "+
+ String(p[2]).padStart(2,'0')+"' "+
+ String(Math.round(p[3])).padStart(2,'0')+"''";
+}
+function Dms(data){
+ let p=pecah(data);
+ return p[0]+String(p[1]).padStart(2,'0')+"° "+
+ String(p[2]).padStart(2,'0')+"' "+
+ String(Math.round(p[3])).padStart(2,'0')+"''";
+}
+function Dms4(data){
+ let p=pecah(data);
+ return p[0]+String(p[2]).padStart(2,'0')+"' "+
+ p[3].toFixed(2).padStart(5,'0')+"''";
+}
+function Dms6(data){
+ let p=pecah(data);
+ return p[0]+String(p[2]).padStart(2,'0')+"m "+
+ String(Math.round(p[3])).padStart(2,'0')+"s";
+}
+function Dms8(data){
+ let p=pecah(data);
+ return p[0]+p[3].toFixed(2).padStart(5,'0')+"''";
+}
+
+function KMJD(TglM,BlnM,ThnM,JamDes,Tz){
+ let DDUT=TglM+(JamDes-Tz)/24;
+ let MM,YM,A,B;
+ if(BlnM>2){MM=BlnM;YM=ThnM}
+ else{MM=BlnM+12;YM=ThnM-1}
+ if(ThnM+BlnM/100+TglM/10000>=1582.1015){
+  A=Math.floor(YM/100);
+  B=2-A+Math.floor(A/4);
+ }else{A=0;B=0}
+ return Math.floor(365.25*(YM+4716))+
+ Math.floor(30.6001*(MM+1))+DDUT+B-1524.5;
+}
+
+function DeltaT(data){
+ let JD1=data+0.5;
+ let Z=Math.floor(JD1);
+ let F=JD1-Z;
+ let A;
+ if(Z<2299161)A=Z;
+ else{
+  let AA=Math.floor((Z-1867216.25)/36524.25);
+  A=Z+1+AA-Math.floor(AA/4);
+ }
+ let B=A+1524;
+ let C=Math.floor((B-122.1)/365.25);
+ let D=Math.floor(365.25*C);
+ let E=Math.floor((B-D)/30.6001);
+ let tgl=B-D-Math.floor(30.6001*E)+F;
+ let M=E>13?E-13:E-1;
+ let Y=M<3?C-4715:C-4716;
+ let K=Y+(M-1)/12+tgl/365;
+ let T=K-2000;
+ return 62.92+0.32217*T+0.005589*T*T;
+}
+
+function argNutasi(JD){
+ let T=(JD-2451545)/36525;
+ let D=297.85036+445267.11148*T-0.0019142*T*T+T*T*T/189474;
+ let M=357.52772+35999.05034*T-0.0001603*T*T-T*T*T/300000;
+ let MMM=134.96298+477198.867398*T+0.0086972*T*T+T*T*T/56250;
+ let F=93.27191+483202.017538*T-0.0036825*T*T+T*T*T/327270;
+ let Omg=125.04452-1934.136261*T+0.0020708*T*T+T*T*T/450000;
+ return[T,Rad(ModFDiv(D,360)),Rad(ModFDiv(M,360)),
+ Rad(ModFDiv(MMM,360)),Rad(ModFDiv(F,360)),
+ Rad(ModFDiv(Omg,360))];
+}
+let tabelPsi=[
+[-171996,-174.2,0,0,0,0,1],[-13187,-1.6,-2,0,0,2,2],[-2274,-0.2,0,0,0,2,2],[2062,0.2,0,0,0,0,2],
+[1426,-3.4,0,1,0,0,0],[712,0.1,0,0,1,0,0],[-517,1.2,-2,1,0,2,2],[-386,-0.4,0,0,0,2,1],
+[-301,0,0,0,1,2,2],[217,-0.5,-2,-1,0,2,2],[-158,0,-2,0,1,0,0],[129,0.1,-2,0,0,2,1],
+[123,0,0,0,-1,2,2],[63,0,2,0,0,0,0],[63,0.1,0,0,1,0,1],[-59,0,2,0,-1,2,2],
+[-58,-0.1,0,0,-1,0,1],[-51,0,0,0,1,2,1],[48,0,-2,0,2,0,0],[46,0,0,0,-2,2,1],
+[-38,0,2,0,0,2,2],[-31,0,0,0,2,2,2],[29,0,0,0,2,0,0],[29,0,-2,0,1,2,2],
+[26,0,0,0,0,2,0],[-22,0,-2,0,0,2,0],[21,0,0,0,-1,2,1],[17,-0.1,0,2,0,0,0],
+[16,0,2,0,-1,0,1],[-16,0.1,-2,2,0,2,2],[-15,0,0,1,0,0,1],[-13,0,-2,0,1,0,1],
+[-12,0,0,-1,0,0,1],[11,0,0,0,2,-2,0],[-10,0,2,0,-1,2,1],[-8,0,2,0,1,2,2],
+[7,0,0,1,0,2,2],[-7,0,-2,1,1,0,0],[-7,0,0,-1,0,2,2],[-7,0,2,0,0,2,1],
+[6,0,2,0,1,0,0],[6,0,-2,0,2,2,2],[6,0,-2,0,1,2,1],[-6,0,2,0,-2,0,1],
+[-6,0,2,0,0,0,1],[5,0,0,-1,1,0,0],[-5,0,-2,-1,0,2,1],[-5,0,-2,0,0,0,1],
+[-5,0,0,0,2,2,1],[4,0,-2,0,2,0,1],[4,0,-2,1,0,2,1],[4,0,0,0,1,-2,0],
+[-4,0,-1,0,1,0,0],[-4,0,-2,1,0,0,0],[-4,0,1,0,0,0,0],[3,0,0,0,1,2,0],
+[-3,0,0,0,-2,2,2],[-3,0,-1,-1,1,0,0],[-3,0,0,1,1,0,0],[-3,0,0,-1,1,2,2],
+[-3,0,2,-1,-1,2,2],[-3,0,0,0,3,2,2],[-3,0,2,-1,0,2,2]];
+let tabelEps=[
+[92025,8.9,0,0,0,0,1],[5736,-3.1,-2,0,0,2,2],[977,-0.5,0,0,0,2,2],[-895,0.5,0,0,0,0,2],
+[54,-0.1,0,1,0,0,0],[-7,0,0,0,1,0,0],[224,-0.6,-2,1,0,2,2],[200,0,0,0,0,2,1],
+[129,-0.1,0,0,1,2,2],[-95,0.3,-2,-1,0,2,2],[0,0,-2,0,1,0,0],[-70,0,-2,0,0,2,1],
+[-53,0,0,0,-1,2,2],[0,0,2,0,0,0,0],[-33,0,0,0,1,0,1],[26,0,2,0,-1,2,2],
+[32,0,0,0,-1,0,1],[27,0,0,0,1,2,1],[0,0,-2,0,2,0,0],[-24,0,0,0,-2,2,1],
+[16,0,2,0,0,2,2],[13,0,0,0,2,2,2],[0,0,0,0,2,0,0],[-12,0,-2,0,1,2,2],
+[0,0,0,0,0,2,0],[0,0,-2,0,0,2,0],[-10,0,0,0,-1,2,1],[0,0,0,2,0,0,0],
+[-8,0,2,0,-1,0,1],[7,0,-2,2,0,2,2],[9,0,0,1,0,0,1],[7,0,-2,0,1,0,1],
+[6,0,0,-1,0,0,1],[0,0,0,0,2,-2,0],[5,0,2,0,-1,2,1],[3,0,2,0,1,2,2],
+[-3,0,0,1,0,2,2],[0,0,-2,1,1,0,0],[3,0,0,-1,0,2,2],[3,0,2,0,0,2,1],
+[0,0,2,0,1,0,0],[-3,0,-2,0,2,2,2],[-3,0,-2,0,1,2,1],[3,0,2,0,-2,0,1],
+[3,0,2,0,0,0,1],[0,0,0,-1,1,0,0],[3,0,-2,-1,0,2,1],[3,0,-2,0,0,0,1],
+[3,0,0,0,2,2,1],[0,0,-2,0,2,0,1],[0,0,-2,1,0,2,1],[0,0,0,0,1,-2,0],
+[0,0,-1,0,1,0,0],[0,0,-2,1,0,0,0],[0,0,1,0,0,0,0],[0,0,0,0,1,2,0],
+[0,0,0,0,-2,2,2],[0,0,-1,-1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,-1,1,2,2],
+[0,0,2,-1,-1,2,2],[0,0,0,0,3,2,2],[0,0,2,-1,0,2,2]];
+function hitungNutasi(JD,tabel,fungsi){
+ let a=argNutasi(JD),T=a[0],hasil=0;
+ for(let r of tabel){
+  hasil+=(r[0]+r[1]*T)*fungsi(
+  r[2]*a[1]+r[3]*a[2]+r[4]*a[3]+r[5]*a[4]+r[6]*a[5]);
+ }
+ return hasil/36000000;
+}
+function NutationInLongitude(JD){
+ return hitungNutasi(JD,tabelPsi,Math.sin);
+}
+function NutationInObliquity(JD){
+ return hitungNutasi(JD,tabelEps,Math.cos);
+}
+function MeanObliquityOfEcliptic(JD){
+ let T=(JD-2451545)/36525;
+ let U=T/100;
+ return 23+26/60+21.448/3600+
+ (-4680.93*U-1.55*U**2+1999.25*U**3-51.38*U**4
+ -249.67*U**5-39.05*U**6+7.12*U**7+27.87*U**8
+ +5.79*U**9+2.45*U**10)/3600;
+}
+function ObliquityOfEcliptic(JD){
+ return MeanObliquityOfEcliptic(JD)+
+ NutationInObliquity(JD);
+}
+/*LANJUTAN DI SINI*/
+function seriVSOP(Tau,tabel){
+ let s=0;
+ for(let r of tabel)s+=r[0]*Math.cos(r[1]+r[2]*Tau);
+ return s;
+}
+let tabL0=[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],
+[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],
+[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],
+[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],
+[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],
+[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],
+[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],
+[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],
+[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],
+[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],
+[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],
+[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],
+[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],
+[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],
+[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],
+[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],
+[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],
+[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],
+[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],
+[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],
+[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],
+[25,3.16,4690.48]];
+let tabL1=[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],
+[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],
+[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],
+[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],
+[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],
+[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],
+[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],
+[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],
+[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],
+[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],
+[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],
+[6,4.67,4690.48]];
+let tabL2=[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],
+[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],
+[10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],
+[5,4.66,1577.34],[4,1.03,7.11],[4,3.44,5573.14],
+[3,5.14,796.3],[3,6.05,5507.55],[3,1.19,242.73],
+[3,6.12,529.69],[3,0.31,398.15],[3,2.28,553.57],
+[2,4.38,5223.69],[2,3.75,0.98]];
+let tabL3=[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],
+[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23],[1,5.97,242.73]];
+let tabL4=[[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]];
+let tabL5=[[1,3.14,0]];
+function EarthHeliocentricLongitude(JD){
+ let Tau=(JD-2451545)/365250;
+ let L=(seriVSOP(Tau,tabL0)+seriVSOP(Tau,tabL1)*Tau+
+ seriVSOP(Tau,tabL2)*Tau**2+seriVSOP(Tau,tabL3)*Tau**3+
+ seriVSOP(Tau,tabL4)*Tau**4+seriVSOP(Tau,tabL5)*Tau**5)/100000000;
+ return ModFDiv(Deg(L),360);
+}
+let tabB0=[[280,3.199,84334.662],[102,5.422,5507.553],[80,3.88,5223.69],
+[44,3.7,2352.87],[32,4,1577.34]];
+let tabB1=[[9,3.9,5507.55],[6,1.73,5223.69]];
+function EarthHeliocentricLatitude(JD){
+ let Tau=(JD-2451545)/365250;
+ let B=(seriVSOP(Tau,tabB0)+seriVSOP(Tau,tabB1)*Tau)/100000000;
+ return Deg(B);
+}
+let tabR0=[[100013989,0,0],[1670700,3.0984635,6283.07585],[13956,3.05525,12566.1517],
+[3084,5.1985,77713.7715],[1628,1.1739,5753.3849],[1576,2.8469,7860.4194],
+[925,5.453,11506.77],[542,4.564,3930.21],[472,3.661,5884.927],
+[346,0.964,5507.553],[329,5.9,5223.694],[307,0.299,5573.143],
+[243,4.273,11790.629],[212,5.847,1577.344],[186,5.022,10977.079],
+[175,3.012,18849.228],[110,5.055,5486.778],[98,0.89,6069.78],
+[86,5.69,15720.84],[86,1.27,161000.69],[65,0.27,17260.15],
+[63,0.92,529.69],[57,2.01,83996.85],[56,5.24,71430.7],
+[49,3.25,2544.31],[47,2.58,775.52],[45,5.54,9437.76],
+[43,6.01,6275.96],[39,5.36,4694],[38,2.39,8827.39],
+[37,0.83,19651.05],[37,4.9,12139.55],[36,1.67,12036.46],
+[35,1.84,2942.46],[33,0.24,7084.9],[32,0.18,5088.63],
+[32,1.78,398.15],[28,1.21,6286.6],[28,1.9,6279.55],
+[26,4.59,10447.39]];
+let tabR1=[[103019,1.10749,6283.07585],[1721,1.0644,12566.1517],[702,3.142,0],
+[32,1.02,18849.23],[31,2.84,5507.55],[25,1.32,5223.69],
+[18,1.42,1577.34],[10,5.91,10977.08],[9,1.42,6275.96],
+[9,0.27,5486.78]];
+let tabR2=[[4359,5.7846,6283.0758],[124,5.579,12566.152],[12,3.14,0],
+[9,3.63,77713.77],[6,1.87,5573.14],[3,5.47,18849.23]];
+let tabR3=[[145,4.273,6283.076],[7,3.92,12566.15]];
+let tabR4=[[4,2.56,6283.08]];
+function EarthRadiusVector(JD){
+ let Tau=(JD-2451545)/365250;
+ return (seriVSOP(Tau,tabR0)+seriVSOP(Tau,tabR1)*Tau+
+ seriVSOP(Tau,tabR2)*Tau**2+seriVSOP(Tau,tabR3)*Tau**3+
+ seriVSOP(Tau,tabR4)*Tau**4)/100000000;
+}
+function thetaFK5(JD){
+ let L=EarthHeliocentricLongitude(JD);
+ let B=EarthHeliocentricLatitude(JD);
+ let Theta=ModFDiv(L+180,360);
+ let Beta=-B;
+ let T=(JD-2451545)/36525;
+ let Lameda=Theta-1.397*T-0.00031*T*T;
+ let DeltaTheta=(-0.09033+0.03916*
+ (Cos(Rad(Lameda))+Sin(Rad(Lameda)))*Tan(Rad(Beta)))/3600;
+ return[Theta+DeltaTheta,Beta,Lameda];
+}
+function SunGeocentricLongitude(JD){
+ let a=thetaFK5(JD);
+ let Lambda=a[0]+NutationInLongitude(JD)+
+ (-20.4898/EarthRadiusVector(JD))/3600;
+ return ModFDiv(Lambda,360);
+}
+function SunEclipticGeocentricLongitude(JD){
+ return ModFDiv(thetaFK5(JD)[0],360);
+}
+function SunGeocentricLatitude(JD){
+ let a=thetaFK5(JD);
+ let DeltaBeta=(0.03916*
+ (Cos(Rad(a[2]))-Sin(Rad(a[2]))))/3600;
+ return a[1]+DeltaBeta;
+}
+function SunGeocentricDistance(JD){
+ return EarthRadiusVector(JD);
+}
+function SunApparentRightAscension(JD){
+ let Lambda=SunGeocentricLongitude(JD);
+ let Beta=SunGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let Alpha=Deg(Atn2(Sin(Rad(Lambda))*Cos(Rad(Epsilon))-
+ Tan(Rad(Beta))*Sin(Rad(Epsilon)),Cos(Rad(Lambda))));
+ return ModFDiv(Alpha,360);
+}
+function SunApparentDeclination(JD){
+ let Lambda=SunGeocentricLongitude(JD);
+ let Beta=SunGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ return Deg(Asn(Sin(Rad(Beta))*Cos(Rad(Epsilon))+
+ Cos(Rad(Beta))*Sin(Rad(Epsilon))*Sin(Rad(Lambda))));
+}
+function SunEquatorialHorizontalParallax(JD){
+ let r=SunGeocentricDistance(JD);
+ return Deg(Asn(Sin(Rad(8.794/3600))/r));
+}
+function SunAngularSemiDiameter(JD){
+ let r=SunGeocentricDistance(JD);
+ let s0=15+59.63/60;
+ return (s0/r)/60;
+}
+function EquationOfTime(JD){
+ let tau=(JD-2451545)/365250;
+ let Alpha=SunApparentRightAscension(JD);
+ let DeltaPsi=NutationInLongitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let L0=280.4664567+360007.6982779*tau+
+ 0.03032028*tau**2+tau**3/49931-tau**4/15300-tau**5/2000000;
+ L0=L0%360;
+ let E=L0-0.0057183-Alpha+DeltaPsi*Cos(Rad(Epsilon));
+ if(Math.abs(E)*4<20)E=E/15;
+ else if(Math.abs(E)*4>=20&&E>0)E=E/15-24;
+ else if(Math.abs(E)*4>=20&&E<0)E=E/15+24;
+ else E=E/15;
+ return E;
+}
+/*LANJUTAN DI SINI*/
+  function argBulan(JD){
+ let T=(JD-2451545)/36525;
+ let LL=218.3164477+481267.88123421*T-0.0015786*T**2+T**3/538841-T**4/65194000;
+ let D=297.8501921+445267.1114034*T-0.0018819*T**2+T**3/545868-T**4/113065000;
+ let M=357.5291092+35999.0502909*T-0.0001536*T**2+T**3/24490000;
+ let MMM=134.9633964+477198.8675055*T+0.0087414*T**2+T**3/69699-T**4/14712000;
+ let F=93.272095+483202.0175233*T-0.0036539*T**2-T**3/3526000+T**4/863310000;
+ let A1=119.75+131.849*T;
+ let A2=53.09+479264.29*T;
+ let A3=313.45+481266.484*T;
+ let E=1-0.002516*T-0.0000074*T**2;
+ return[T,Rad(ModFDiv(LL,360)),Rad(ModFDiv(D,360)),
+ Rad(ModFDiv(M,360)),Rad(ModFDiv(MMM,360)),
+ Rad(ModFDiv(F,360)),Rad(ModFDiv(A1,360)),
+ Rad(ModFDiv(A2,360)),Rad(ModFDiv(A3,360)),E];
+}
+function seriBulan(a,tabel,fungsi){
+ let s=0;
+ for(let r of tabel){
+  s+=r[0]*Math.pow(a[9],Math.abs(r[2]))*fungsi(
+  r[1]*a[2]+r[2]*a[3]+r[3]*a[4]+r[4]*a[5]);
+ }
+ return s;
+}
+let tabLM=[[6288774,0,0,1,0],[1274027,2,0,-1,0],[658314,2,0,0,0],
+[213618,0,0,2,0],[-185116,0,1,0,0],[-114332,0,0,0,2],
+[58793,2,0,-2,0],[57066,2,-1,-1,0],[53322,2,0,1,0],
+[45758,2,-1,0,0],[-40923,0,1,-1,0],[-34720,1,0,0,0],
+[-30383,0,1,1,0],[15327,2,0,0,-2],[-12528,0,0,1,2],
+[10980,0,0,1,-2],[10675,4,0,-1,0],[10034,0,0,3,0],
+[8548,4,0,-2,0],[-7888,2,1,-1,0],[-6766,2,1,0,0],
+[-5163,1,0,-1,0],[4987,1,1,0,0],[4036,2,-1,1,0],
+[3994,2,0,2,0],[3861,4,0,0,0],[3665,2,0,-3,0],
+[-2689,0,1,-2,0],[-2602,2,0,-1,2],[2390,2,-1,-2,0],
+[-2348,1,0,1,0],[2236,2,-2,0,0],[-2120,0,1,2,0],
+[-2069,0,2,0,0],[2048,2,-2,-1,0],[-1773,2,0,1,-2],
+[-1595,2,0,0,2],[1215,4,-1,-1,0],[-1110,0,0,2,2],
+[-892,3,0,-1,0],[-810,2,1,1,0],[759,4,-1,-2,0],
+[-713,0,2,-1,0],[-700,2,2,-1,0],[691,2,1,-2,0],
+[596,2,-1,0,-2],[549,4,0,1,0],[537,0,0,4,0],
+[520,4,-1,0,0],[-487,1,0,-2,0],[-399,2,1,0,-2],
+[-381,0,0,2,-2],[351,1,1,1,0],[-340,3,0,-2,0],
+[330,4,0,-3,0],[327,2,-1,2,0],[-323,0,2,1,0],
+[299,1,1,-1,0],[294,2,0,3,0],[0,2,0,-1,-2]];
+function MoonGeocentricLongitude(JD){
+ let a=argBulan(JD);
+ let lM=seriBulan(a,tabLM,Math.sin);
+ lM+=3958*Sin(a[6])+1962*Sin(a[1]-a[5])+318*Sin(a[7]);
+ let lM_True=ModFDiv(Deg(a[1])+lM/1000000,360);
+ return ModFDiv(lM_True+NutationInLongitude(JD),360);
+}
+function LunarDistance(JD){
+ let T=(JD-2451545)/36525;
+ let F=ModFDiv(134.9633964+477198.8675055*T+
+ 0.0087414*T**2+T**3/69699-T**4/14712000,360);
+ let MMM=Rad(F);
+ let E=Rad(F*2);
+ return 1+(-20954*Cos(MMM)-3699*Cos(E-MMM)-2956*Cos(E))/385000;
+}
+let tabBM=[[5128122,0,0,0,1],[280602,0,0,1,1],[277693,0,0,1,-1],
+[173237,2,0,0,-1],[55413,2,0,-1,1],[46271,2,0,-1,-1],
+[32573,2,0,0,1],[17198,0,0,2,1],[9266,2,0,1,-1],
+[8822,0,0,2,-1],[8216,2,-1,0,-1],[4324,2,0,-2,-1],
+[4200,2,0,1,1],[-3359,2,1,0,-1],[2463,2,-1,-1,1],
+[2211,2,-1,0,1],[2065,2,-1,-1,-1],[-1870,0,1,-1,-1],
+[1828,4,0,-1,-1],[-1794,0,1,0,1],[-1749,0,0,0,3],
+[-1565,0,1,-1,1],[-1491,1,0,0,1],[-1475,0,1,1,1],
+[-1410,0,1,1,-1],[-1344,0,1,0,-1],[-1335,1,0,0,-1],
+[1107,0,0,3,1],[1021,4,0,0,-1],[833,4,0,-1,1],
+[777,0,0,1,-3],[671,4,0,-2,1],[607,2,0,0,-3],
+[596,2,0,2,-1],[491,2,-1,1,-1],[-451,2,0,-2,1],
+[439,0,0,3,-1],[422,2,0,2,1],[421,2,0,-3,-1],
+[-366,2,1,-1,1],[-351,2,1,0,1],[331,4,0,0,1],
+[315,2,-1,1,1],[302,2,-2,0,-1],[-283,0,0,1,3],
+[-229,2,1,1,-1],[223,1,1,0,-1],[223,1,1,0,1],
+[-220,0,1,-2,-1],[-220,2,1,-1,-1],[-185,1,0,1,1],
+[181,2,-1,-2,-1],[-177,0,1,2,1],[176,4,0,-2,-1],
+[166,4,-1,-1,-1],[-164,1,0,1,-1],[132,4,0,1,-1],
+[-119,1,0,-1,-1],[115,4,-1,0,-1],[107,2,-2,0,1]];
+function MoonGeocentricLatitude(JD){
+ let a=argBulan(JD);
+ let bM=seriBulan(a,tabBM,Math.sin);
+ bM+=-2235*Sin(a[1])+175*Sin(a[6]-a[5])+
+ 175*Sin(a[6]+a[5])+127*Sin(a[1]-a[4])-115*Sin(a[1]+a[4]);
+ return bM/1000000;
+}
+let tabRM=[[-20905355,0,0,1,0],[-3699111,2,0,-1,0],[-2955968,2,0,0,0],
+[-569925,0,0,2,0],[48888,0,1,0,0],[-3149,0,0,0,2],
+[246158,2,0,-2,0],[-152138,2,-1,-1,0],[-170733,2,0,1,0],
+[-204586,2,-1,0,0],[-129620,0,1,-1,0],[108743,1,0,0,0],
+[104755,0,1,1,0],[10321,2,0,0,-2],[0,0,0,1,2],
+[79661,0,0,1,-2],[-34782,4,0,-1,0],[-23210,0,0,3,0],
+[-21636,4,0,-2,0],[24208,2,1,-1,0],[30824,2,1,0,0],
+[-8379,1,0,-1,0],[-16675,1,1,0,0],[-12831,2,-1,1,0],
+[-10445,2,0,2,0],[-11650,4,0,0,0],[14403,2,0,-3,0],
+[-7003,0,1,-2,0],[0,2,0,-1,2],[10056,2,-1,-2,0],
+[6322,1,0,1,0],[-9884,2,-2,0,0],[5751,0,1,2,0],
+[0,0,2,0,0],[-4950,2,-2,-1,0],[4130,2,0,1,-2],
+[0,2,0,0,2],[-3958,4,-1,-1,0],[0,0,0,2,2],
+[3258,3,0,-1,0],[2616,2,1,1,0],[-1897,4,-1,-2,0],
+[-2117,0,2,-1,0],[2354,2,2,-1,0],[0,2,1,-2,0],
+[0,2,-1,0,-2],[-1423,4,0,1,0],[-1117,0,0,4,0],
+[-1571,4,-1,0,0],[-1739,1,0,-2,0],[0,2,1,0,-2],
+[-4421,0,0,2,-2],[0,1,1,1,0],[0,3,0,-2,0],
+[0,4,0,-3,0],[0,2,-1,2,0],[1165,0,2,1,0],
+[0,1,1,-1,0],[0,2,0,3,0],[8752,2,0,-1,-2]];
+function MoonGeocentricDistance(JD){
+ let a=argBulan(JD);
+ let rM=seriBulan(a,tabRM,Math.cos);
+ return 385000.56+rM/1000;
+}
+/*LANJUTAN DI SINI*/
+  function ARB(JD){
+ let Lambda=MoonGeocentricLongitude(JD);
+ let Beta=MoonGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ let Alpha=Deg(Atn2(Sin(Rad(Lambda))*Cos(Rad(Epsilon))-
+ Tan(Rad(Beta))*Sin(Rad(Epsilon)),Cos(Rad(Lambda))));
+ return ModFDiv(Alpha,360);
+}
+function DECB(JD){
+ let Lambda=MoonGeocentricLongitude(JD);
+ let Beta=MoonGeocentricLatitude(JD);
+ let Epsilon=ObliquityOfEcliptic(JD);
+ return Deg(Asn(Sin(Rad(Beta))*Cos(Rad(Epsilon))+
+ Cos(Rad(Beta))*Sin(Rad(Epsilon))*Sin(Rad(Lambda))));
+}
+function MoonParallax(JD){
+ return Deg(Asn(6378.14/MoonGeocentricDistance(JD)));
+}
+function SDB(JD){
+ return (358473400/MoonGeocentricDistance(JD))/3600;
+}
+function MoonSunGeocentricElongation(JD){
+ let dS=SunApparentDeclination(JD);
+ let aS=SunApparentRightAscension(JD);
+ let dM=DECB(JD),aM=ARB(JD);
+ return Deg(Acs(Sin(Rad(dS))*Sin(Rad(dM))+
+ Cos(Rad(dS))*Cos(Rad(dM))*Cos(Rad(aS-aM))));
+}
+function MoonDiskIlluminatedFraction(JD){
+ let mob=Rad(SunGeocentricLongitude(JD));
+ let b=Rad(MoonGeocentricLatitude(JD));
+ let l=Rad(MoonGeocentricLongitude(JD));
+ let RSun=SunGeocentricDistance(JD)*145980000/385000;
+ let RMoon=LunarDistance(JD);
+ let Dummy=Cos(b)*Cos(l-mob);
+ let Psi=Math.PI/2-Atn(Dummy/Math.sqrt(1-Dummy*Dummy));
+ let IL=Atn2(RSun*Sin(Psi),RMoon-RSun*Dummy);
+ return (1+Cos(IL))/2;
+}
+function MoonBrightLimbAngle(JD){
+ let dS=SunApparentDeclination(JD);
+ let aS=SunApparentRightAscension(JD);
+ let dM=DECB(JD),aM=ARB(JD);
+ let y=Cos(Rad(dS))*Sin(Rad(aS-aM));
+ let x=Sin(Rad(dS))*Cos(Rad(dM))-
+ Cos(Rad(dS))*Sin(Rad(dM))*Cos(Rad(aS-aM));
+ return ModFDiv(Deg(Atn2(y,x)),360);
+}
+/*LANJUTAN DI SINI*/
+  function gstApparent(JD){
+ let tau=(JD-2451545)/36525;
+ let gstn=ModFDiv(280.46061837+360.98564736629*(JD-2451545)+
+ 0.000387933*tau**2-tau**3/38710000,360)/15;
+ return gstn+NutationInLongitude(JD)*
+ Cos(Rad(ObliquityOfEcliptic(JD)))/15;
+}
+function GHASun(JD){
+ return ModFDiv(360-SunApparentRightAscension(JD)+
+ 15*gstApparent(JD),360);
+}
+function GHAMoon(JD){
+ return ModFDiv(360-ARB(JD)+15*gstApparent(JD),360);
+}
+function GMST(JD){
+ let tau=(JD-2451545)/36525;
+ return ModFDiv(280.46061837+360.98564736629*(JD-2451545)+
+ 0.000387933*tau**2-tau**3/38710000,360)/15;
+}
+function hitungEphe(){
+ let T=+tgl.value,B=+bln.value,Y=+thn.value;
+ let css="<style>"+
+ ".tb{overflow-x:auto}"+
+ ".tb table{border-collapse:collapse;font-size:12px;white-space:nowrap}"+
+ ".tb th,.tb td{border:1px solid #999;padding:3px 5px;text-align:center;color:#000;background:#fff}"+
+ ".tb th{text-align:center;background:#ddd}"+
+ ".tb td:nth-child(even){background:#eee}"+
+ ".jd{text-align:center;font-weight:bold;margin:10px 0 4px}"+
+      "</style>";
+      let s="<div class=jd>DATA MATAHARI</div><div class=tb><table><tr>"+
+            "<th>Jam<br>Gmt</th><th>Ecliptic<br>Longitude *)</th>"+
+            "<th>Ecliptic<br>Latitude *)</th><th>Apparent<br>Right Ascension</th>"+
+            "<th>Apparent<br>Declination</th><th>True Geocentric<br>Distance</th>"+
+            "<th>Semi<br>Diameter</th><th>Equation<br>Of Time</th>"+
+            "<th>GHA</th><th>Jam<br>Gmt</th></tr>";
+          let m="<div class=jd>DATA BULAN</div><div class=tb><table><tr>"+
+                "<th>Jam<br>Gmt</th><th>Apparent<br>Longitude</th>"+
+                "<th>Apparent<br>Latitude</th><th>Apparent<br>Right Ascension</th>"+
+                "<th>Apparent<br>Declination</th><th>Horizontal<br>Parallax</th>"+
+                "<th>Semi<br>Diameter</th><th>Fraction<br>Illumination</th>"+
+                "<th>GHA</th><th>Distance</th>"+
+                "<th>Angle<br>Bright Limb</th><th>Jam<br>Gmt</th></tr>";
+              for(let jam=0;jam<=24;jam++){
+      let JD=KMJD(T,B,Y,jam,0);
+      if(pilian.checked)JD+=DeltaT(JD)/86400;
+      s+="<tr><td>"+jam+"</td>"+
+      "<td>"+Dms3(SunEclipticGeocentricLongitude(JD))+"</td>"+
+      "<td>"+Dms8(SunGeocentricLatitude(JD))+"</td>"+
+      "<td>"+Dms3(SunApparentRightAscension(JD))+"</td>"+
+      "<td>"+Dms(SunApparentDeclination(JD))+"</td>"+
+      "<td>"+SunGeocentricDistance(JD).toFixed(5)+"</td>"+
+      "<td>"+Dms4(SunAngularSemiDiameter(JD))+"</td>"+
+      "<td>"+Dms6(EquationOfTime(JD))+"</td>"+
+      "<td>"+Dms3(GHASun(JD))+"</td>"+
+      "<td>"+jam+"</td></tr>";
+      m+="<tr><td>"+jam+"</td>"+
+      "<td>"+Dms3(MoonGeocentricLongitude(JD))+"</td>"+
+      "<td>"+Dms(MoonGeocentricLatitude(JD))+"</td>"+
+      "<td>"+Dms3(ARB(JD))+"</td>"+
+      "<td>"+Dms(DECB(JD))+"</td>"+
+      "<td>"+Dms(MoonParallax(JD))+"</td>"+
+      "<td>"+Dms4(SDB(JD))+"</td>"+
+      "<td>"+MoonDiskIlluminatedFraction(JD).toFixed(4)+"</td>"+
+      "<td>"+Dms3(GHAMoon(JD))+"</td>"+
+      "<td>"+MoonGeocentricDistance(JD).toFixed(0)+"</td>"+
+      "<td>"+Dms3(MoonBrightLimbAngle(JD))+"</td>"+
+      "<td>"+jam+"</td></tr>";
+      }
+      hasil.innerHTML=css+
+      "<p>Delta T = "+DeltaT(KMJD(T,B,Y,0,0)).toFixed(2)+" detik</p>"+
+      s+"</table></div><p>*) for mean equinox of date</p>"+
+      m+"</table></div>";
+      }
+
+</script>
+  </body></html>
