@@ -21,7 +21,7 @@ button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;font-siz
 #hasil .card{background:#fff!important;color:#000!important}
 #hasil table{border-collapse:collapse;background:#fff;color:#000}
 #hasil th,#hasil td{border:1px solid #555;padding:4px;background:#fff!important;color:#000!important;text-align:center}
-
+#eksShare{background:#25D366!important;color:#fff!important}
   .badge{text-align:center;font-weight:bold;font-size:20px}.ok{background:#1b7a43;color:#fff}.no{background:#b3261e;color:#fff}
 </style></head><body><div class="wrap">
     <div class="atas">
@@ -40,13 +40,17 @@ button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;font-siz
       <div class="row"><div><label>Elevasi</label><input id="tt" type="number" value="65" oninput="syncBadiah()"></div><div><label>Time Zone</label><input id="tz" type="number" value="7"></div></div>
       <input id="kota" type="hidden"><input id="lat" type="hidden"><input id="lon" type="hidden"><input id="tinggi" type="hidden">
       <div class="row"><button id="hitung" onclick="hitung()">HITUNG</button><button id="hapus" onclick="document.getElementById('hasil').innerHTML=''">HAPUS</button><button id="ekspor">EKSPOR</button></div>
-      <div id="menuEkspor" style="display:none;gap:8px;margin-top:8px"><button id="eksPdf" style="background:#c62828;color:#fff">PDF</button><button id="eksWord" style="background:#1565c0;color:#fff">WORD</button></div>
-      <div style="text-align:center;margin:10px 0"><button class="temaBtn" onclick="var e=document.getElementById('panelTema');this.parentNode.after(e);e.style.display=e.style.display=='none'?'block':'none'" style="background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:10px 18px">⚙ Pengaturan Tema</button></div>
+<div id="menuEkspor" style="display:none;gap:8px;margin-top:8px"><button id="eksPdf" style="background:#c62828;color:#fff;flex:1">PDF</button><button id="eksWord" style="background:#1565c0;color:#fff;flex:1">WORD</button><button id="eksShare" style="background:#25D366;color:#fff;flex:1">SHARE</button></div>
+  <div style="text-align:center;margin:10px 0"><button class="temaBtn" onclick="var e=document.getElementById('panelTema');e.style.display=e.style.display=='none'?'block':'none'" style="background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:10px 18px">⚙ Pengaturan Tema</button>
+  </div>
+      
+
       <div id="panelTema" style="display:none;border:1px solid #d4af37;border-radius:14px;padding:10px;margin:10px 0"><div style="text-align:center;color:#d4af37;font-weight:bold">Set Tema</div><div style="text-align:center;margin:10px 0"><button class="temaBtn" onclick="gantiTema('awal')" style="background:#0a1030;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:8px 12px;margin:3px">Tema Awal</button><button class="temaBtn" onclick="gantiTema('hijau')" style="background:#0b6b3a;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Hijau Zamrud</button><button class="temaBtn" onclick="gantiTema('biru')" style="background:#0b4f7c;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Biru Laut</button><button class="temaBtn" onclick="gantiTema('ungu')" style="background:#5b2a86;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Ungu Kerajaan</button><button class="temaBtn" onclick="gantiTema('marun')" style="background:#7c1d2e;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Merah Marun</button><button class="temaBtn" onclick="gantiTema('coklat')" style="background:#6b4423;color:#fff;border:none;border-radius:20px;padding:8px 12px;margin:3px">Cokelat Klasik</button><button class="temaBtn" onclick="gantiTema('hitam')" style="background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:20px;padding:8px 12px;margin:3px">Hitam Elegan</button></div></div>
-    </div>
     <div id="hasil"></div>
   </div>
 <script>
+
+  
 /*const DAFTAR_KOTA=[
  ["Kediri (Ploso)",-7.816666667,112.033333333,65,7],
  ["Bengkulu (Bengkulu)",-3.793,102.261,15,7],
@@ -220,7 +224,7 @@ function dmsKota(x){let s=x<0?-1:1;x=Math.abs(x);let d=Math.trunc(x),m=Math.trun
 function gantiKota(){let k=DAFTAR_KOTA[sel.value],la=dmsKota(k[1]),lo=dmsKota(k[2]);document.getElementById('lok').value=k[0];['ltd','ltm','lts'].forEach((id,i)=>document.getElementById(id).value=la[i]);['btd','btm','bts'].forEach((id,i)=>document.getElementById(id).value=lo[i]);document.getElementById('tt').value=k[3];document.getElementById('tz').value=k[4];syncBadiah();}
   gantiKota();
 </script>
-  //alert(k); 
+  
 
 
 <script>
@@ -661,7 +665,7 @@ var Arb=ModFDiv(Deg(Math.atan2(SinA(Tq)*CosA(23.45)-TanA(AQ)*SinA(23.45),CosA(Tq
   var Mfq=ModFDiv(Arb+90,360);
 var Mgsq=Mfq+Nqq;
 var Qm=Mgsq-Mgs;
-var tc=Mf-Mfq+ts;
+var tc=ModFDiv(Mf-Mfq+ts,360);
 var hc=Deg(Math.asin(SinA(Lt)*SinA(Mq)+CosA(Lt)*CosA(Mq)*CosA(tc)));
 var Siahq=Deg(Asn(SinA(Mq)/CosA(Lt)));
 var PH=Siahq-Siah;
@@ -1075,7 +1079,21 @@ function namaFile(){let b=['','Muharram','Shafar','Rabiul-Awal','Rabiul-Akhir','
 function isiEkspor(){let t=document.getElementById('hasil').innerHTML.replace(/min-width:[^;"]+;?/g,'').replace(/width:[^;"]+;?/g,'');if(!t){alert('Hitung dulu Yai');return '';}return "<html dir='rtl'><head><meta charset='utf-8'><title>"+namaFile()+"</title><style>@page{size:215mm 330mm;margin:5mm}body{font-family:Georgia,serif;zoom:.75;margin:0}table{border-collapse:collapse;width:100%!important;table-layout:fixed;margin-bottom:8px}th,td{border:1px solid #000;padding:2px;text-align:center;font-size:12px;background:#fff;color:#000;overflow:hidden}pre{direction:ltr;text-align:left;white-space:pre-wrap}</style></head><body><h3 style='text-align:center'>HISAB AWAL BULAN - BADIATUL MITSAL</h3>"+t+"</body></html>";}
 document.getElementById('eksPdf').onclick=function(){let h=isiEkspor();if(!h)return;document.title=namaFile();if(window.AndroidPrint){AndroidPrint.cetak(h,namaFile());return;}let f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.write(h);f.contentDocument.close();f.contentWindow.focus();setTimeout(function(){f.contentWindow.print();setTimeout(function(){f.remove();},1000);},500);};
 document.getElementById('eksWord').onclick=function(){let h=isiEkspor();if(!h)return;let jeneng=namaFile()+'.doc';if(window.AndroidPrint&&AndroidPrint.saveBase64){AndroidPrint.saveBase64(jeneng,'application/msword',btoa(unescape(encodeURIComponent('\ufeff'+h))));return;}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/msword'}));a.download=jeneng;a.click();};
-const TEMA={hijau:['#0b6b3a','#084d29','#e8f3ec'],biru:['#0b4f7c','#073a5c','#e6f0f7'],ungu:['#5b2a86','#3f1c5e','#f0e8f7'],marun:['#7c1d2e','#571422','#f7e8eb'],coklat:['#6b4423','#4a2d16','#f5eee6'],hitam:['#111111','#000000','#222222']};
+document.getElementById('eksShare').onclick=async function(){
+ document.getElementById('bln').selectedOptions[0].text.replace(/^\d+\s*/,'')
+  let h=document.getElementById('hasil').innerText;
+  if(!h.trim()){alert('Hitung dulu');return;}
+ /* let baris=h.split('\n').filter(function(x){
+    return x.includes("Ijtima'")||x.includes('Awal ')||x.includes('Kesimpulan');
+  }).join('\n');*/
+ // let mulai=h.indexOf('Data Matahari');
+let mulai=h.indexOf('DATA HILAL TAKLIQOT');
+  let baris=(mulai>=0?h.slice(mulai):h).replace(/\t+/g,' : ');
+let teks="*Hisab Awal Bulan Badiatul Mitsal*\nMarkaz: "+document.getElementById('lok').value+" | "+document.getElementById('bln').selectedOptions[0].text+" "+document.getElementById('thn').value+" H\n"+baris+"\n\nhttps://astro-santri-kediri.github.io/takliqot-badiah.html?=2";
+  if(navigator.share){await navigator.share({title:'Badiah Mitsal',text:teks});}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(teks));}
+};
+  const TEMA={hijau:['#0b6b3a','#084d29','#e8f3ec'],biru:['#0b4f7c','#073a5c','#e6f0f7'],ungu:['#5b2a86','#3f1c5e','#f0e8f7'],marun:['#7c1d2e','#571422','#f7e8eb'],coklat:['#6b4423','#4a2d16','#f5eee6'],hitam:['#111111','#000000','#222222']};
 function gantiTema(n){if(n=='awal'){document.querySelector('.atas').style.background='';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background='';});document.body.style.background='';localStorage.removeItem('temaBadiah');return;}let t=TEMA[n];if(!t)return;document.querySelector('.atas').style.background='linear-gradient(135deg,'+t[0]+','+t[1]+')';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background=t[0],b.style.color='#fff';});document.body.style.background=t[2];localStorage.setItem('temaBadiah',n);}
 gantiTema(localStorage.getItem('temaBadiah')||'awal');
 
