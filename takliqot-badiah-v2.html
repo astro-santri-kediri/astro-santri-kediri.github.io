@@ -177,6 +177,8 @@ button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;font-siz
 ["Rangkasbitung Lebak (Banten)",-6.355,106.252,50,7],
 ["Rembang (Jawa Tengah)",-6.706,111.343,10,7],
 ["Rengat (Riau)",-0.383,102.550,15,7],
+["Sabang",5.894,95.322,10,7], 
+//["Meulaboh",4.143,96.129,10,7],
 ["Salatiga (Jawa Tengah)",-7.331,110.508,600,7],
 ["Samarinda (Kalimantan Timur)",-0.502,117.154,10,8],
 ["Sandakan (Malaysia)",5.840,118.117,15,8],
@@ -1123,6 +1125,250 @@ return '<div style="text-align:center;font-weight:bold">SIMULASI HILAL</div>'
                                                         (r.hC>=3&&r.EloG>=6.4?'Hilal mungkin terlihat':'Hilal belum mungkin terlihat')
                                                         '</b></td></tr>';
                                                   h+='</table></div>';*/
+                                              var Tz=+document.getElementById('tz').value;
+                                              var ijt=IjtimakTsimar(r.bln,r.thn,Tz);
+                                              var tI=JdToTgl(ijt[1]);
+                                              //var ok=(r.hC>=3&&r.EloG>=6.4);
+                                              //var tA=JdToTgl(Math.floor(ijt[1])+(ok?1:2));
+                                              //var dG=((r.Hz-Math.trunc(tI[4]))%7+7)%7; if(dG>3)dG-=7;
+                                              //var tA=JdToTgl(Math.floor(ijt[1])+dG+((ok||r.Hr>=30)?1:2));
+                                              //var r29=HilalBadiah(r.bln,r.thn,r.Lt,r.Bt,29,r.kota,
+                                              //+document.getElementById('tt').value,Tz);
+                                              //var ok=(r29.hC>=3&&r29.EloG>=6.4);
+                                              //var r29=HilalBadiah(r.bln,r.thn,r.Lt,r.Bt,29,r.kota,
+                                              //+document.getElementById('tt').value,Tz);
+                                              //var ok=(r29.hC>=3&&r29.EloG>=6.4);
+                                              /*var tI=JdToTgl(ijt[1]);
+                                              var WILAYAH=[...];
+                                              var r29=HilalBadiah(...);
+                                              var ok=false, lokOk='';
+                                              WILAYAH.forEach(function(w){...});
+                                              var dG=((r29.Hz-...
+                                              var tA=JdToTgl(...*/
+                                              var tI=JdToTgl(ijt[1]);
+                                              var WILAYAH=[
+                                              ["Sabang",5.894,95.322,10,7],["Meulaboh",4.143,96.129,10,7],
+                                              ["Sibolga",1.737,98.779,10,7],["Bengkulu",-3.800,102.266,15,7],
+                                              ["Bandar Lampung",-5.397,105.267,30,7],["Serang",-6.110,106.164,30,7],
+                                              ["Banda Aceh (Aceh)",5.548,95.323,6,7],
+
+                                              ["Cilacap",-7.727,109.009,10,7],["Banyuwangi",-8.219,114.369,30,7],
+                                              ["Pontianak",-0.027,109.342,10,7],["Palangkaraya",-2.216,113.919,20,7],
+                                              ["Banjarmasin",-3.319,114.590,10,8],["Balikpapan",-1.238,116.852,20,8],
+                                              ["Samarinda",-0.502,117.154,20,8],["Palu",-0.891,119.870,20,8],
+                                              ["Gorontalo",0.543,123.059,20,8],["Kendari",-3.998,122.512,20,8],
+                                              ["Ternate",0.790,127.384,20,9],["Sorong",-0.876,131.260,20,9],
+                                              ["Manokwari",-0.862,134.062,20,9],
+                                              ["Banda Aceh",5.548,95.323,6,7],["Medan",3.595,98.672,26,7],
+                                              ["Padang",-0.949,100.354,10,7],["Palembang",-2.976,104.775,8,7],
+                                              ["Jakarta Pusat",-6.186,106.834,8,7],["Bandung",-6.917,107.619,768,7],
+                                              ["Semarang",-6.966,110.417,10,7],["Kediri (Ploso)",-7.816667,112.033333,65,7],
+                                              ["Surabaya",-7.257,112.752,5,7],["Denpasar",-8.670,115.212,30,8],
+                                              ["Makassar",-5.147,119.432,5,8],["Manado",1.474,124.842,20,8],
+                                              ["Kupang",-10.163,123.607,50,8],["Ambon",-3.695,128.181,10,9],
+                                              ["Jayapura",-2.533,140.717,30,9],["Merauke",-8.493,140.402,8,9]];
+
+                                              // var r29=HilalBadiah(r.bln,r.thn,r.Lt,r.Bt,29,r.kota,
+                                              // a
+                                              var r29 = HilalBadiah(r.bln, r.thn, r.Lt, r.Bt, 29, r.kota,
+                                              +document.getElementById('tt').value, Tz);
+
+                                              var hariIjt = Math.trunc(tI[4]);
+                                              var selisih = ((r29.Hz - hariIjt) % 7 + 7) % 7;
+                                              if (selisih > 3) selisih -= 7;
+                                              var yaumIjt = 29 - selisih;
+
+                                              var ok = false, lokOk = '';
+                                              var rendah = null, tinggi = null, imkan = null;
+
+                                              WILAYAH.forEach(function(w) {
+                                              var rw = HilalBadiah(r.bln, r.thn, w[1], w[2], yaumIjt, w[0], w[3], w[4]);
+                                              var kota = {nama: w[0], Lt: w[1], Bt: w[2], tt: w[3], Tz: w[4],
+                                              hC: rw.hC, EloG: rw.EloG};
+                                              if (!rendah || rw.hC < rendah.hC)
+                                              rendah = kota;
+                                              if (!tinggi || rw.hC > tinggi.hC)
+                                              tinggi = kota;
+                                              if (rw.hC >= 3 && rw.EloG >= 6.4) {
+                                              ok = true;
+                                              if (!lokOk) lokOk = w[0];
+                                              if (!imkan) imkan = kota;
+                                              }
+                                              });
+
+                                              var tA = JdToTgl(Math.floor(ijt[1]) + (ok ? 1 : 2));
+                                              /*
+                                              h += '<tr><td style="text-align:left">Ijtima\'</td><td colspan="3">' +
+                                                  NmHr2(Math.trunc(tI[4])) + ' ' + NmPs(Math.trunc(tI[5])) + ', ' +
+                                                  tI[1] + ' ' + NmBlnM(tI[2]) + ' ' + tI[3] +
+                                                  ' pukul ' + jamDMS(ijt[2]) +
+                                                  '</td></tr>';
+                                              h += '<tr><td style="text-align:left">Awal ' + NmBlnH(r.bln) + ' ' + r.thn +
+                                                  ' H</td><td colspan="3">' +
+                                                  NmHr2(Math.trunc(tA[4])) + ' ' + NmPs(Math.trunc(tA[5])) + ', ' +
+                                                  tA[1] + ' ' + NmBlnM(tA[2]) + ' ' + tA[3] +
+                                                  '</td></tr>';
+                                              h += '<tr><td style="text-align:left">Kesimpulan</td><td colspan="3">' +
+                                                  (ok ? 'Hilal mungkin terlihat di ' + lokOk
+                                                  : 'Hilal belum mungkin terlihat di Indonesia') +
+                                                  '</td></tr>';
+                                              h += '<tr><td style="text-align:left">Hilal Terendah</td><td colspan="3">' +
+                                                  rendah.nama + ' | hC ' + rendah.hC.toFixed(2) +
+                                                  '° | EloG ' + rendah.EloG.toFixed(2) + '°</td></tr>';
+                                              h += '<tr><td style="text-align:left">Hilal Tertinggi</td><td colspan="3">' +
+                                                  tinggi.nama + ' | hC ' + tinggi.hC.toFixed(2) +
+                                                  '° | EloG ' + tinggi.EloG.toFixed(2) + '°</td></tr>';
+                                              h += '<tr><td style="text-align:left">Memenuhi Alt dan Elo</td><td colspan="3">' +
+                                                  (imkan ? imkan.nama + ' | hC ' + imkan.hC.toFixed(2) +
+                                                  '° | EloG ' + imkan.EloG.toFixed(2) + '°'
+                                                  : 'Boten wonten') +
+                                                  '</td></tr>';
+                                              */
+                                              function dmsKoor(x, arahPos, arahNeg) {
+                                              var a = Math.abs(x);
+                                              var d = Math.trunc(a);
+                                              var m = Math.trunc((a - d) * 60);
+                                              var s = Math.round(((a - d) * 60 - m) * 60);
+                                              if (s == 60) { s = 0; m++; }
+                                              if (m == 60) { m = 0; d++; }
+                                              return d + '° ' + m + "' " + s + '" ' + (x < 0 ? arahNeg : arahPos);
+                                                }
+
+                                                function barisKota(label, o) {
+                                                return '<tr><td colspan="4" style="text-align:left">' +
+                                                label + '<br>' +
+                                                (o ? 'Lokasi = ' + o.nama + '<br>' +
+                                                'Lt = ' + dmsKoor(o.Lt, 'LU', 'LS') + '<br>' +
+                                                'Bt = ' + dmsKoor(o.Bt, 'BT', 'BB') + '<br>' +
+                                                'tt = ' + o.tt + ' m<br>' +
+                                                'Tz = UTC+' + o.Tz + '<br>' +
+                                                'Yaum = ' + yaumIjt + '<br>' +
+                                                'Alt Center = ' + o.hC.toFixed(2) + '°<br>' +
+                                                'Elo Geo = ' + o.EloG.toFixed(2) + '°'
+                                                : 'Lokasi = Boten wonten') +
+                                                '</td></tr>';
+                                                }
+
+                                              h += '<tr><td style="text-align:left;background-color:#FFF3B0 !important">Ijtima\'</td>' +
+                                              '<td colspan="3" style="text-align:left;background-color:#FFF3B0 !important">' +
+                                                NmHr2(Math.trunc(tI[4])) + ' ' + NmPs(Math.trunc(tI[5])) + ', ' +
+                                                tI[1] + ' ' + NmBlnM(tI[2]) + ' ' + tI[3] +
+                                                ' pukul ' + jamDMS(ijt[2]) +
+                                                '</td></tr>';
+
+                                              h += '<tr><td style="text-align:left;background-color:#FFF3B0 !important">Awal ' +
+                                                  NmBlnH(r.bln) + ' ' + r.thn + ' H</td>' +
+                                                '<td colspan="3" style="text-align:left;background-color:#FFF3B0 !important">' +
+                                                  NmHr2(Math.trunc(tA[4])) + ' ' + NmPs(Math.trunc(tA[5])) + ', ' +
+                                                  tA[1] + ' ' + NmBlnM(tA[2]) + ' ' + tA[3] +
+                                                  '</td></tr>'; 
+
+
+                                              h += barisKota('Hilal Terendah', rendah);
+                                              h += barisKota('Hilal Tertinggi', tinggi);
+                                              h += barisKota('Memenuhi Alt dan Elo', imkan);
+
+                                              h += '<tr><td colspan="4" style="text-align:left">Memenuhi Kriteria Mabims = ' +
+                                                  (ok ? 'Hilal mungkin terlihat di ' + lokOk
+                                                  : 'Hilal belum mungkin terlihat di Indonesia') +
+                                                  '</td></tr>';
+
+                                              h += '</table><div style="flex:none;width:320px">' +
+
+                                            simulasiHilal(r) + '</div></div></div>';
+
+                                      return h;
+                                      }
+                                      // a
+
+                                      function hitung(){
+                                      var bln=+document.getElementById('bln').value;
+                                      var thn=+document.getElementById('thn').value;
+                                      var yaum=+document.getElementById('yaum').value;
+                                      var kota=document.getElementById('kota').value;
+                                      var Lt=+document.getElementById('lat').value;
+                                      var Bt=+document.getElementById('lon').value;
+                                      var Tt=+document.getElementById('tt').value;
+                                      var Tz=+document.getElementById('tz').value;
+                                      var r=HilalBadiah(bln,thn,Lt,Bt,yaum,kota,Tt,Tz);
+                                      //var h=tabelExcel(r)+tabelLanjut(r);
+                                      var h=tabelExcel(r)+tabelTakliqot(r);
+                                      document.getElementById('hasil').innerHTML=h;
+                                      }
+                                      //document.getElementById('eksPdf').onclick=function(){let h=isiEkspor();if(!h)return;document.title=namaFile();if(window.AndroidPrint){AndroidPrint.cetak(h,namaFile());return;}let f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.write(h);f.contentDocument.close();f.contentWindow.focus();setTimeout(function(){f.contentWindow.print();setTimeout(function(){f.remove();},1000);},500);};
+                                      document.getElementById('ekspor').onclick=function(){let m=document.getElementById('menuEkspor');m.style.display=m.style.display=='flex'?'none':'flex';};
+                                      function namaFile(){let b=['','Muharram','Shafar','Rabiul-Awal','Rabiul-Akhir','Jumadil-Awal','Jumadil-Akhir','Rojab','Syaban','Romadhon','Syawwal','Dzulqodah','Dzulhijjah'];return 'Badiah-'+b[+document.getElementById('bln').value]+'-'+document.getElementById('thn').value;}
+
+                                      function namaFile(){
+                                      let b=['','Muharram','Shafar','Rabiul-Awal','Rabiul-Akhir','Jumadil-Awal','Jumadil-Akhir','Rojab','Syaban','Romadhon','Syawwal','Dzulqodah','Dzulhijjah'];
+                                      let m=(document.getElementById('lok').value||'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
+                                      return 'Takliqot-Badiah-'+b[+document.getElementById('bln').value]+'-'+document.getElementById('thn').value+(m?'-'+m:'');
+                                      }
+
+
+                                      //
+                                      // a
+
+                                      function isiEkspor(){
+                                      let t=document.getElementById('hasil').innerHTML.replace(/min-width:[^;"]+;?/g,'').replace(/width:[^;"]+;?/g,'');
+                                      if(!t){alert('Hitung dulu Sahabat Ku');return '';}
+                                      let p=t.split('<table');
+                                      if(p[1])p[1]=' class="atas"'+p[1];
+                                      if(p.length>2)p[p.length-1]=' class="bawah"'+p[p.length-1];
+                                      t=p.join('<table');
+                                      let d=document.createElement('div');d.innerHTML=t;
+                                      let tb=d.querySelector('table.bawah');
+                                      let judul=[...d.querySelectorAll('div')].find(e=>e.textContent.trim()=='SIMULASI HILAL');
+                                      if(tb&&judul){
+                                      let sim=document.createElement('div');sim.className='sim';
+                                      let el=judul;
+                                      while(el){let nx=el.nextSibling;sim.appendChild(el);el=nx;}
+                                      let ring=document.createElement('table');ring.className='ringkesan';
+                                      let rows=[...tb.querySelectorAll('tr')];
+                                      let idx=rows.findIndex(e=>e.textContent.indexOf("Ijtima'")>=0);
+                                      if(idx>=0){
+                                      let rr=rows.slice(idx);
+                                      rr[0].querySelectorAll('td')[1].setAttribute('colspan','2');
+                                      rr[1].querySelectorAll('td')[1].setAttribute('colspan','2');
+                                      if(rr[5])rr[5].querySelector('td').setAttribute('colspan','3');
+                                      ring.appendChild(rr[0]);
+                                      ring.appendChild(rr[1]);
+                                      let tr=document.createElement('tr');
+                                      [rr[2],rr[3],rr[4]].forEach(e=>{
+                                      let td=e.querySelector('td');
+                                      td.removeAttribute('colspan');
+                                      td.style.width='33.33%';
+                                      td.style.verticalAlign='top';
+                                      tr.appendChild(td);  });
+                                      ring.appendChild(tr);
+                                      if(rr[5])ring.appendChild(rr[5]);
+                                      }
+                                      let wrap=document.createElement('div');wrap.className='jejer';
+                                      tb.parentNode.insertBefore(wrap,tb);
+                                      wrap.appendChild(tb);
+                                      wrap.appendChild(sim);
+                                      if(idx>=0)wrap.parentNode.insertBefore(ring,wrap.nextSibling);
+                                      }
+                                      t=d.innerHTML;
+                                      return "<html dir='ltr'><head><meta charset='utf-8'><title>"+namaFile()+"</title><style>@page{size:215mm 330mm;margin:5mm}body{font-family:Georgia,serif;zoom:.65;margin:0}.card{overflow:visible!important}.jejer{display:flex;gap:8px;align-items:flex-start;direction:ltr;page-break-inside:avoid;break-inside:avoid}.jejer table.bawah{width:52%!important;flex:none}.jejer .sim{width:46%;flex:none}.jejer .sim svg{width:100%!important;height:auto;display:block}.ringkesan{page-break-inside:avoid;break-inside:avoid}table{border-collapse:collapse;width:100%!important;table-layout:fixed;margin-bottom:6px}th,td{border:1px solid #000;padding:2px;line-height:1.25;text-align:center;font-size:11.5px;background:#fff;color:#000;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}table.bawah th,table.bawah td{font-size:10px;padding:1px 2px;line-height:1.2}table.ringkesan th,table.ringkesan td{font-size:10.5px;padding:2px 4px;text-align:left;vertical-align:top}table.atas td:nth-child(2),table.atas th:nth-child(2){width:24%;white-space:normal;word-break:break-word;text-align:left}table.bawah td:first-child,table.bawah th:first-child{width:55%;text-align:left}table.bawah td,table.bawah th{width:15%}</style></head><body><h3 style='text-align:center;margin:4px'>HISAB AWAL BULAN - BADIATUL MITSAL</h3>"+t+"</body></html>";
+                                      }
+                                      document.getElementById('eksPdf').onclick=function(){let h=isiEkspor();if(!h)return;document.title=namaFile();if(window.AndroidPrint){AndroidPrint.cetak(h,namaFile());return;}let f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.write(h);f.contentDocument.close();f.contentWindow.focus();setTimeout(function(){f.contentWindow.print();setTimeout(function(){f.remove();},1000);},500);};
+                                      document.getElementById('eksWord').onclick=function(){let h=isiEkspor();if(!h)return;let jeneng=namaFile()+'.doc';if(window.AndroidPrint&&AndroidPrint.saveBase64){AndroidPrint.saveBase64(jeneng,'application/msword',btoa(unescape(encodeURIComponent('\ufeff'+h))));return;}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/msword'}));a.download=jeneng;a.click();};
+                                      document.getElementById('eksShare').onclick=async function(){
+                                      let h=document.getElementById('hasil').innerText;
+                                      if(!h.trim()){alert('Hitung dulu');return;}
+                                      let mulai=h.indexOf('DATA HILAL TAKLIQOT');
+                                      let baris=(mulai>=0?h.slice(mulai):h).replace(/\t+/g,' : ');
+                                      let teks="*Hisab Awal Bulan Badiatul Mitsal*\nMarkaz: "+document.getElementById('lok').value+" | "+document.getElementById('bln').selectedOptions[0].text+" "+document.getElementById('thn').value+" H\n"+baris+"\n\nhttps://astro-santri-kediri.github.io/takliqot-badiah.html?=2";
+                                      if(navigator.share){await navigator.share({title:'Badiah Mitsal',text:teks});}
+                                      else{window.open('https://wa.me/?text='+encodeURIComponent(teks));}
+                                      };
+                                      const TEMA={hijau:['#0b6b3a','#084d29','#e8f3ec'],biru:['#0b4f7c','#073a5c','#e6f0f7'],ungu:['#5b2a86','#3f1c5e','#f0e8f7'],marun:['#7c1d2e','#571422','#f7e8eb'],coklat:['#6b4423','#4a2d16','#f5eee6'],hitam:['#111111','#000000','#222222']};
+                                      function gantiTema(n){if(n=='awal'){document.querySelector('.atas').style.background='';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background='';});document.body.style.background='';localStorage.removeItem('temaBadiah');return;}let t=TEMA[n];if(!t)return;document.querySelector('.atas').style.background='linear-gradient(135deg,'+t[0]+','+t[1]+')';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background=t[0],b.style.color='#fff';});document.body.style.background=t[2];localStorage.setItem('temaBadiah',n);}
+                                      gantiTema(localStorage.getItem('temaBadiah')||'awal');
+</script>
+  </body></html>
+
                                               var Tz=+document.getElementById('tz').value;
                                               var ijt=IjtimakTsimar(r.bln,r.thn,Tz);
                                               var tI=JdToTgl(ijt[1]);
