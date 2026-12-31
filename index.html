@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro Santri Kediri</title>
+<style>
+body{margin:0;font-family:Georgia,serif;color:#fff8e1;background:linear-gradient(#070b24,#03040f);background-attachment:fixed}
+.wrap{max-width:640px;margin:auto;padding:14px 12px 50px}
+h1{text-align:center;font-size:22px;color:#ffd54f;margin:8px 0 2px}
+.sub{text-align:center;font-size:13px;opacity:.9;margin-bottom:16px}
+h2{font-size:15px;color:#ffd54f;border-bottom:1px solid #c9a227;padding-bottom:4px;margin:20px 0 10px}
+a.card{display:block;text-decoration:none;color:#fff8e1;background:rgba(13,20,56,.9);border:1px solid #c9a227;border-radius:14px;padding:14px;margin:8px 0}
+a.card b{font-size:17px;color:#ffe082}
+a.card span{display:block;font-size:12px;opacity:.85;margin-top:3px}
+</style></head><body><div class="wrap">
+<h1>🌙 Astro Santri Kediri</h1>
+<div class="sub">Ilmu Falak Klasik Dan Kontemporer</div>
+<div id="menu"></div>
+</div>
+<script>
+const aplikasi=[
+ {kat:"Kitab Klasik",nama:"Sulam Nayyiroin",ket:"Hisab awal bulan kitab Sulamun Nayyiroin",link:"sulam-nayyiroin-ask26.html"},
+ {kat:"Kitab Klasik",nama:"Ta'liqot Badiah Mitsal",ket:"Ta'liqot hisab Badiah Mitsal",link:"takliqot-badiah-v2.html"},
+ {kat:"Kitab Klasik",nama:"ALHISNU",ket:"Aplikasi hisab ALHISNU",link:"ALHISNU.html"},
+ {kat:"Kontemporer",nama:"Ephemeris Win Interval Jam",ket:"Data ephemeris matahari dan bulan per jam",link:"ephe-win-interval-jam.html"},
+ {kat:"Kontemporer",nama:"Gerhana Matahari Lokal",ket:"Hisab gerhana matahari lokal",link:"gerhana-matahari-lokal.html"},
+ {kat:"Alat Bantu",nama:"Kalkulator Waris",ket:"Kalkulator pembagian waris",link:"kalkulator-waris.html"}
+];
+let h="",kat="";
+for(const a of aplikasi){
+ if(a.kat!==kat){kat=a.kat;h+="<h2>"+kat+"</h2>"}
+ h+='<a class="card" href="'+a.link+'"><b>'+a.nama+'</b><span>'+a.ket+'</span></a>';
+}
+document.getElementById("menu").innerHTML=h;
+</script></body></html>
