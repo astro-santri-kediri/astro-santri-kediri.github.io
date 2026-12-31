@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+Ta'liqot Badiah Mitsal
+© 2027 Ibnul Yaum Al Qodiri
+Lisensi MIT: bebas digunakan, disalin, dan dikembangkan
+dengan menyertakan pemberitahuan hak cipta ini.
+-->
 <html lang="id"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Ta'liqot Badiah Mitsal</title>
@@ -1367,5 +1373,9 @@ return '<div style="text-align:center;font-weight:bold">SIMULASI HILAL</div>'
                                       function gantiTema(n){if(n=='awal'){document.querySelector('.atas').style.background='';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background='';});document.body.style.background='';localStorage.removeItem('temaBadiah');return;}let t=TEMA[n];if(!t)return;document.querySelector('.atas').style.background='linear-gradient(135deg,'+t[0]+','+t[1]+')';document.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('temaBtn')&&b.id!='ekspor'&&b.id!='eksPdf'&&b.id!='eksWord')b.style.background=t[0],b.style.color='#fff';});document.body.style.background=t[2];localStorage.setItem('temaBadiah',n);}
                                       gantiTema(localStorage.getItem('temaBadiah')||'awal');
 </script>
-  </body></html>
+      <div style="text-align:center;font-size:11px;opacity:.8;padding:10px">
+        © 2027 Ibnul Yaum Al Qodiri<br>
+        Open source - Lisensi MIT
+      </div>
+</body></html>
 
